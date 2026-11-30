@@ -1,0 +1,273 @@
+{
+  "source": "published production snapshot",
+  "issued_at": "2026-11-30T20:18:15.239311+00:00",
+  "quote_at": "2026-11-30T20:13:00+00:00",
+  "horizons": {
+    "1D": {
+      "all": {
+        "n": 24,
+        "mae": 1.701260130283752,
+        "bias": -0.29236437694035544,
+        "underprediction_fraction": 0.3333333333333333
+      },
+      "first_half": {
+        "n": 12,
+        "mae": 1.6701073216328648,
+        "bias": 0.3446888583978307,
+        "underprediction_fraction": 0.3333333333333333
+      },
+      "last_half": {
+        "n": 12,
+        "mae": 1.7324129389346392,
+        "bias": -0.9294176122785416,
+        "underprediction_fraction": 0.3333333333333333
+      },
+      "last_four": {
+        "n": 4,
+        "mae": 2.4983924213877913,
+        "bias": -2.365592119694554,
+        "underprediction_fraction": 0.5
+      },
+      "median_spacing_days": 6.0,
+      "last_target": "2026-11-27 23:00:00+00:00",
+      "config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.09,
+        "months": 48
+      },
+      "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+    },
+    "7D": {
+      "all": {
+        "n": 24,
+        "mae": 9.000227217868021,
+        "bias": -2.9278483683447596,
+        "underprediction_fraction": 0.5416666666666666
+      },
+      "first_half": {
+        "n": 12,
+        "mae": 8.262314742727407,
+        "bias": 0.3212268266658498,
+        "underprediction_fraction": 0.4166666666666667
+      },
+      "last_half": {
+        "n": 12,
+        "mae": 9.738139693008634,
+        "bias": -6.176923563355369,
+        "underprediction_fraction": 0.6666666666666666
+      },
+      "last_four": {
+        "n": 4,
+        "mae": 15.266751966572713,
+        "bias": -14.249550343447538,
+        "underprediction_fraction": 0.75
+      },
+      "median_spacing_days": 6.0,
+      "last_target": "2026-11-27 23:00:00+00:00",
+      "config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.26,
+        "months": 48
+      },
+      "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+    },
+    "14D": {
+      "all": {
+        "n": 24,
+        "mae": 14.093831595995075,
+        "bias": -8.582372967892477,
+        "underprediction_fraction": 0.625
+      },
+      "first_half": {
+        "n": 12,
+        "mae": 12.523447940400994,
+        "bias": -5.982123354287599,
+        "underprediction_fraction": 0.5
+      },
+      "last_half": {
+        "n": 12,
+        "mae": 15.664215251589155,
+        "bias": -11.182622581497355,
+        "underprediction_fraction": 0.75
+      },
+      "last_four": {
+        "n": 4,
+        "mae": 22.446282725918934,
+        "bias": -22.446282725918934,
+        "underprediction_fraction": 1.0
+      },
+      "median_spacing_days": 6.166666666666667,
+      "last_target": "2026-11-30 02:19:00+00:00",
+      "config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.22,
+        "months": 48
+      },
+      "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+    },
+    "1M": {
+      "all": {
+        "n": 24,
+        "mae": 17.780726784169133,
+        "bias": -16.292780156636713,
+        "underprediction_fraction": 0.8333333333333334
+      },
+      "first_half": {
+        "n": 12,
+        "mae": 20.677693507501356,
+        "bias": -18.854946832646117,
+        "underprediction_fraction": 0.9166666666666666
+      },
+      "last_half": {
+        "n": 12,
+        "mae": 14.883760060836911,
+        "bias": -13.730613480627312,
+        "underprediction_fraction": 0.75
+      },
+      "last_four": {
+        "n": 4,
+        "mae": 36.11340698276939,
+        "bias": -36.11340698276939,
+        "underprediction_fraction": 1.0
+      },
+      "median_spacing_days": 6.208333333333333,
+      "last_target": "2026-11-27 01:00:00+00:00",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.22,
+        "months": 48
+      },
+      "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+    },
+    "3M": {
+      "all": {
+        "n": 24,
+        "mae": 50.195101631718025,
+        "bias": -50.195101631718025,
+        "underprediction_fraction": 1.0
+      },
+      "first_half": {
+        "n": 12,
+        "mae": 71.53806506199176,
+        "bias": -71.53806506199176,
+        "underprediction_fraction": 1.0
+      },
+      "last_half": {
+        "n": 12,
+        "mae": 28.85213820144429,
+        "bias": -28.85213820144429,
+        "underprediction_fraction": 1.0
+      },
+      "last_four": {
+        "n": 4,
+        "mae": 41.603578518219365,
+        "bias": -41.603578518219365,
+        "underprediction_fraction": 1.0
+      },
+      "median_spacing_days": 6.0,
+      "last_target": "2026-11-25 23:00:00+00:00",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.2,
+        "months": 48
+      },
+      "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+    },
+    "6M": {
+      "all": {
+        "n": 24,
+        "mae": 51.35475894838359,
+        "bias": -38.61411218270451,
+        "underprediction_fraction": 0.75
+      },
+      "first_half": {
+        "n": 12,
+        "mae": 30.421097347999176,
+        "bias": -4.939803816641017,
+        "underprediction_fraction": 0.5
+      },
+      "last_half": {
+        "n": 12,
+        "mae": 72.288420548768,
+        "bias": -72.288420548768,
+        "underprediction_fraction": 1.0
+      },
+      "last_four": {
+        "n": 4,
+        "mae": 91.16788275061748,
+        "bias": -91.16788275061748,
+        "underprediction_fraction": 1.0
+      },
+      "median_spacing_days": 6.0,
+      "last_target": "2026-11-26 23:00:00+00:00",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.25,
+        "months": 48
+      },
+      "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+    },
+    "1Y": {
+      "all": {
+        "n": 24,
+        "mae": 45.05108225416521,
+        "bias": 2.429957842852948,
+        "underprediction_fraction": 0.5416666666666666
+      },
+      "first_half": {
+        "n": 12,
+        "mae": 43.00558492896596,
+        "bias": -36.0022413113054,
+        "underprediction_fraction": 0.8333333333333334
+      },
+      "last_half": {
+        "n": 12,
+        "mae": 47.09657957936446,
+        "bias": 40.86215699701129,
+        "underprediction_fraction": 0.25
+      },
+      "last_four": {
+        "n": 4,
+        "mae": 22.803472397634437,
+        "bias": 10.976566628111186,
+        "underprediction_fraction": 0.5
+      },
+      "median_spacing_days": 6.833333333333333,
+      "last_target": "2026-11-26 02:00:00+00:00",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.15,
+        "months": 48
+      },
+      "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+    }
+  }
+}
