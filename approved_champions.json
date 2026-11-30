@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "match_window_hours": 48,
+  "data_end": "2026-11-27T23:00:00+00:00",
+  "horizons": {
+    "1D": {
+      "params": {
+        "max_depth": 5,
+        "n_estimators": 100,
+        "learning_rate": 0.1
+      },
+      "xgb_weight": 0.09,
+      "months": 48
+    },
+    "7D": {
+      "params": {
+        "max_depth": 5,
+        "n_estimators": 100,
+        "learning_rate": 0.1
+      },
+      "xgb_weight": 0.26,
+      "months": 48
+    },
+    "14D": {
+      "params": {
+        "max_depth": 5,
+        "n_estimators": 100,
+        "learning_rate": 0.1
+      },
+      "xgb_weight": 0.22,
+      "months": 48
+    },
+    "1M": {
+      "params": {
+        "max_depth": 1,
+        "n_estimators": 50,
+        "learning_rate": 0.1
+      },
+      "xgb_weight": 0.22,
+      "months": 48
+    },
+    "3M": {
+      "params": {
+        "max_depth": 1,
+        "n_estimators": 50,
+        "learning_rate": 0.03
+      },
+      "xgb_weight": 0.2,
+      "months": 48
+    },
+    "6M": {
+      "params": {
+        "max_depth": 1,
+        "n_estimators": 50,
+        "learning_rate": 0.03
+      },
+      "xgb_weight": 0.25,
+      "months": 48
+    },
+    "1Y": {
+      "params": {
+        "max_depth": 1,
+        "n_estimators": 50,
+        "learning_rate": 0.03
+      },
+      "xgb_weight": 0.15,
+      "months": 48
+    }
+  },
+  "approval": "Existing deployed configuration; no experimental promotions"
+}

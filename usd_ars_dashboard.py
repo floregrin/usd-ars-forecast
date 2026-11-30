@@ -76,7 +76,50 @@ def historical_panel():
     finish(fig, ax)
 
 
+def approved_panel(bundle):
+    forecast_tab, backtest_tab, lab = st.tabs(["Forecast","Backtesting","AI Research Lab"])
+    with forecast_tab:
+        h=st.select_slider("Prediction horizon",HORIZONS,key="approved_forecast")
+        row=bundle["horizons"][h]
+        st.metric("Approved champion prediction",f"{row['prediction']:,.2f}")
+        st.caption(f"Quote: {bundle['base_price']:,.2f} · {bundle['quote_at']} · Issued: {bundle['issued_at']} · Target: {row['target']}")
+        if pd.Timestamp.now(tz="UTC")-pd.Timestamp(bundle["quote_at"])>pd.Timedelta(hours=24):
+            st.warning("Quote snapshot is more than 24 hours old.")
+        st.caption(f"Model version: {row['version']}")
+        hist=pd.DataFrame(bundle["history"])
+        fig,ax=plt.subplots(figsize=(10,4))
+        ax.plot(pd.to_datetime(hist.time,utc=True),hist.close,label="Actual")
+        ax.plot([pd.Timestamp(bundle["quote_at"]),pd.Timestamp(row["target"])],[bundle["base_price"],row["prediction"]],"o--",label="Approved champion")
+        finish(fig,ax)
+        with st.expander("Approved model configuration"):
+            st.json(row["config"])
+    with backtest_tab:
+        h=st.select_slider("Backtesting horizon",HORIZONS,key="approved_backtest")
+        row=bundle["horizons"][h]
+        st.metric("Champion MAE",f"{row['mae']:.2f}" if row["mae"] is not None else "Unavailable")
+        st.caption(f"{row['n']} matched forecasts · model {row['version']} · retrospective reconstruction, not live validation")
+        g=pd.DataFrame(row["backtest"])
+        if not g.empty:
+            fig,ax=plt.subplots(figsize=(10,4))
+            t=pd.to_datetime(g.target,utc=True)
+            ax.plot(t,g.actual,label="Actual")
+            ax.plot(t,g.prediction,label="Approved champion")
+            finish(fig,ax)
+    with lab:
+        ai_lab()
+
 def show_snapshot():
+    p=SNAPSHOT/"approved_champions.json"
+    if p.exists():
+        bundle=json.loads(p.read_text())
+        cfg=json.loads(Path(__file__).with_name("approved_champions.json").read_text())
+        if all(bundle["horizons"][h]["config"]==cfg["horizons"][h] for h in HORIZONS):
+            approved_panel(bundle)
+            return
+        st.warning("Approved configuration changed; awaiting matching forecast publication.")
+    else:
+        st.info("Awaiting first approved champion snapshot; displaying previous production snapshot below.")
+
     if not (SNAPSHOT/"forecast.csv").exists():
         st.info("Run the tuning notebook to generate the dashboard snapshot.")
         return
