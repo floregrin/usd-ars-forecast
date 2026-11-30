@@ -169,6 +169,16 @@ def render():
 
 def research_panel():
     st.header("Quantitative research · Reviewed predictors")
+    registry_path = Path(__file__).with_name("research") / "champion_registry.json"
+    if registry_path.exists():
+        registry = json.loads(registry_path.read_text())
+        st.subheader("Rolling research champions")
+        st.caption(registry["as_of"] + " · " + registry["method"])
+        st.dataframe(pd.DataFrame([{"horizon": h, "forecast": c.get("forecast"),
+            "champion": json.dumps(c["champion"]), "previous champion MAE": c.get("incumbent_mae"),
+            "challenger MAE": c.get("challenger_mae"), "original production MAE": c.get("production_mae"),
+            "improvement %": c.get("improvement_pct"), "status": c["status"]}
+            for h,c in registry["horizons"].items()]), hide_index=True)
     production_path = Path(__file__).with_name("research") / "production_review.json"
     if production_path.exists():
         report = json.loads(production_path.read_text())
