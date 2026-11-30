@@ -4,11 +4,12 @@ on:
   pull_request:
     paths:
       - 'agents/**'
+      - 'usd_ars_dashboard.py'
       - '.github/workflows/fx-agents.yml'
   schedule:
     - cron: '45 21 * * 1-5'
 permissions:
-  contents: read
+  contents: write
 jobs:
   agents:
     runs-on: ubuntu-latest
@@ -24,10 +25,20 @@ jobs:
           path: usd_ars.sqlite
           key: fx-agents-v1-${{ github.run_id }}
           restore-keys: fx-agents-v1-
-      - run: python -m compileall -q agents
+      - run: python -m compileall -q agents usd_ars_dashboard.py
       - run: python -m agents.data_agent
       - run: python -m agents.research_agent
       - run: python -m agents.window_research
+      - name: Publish research reports
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/*.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish FX agent research"
+          git pull --rebase origin main
+          git push origin HEAD:main
       - uses: actions/upload-artifact@v4
         if: always()
         with:
