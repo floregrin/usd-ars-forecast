@@ -97,7 +97,7 @@ def prospective_panel(h,version):
     else:
         st.info("Waiting for actual forecasts to mature.")
     trial=state["trials"].get(h)
-    if trial:st.caption(f"Shadow trial: {trial['status']} · {trial['gate']['n']}/20 non-overlapping pairs")
+    if trial:st.caption(f"Shadow trial: {trial['status']} · {trial['gate']['n']}/{trial['gate'].get('required',20)} prospective pairs")
     with st.expander("Promotion history"):
         st.write([r for r in state["decisions"] if r["horizon"]==h])
 

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['approved_champions.json', 'publish_champions.py', 'prospective.py', '.github/workflows/refresh-fx.yml']
+    paths: ['approved_champions.json', 'publish_champions.py', 'prospective.py', 'nominate_challengers.py', 'test_prospective.py', '.github/workflows/refresh-fx.yml']
   schedule:
     - cron: '30 20 * * 1-5'
 permissions:
@@ -55,13 +55,17 @@ jobs:
               db.commit()
               db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
           PY
+      - name: Test prospective promotion policy
+        run: python -m unittest test_prospective
+      - name: Generate matched challenger nominations
+        run: python nominate_challengers.py
       - name: Generate approved champion snapshot
         run: python publish_champions.py
       - name: Publish successful snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add snapshot/approved_champions.json snapshot/prospective.json approved_champions.json
+          git add snapshot/approved_champions.json snapshot/prospective.json approved_champions.json research/challenger_nominations.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh FX research snapshot"
           git pull --rebase origin main
