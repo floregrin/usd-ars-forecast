@@ -40,6 +40,16 @@ jobs:
       - run: python -m agents.horizon_review
       - run: python -m agents.production_review
       - run: python -m agents.continuous_review
+      - name: LLM research and validation
+        if: github.event_name != 'pull_request'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "Gemini secret not configured; skipping LLM research"
+          else
+            python -m agents.llm_orchestrator
+          fi
       - name: Publish research reports
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
