@@ -21,7 +21,7 @@ def request_json(path, body=None):
                 return json.load(response)
         except HTTPError as exc:
             detail=exc.read().decode(errors="replace").replace(key,"[REDACTED]")
-            if exc.code in (429,500,502,503,504) and attempt<2:
+            if exc.code in (500,502,503,504) and attempt<2:
                 time.sleep(15*(attempt+1))
                 continue
             raise RuntimeError(f"Gemini HTTP {exc.code}: {detail[:1500]}") from None
@@ -50,10 +50,25 @@ def select_model():
     print("Selected Gemini model:",MODEL,flush=True)
 
 LOG = []
+CALLS = 0
+MAX_CALLS = 7
+MAX_INPUT_BYTES = 24000
 def ask(role, context):
+    global CALLS
+    if CALLS >= MAX_CALLS: raise RuntimeError("Daily research call budget reached")
+    CALLS += 1
     prompt = Path("agents/prompts", role + ".md").read_text()
+    payload = compact(context)
+    while len(json.dumps(payload, default=str).encode()) + len(prompt.encode()) > MAX_INPUT_BYTES:
+        if isinstance(payload,dict) and payload.get("memory"):
+            payload.pop("memory")
+        elif isinstance(payload,dict) and payload.get("reports"):
+            reports_payload=payload["reports"]
+            if isinstance(reports_payload,dict) and len(reports_payload)>1: reports_payload.pop(next(iter(reports_payload)))
+            else: payload.pop("reports")
+        else: raise RuntimeError("Research input exceeds bounded context budget")
     body = {"systemInstruction":{"parts":[{"text":prompt}]},
-            "contents":[{"parts":[{"text":json.dumps(compact(context), default=str)[:48000]}]}],
+            "contents":[{"parts":[{"text":json.dumps(payload, default=str)}]}],
             "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":2048}}
     print("Calling agent:",role,flush=True)
     raw=request_json("models/"+MODEL+":generateContent",body)
