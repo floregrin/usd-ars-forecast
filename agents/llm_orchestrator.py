@@ -96,6 +96,7 @@ def run():
     context={"archive":summary,"data_health":json.loads((ROOT/"data_health.json").read_text()),"now":datetime.now(timezone.utc).isoformat()}
     data=ask("data_engineer",context)
     if data.get("proceed") is not True: raise RuntimeError("Data engineer declined research: "+str(data.get("rationale")))
+    subprocess.run([sys.executable,"-m","agents.boundary_diagnostics"],check=True,timeout=300)
     feedback=None
     executed=set()
     from agents.novel_experiment import run as novel_run
