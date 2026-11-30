@@ -2,7 +2,7 @@ name: FX agents
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, fx-agents-v1]
     paths:
       - 'agents/**'
       - 'usd_ars_dashboard.py'
@@ -46,7 +46,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
-            echo "Gemini secret not configured; skipping LLM research"
+            echo "::error::GEMINI_API_KEY is missing"
+            exit 1
           else
             python -m agents.llm_orchestrator
           fi
