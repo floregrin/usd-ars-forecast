@@ -1,6 +1,7 @@
 """Run beside usd_ars.sqlite with streamlit run usd_ars_dashboard.py."""
 import os
 import json
+from urllib.request import urlopen
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -60,13 +61,10 @@ def historical_panel():
     columns = {name: st.column_config.NumberColumn(help=meaning, format="%.2f" if name.endswith("MAE") or name == "xgb_weight" else "%d")
                for name, meaning in METRIC_HELP.items()}
     st.metric("Deployed champion MAE", f"{summary.loc[horizon, 'tuned_MAE']:.2f}")
-    st.dataframe(summary.loc[[horizon]], column_config=columns)
+    st.caption(f"{int(summary.loc[horizon, 'test_scored'])} scored forecasts · retrospective holdout")
     st.caption("Errors are in ARS per USD. Lower is better. The chart shows the scored test forecasts.")
-    with st.expander("Compare all seven horizons"):
-        st.dataframe(summary, column_config=columns)
-    with st.expander("What do the columns mean?"):
-        st.markdown("**horizon** — Time from forecast issue to target.\n\n" +
-                    "\n\n".join(f"**{name}** — {meaning}" for name, meaning in METRIC_HELP.items()))
+    with st.expander("Champion MAE across horizons"):
+        st.bar_chart(summary["tuned_MAE"])
     g = pd.read_csv(SNAPSHOT/"holdout.csv")
     g = g.loc[g.horizon.eq(horizon)].dropna(subset=["actual"])
     fig, ax = plt.subplots(figsize=(10, 4))
@@ -171,27 +169,56 @@ def render():
             finish(fig, ax)
 
 
+@st.cache_data(ttl=60)
+def research_report(name):
+    url="https://raw.githubusercontent.com/floregrin/usd-ars-forecast/fx-agents-v1/research/"+name
+    with urlopen(url,timeout=10) as response:
+        return json.load(response)
+
 def ai_lab():
     st.header("AI Research Lab")
-    root=Path(__file__).with_name("research")
-    p=root/"llm_latest.json"
-    if not p.exists():
-        st.info("Research reports have not yet been published to the deployed branch.")
-        st.markdown("[View research executions](https://github.com/floregrin/usd-ars-forecast/actions)")
+    try:
+        report=research_report("llm_latest.json")
+        health=research_report("data_health.json")
+        novel=research_report("novel_latest.json")
+    except Exception:
+        st.warning("Research reports temporarily unavailable. Retry shortly.")
         return
-    report=json.loads(p.read_text())
-    st.caption(f"Research timestamp: {report.get('timestamp')} · {report.get('model')} · {report.get('status')}")
-    for m in report.get("messages",[]):
+    stamp=pd.Timestamp(report["timestamp"])
+    st.caption(f"Research run: {stamp.tz_convert(TZ):%d %b %Y %H:%M ART} · {report.get('model')}")
+    st.caption(f"Market data: {novel.get('as_of','Not recorded')} · historical research, not live quotes")
+    if pd.Timestamp.now(tz="UTC")-stamp>pd.Timedelta(hours=24):
+        st.warning("Research results are more than 24 hours old.")
+    messages=report.get("messages",[])
+    roles={m["role"] for m in messages if "role" in m}
+    a,b=st.columns(2)
+    a.metric("Agents executed",f"{len(roles)}/5")
+    b.metric("Research status",report.get("status","unknown"))
+    for m in reversed(messages):
+        if m.get("role")=="publication_manager":
+            st.subheader("Latest conclusions")
+            st.write(m["response"].get("summary",""))
+            break
+    st.subheader("Latest experiment")
+    st.write(novel.get("spec",{}))
+    table=pd.DataFrame.from_dict(novel.get("horizons",{}),orient="index").reindex(HORIZONS)
+    if {"incumbent_mae","challenger_mae"}.issubset(table.columns):
+        h=st.select_slider("Research horizon",HORIZONS,key="lab_horizon")
+        st.bar_chart(table.loc[[h],["incumbent_mae","challenger_mae"]].T)
+        st.caption(f"Matched observations: {table.loc[h,'n']} · MAE in ARS/USD")
+    st.subheader("Agent activity")
+    for m in messages:
         with st.expander(m.get("role",m.get("tool","Research step")).replace("_"," ").title()):
-            st.json(m.get("response",m))
-    for name in ["champion_registry.json","novel_latest.json"]:
-        f=root/name
-        if f.exists():
-            data=json.loads(f.read_text())
-            st.subheader(name.replace(".json","").replace("_"," ").title())
-            st.caption(f"Research data as of: {data.get('as_of','Not recorded')}")
-            st.dataframe(pd.DataFrame([{"horizon":k,**{a:b for a,b in v.items() if not isinstance(b,(dict,list))}} for k,v in data.get("horizons",{}).items()]))
-    st.caption("Exploratory results; not automatic production approval.")
+            st.write(m.get("response",m))
+    with st.expander("Data quality"):
+        st.json(health)
+    try:
+        history=research_report("lab_history.json")
+        st.metric("Recorded research runs",len(history))
+        st.download_button("Download research history",json.dumps(history,indent=2),"lab_history.json")
+    except Exception:
+        st.caption("Research history temporarily unavailable.")
+    st.caption("Exploratory results; no automatic production approval.")
 
 st.set_page_config(page_title="USD/ARS forecasts", layout="wide")
 st.title("USD/ARS forecasts")
