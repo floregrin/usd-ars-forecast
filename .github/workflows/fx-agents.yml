@@ -25,21 +25,38 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Gemini generation preflight
+        if: github.event_name != 'pull_request'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m agents.llm_orchestrator --preflight
       - run: pip install -r requirements-training.txt
+        if: github.event_name != 'pull_request'
       - uses: actions/cache@v4
+        if: github.event_name != 'pull_request'
         with:
-          path: usd_ars.sqlite
+          path: |
+            usd_ars.sqlite
+            research/champion_registry.json
           key: fx-agents-v1-${{ github.run_id }}
           restore-keys: fx-agents-v1-
       - run: python -m compileall -q agents usd_ars_dashboard.py
       - run: python -m agents.data_agent
+        if: github.event_name != 'pull_request'
       - run: python -m agents.research_agent
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - run: python -m agents.window_research
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - run: python -m agents.champion_research
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - run: python -m agents.publication_agent
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - run: python -m agents.horizon_review
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - run: python -m agents.production_review
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - run: python -m agents.continuous_review
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - name: LLM research and validation
         if: github.event_name != 'pull_request'
         env:
