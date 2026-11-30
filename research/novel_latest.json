@@ -1,0 +1,112 @@
+{
+  "spec": {
+    "method": "ewma_drift",
+    "months": 3,
+    "lookback": 60,
+    "weight": 0.55,
+    "rationale": "Incorporates short-term intraday volatility scaling with an exponentially weighted moving average drift over a refined 3-month window to capture immediate FX directional momentum while mitigating outlier noise."
+  },
+  "as_of": "2026-11-30 19:00:00+00:00",
+  "data_sha256": "4366c3fbe026eae7a24d92a1b2f4195fba2e6a6c3fe2edf54f613c160ea49b9c",
+  "horizons": {
+    "1D": {
+      "n": 54,
+      "incumbent_mae": 4.0859262589881,
+      "challenger_mae": 4.192455713869928,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "weight": 0.09
+      }
+    },
+    "7D": {
+      "n": 55,
+      "incumbent_mae": 18.486798344180816,
+      "challenger_mae": 19.59246347042172,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "weight": 0.26
+      }
+    },
+    "14D": {
+      "n": 54,
+      "incumbent_mae": 24.58751573962834,
+      "challenger_mae": 27.721932328958513,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "weight": 0.22
+      }
+    },
+    "1M": {
+      "n": 48,
+      "incumbent_mae": 24.629967057441217,
+      "challenger_mae": 33.61753894272464,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.1
+        },
+        "weight": 0.22
+      }
+    },
+    "3M": {
+      "n": 48,
+      "incumbent_mae": 69.15999055041719,
+      "challenger_mae": 92.8947873006412,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "weight": 0.2
+      }
+    },
+    "6M": {
+      "n": 41,
+      "incumbent_mae": 96.70121920376897,
+      "challenger_mae": 210.24755836359097,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "weight": 0.25
+      }
+    },
+    "1Y": {
+      "n": 24,
+      "incumbent_mae": 86.82715224585097,
+      "challenger_mae": 447.6545757945255,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "weight": 0.15
+      }
+    }
+  },
+  "method": "Matched retrospective comparison; not live approval"
+}

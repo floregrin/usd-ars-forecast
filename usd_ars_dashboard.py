@@ -1,4 +1,5 @@
 """Run beside usd_ars.sqlite with streamlit run usd_ars_dashboard.py."""
+import json
 import os
 import sqlite3
 from contextlib import closing
@@ -166,6 +167,143 @@ def render():
             finish(fig, ax)
 
 
+def research_panel():
+    st.header("Quantitative research · Reviewed predictors")
+    registry_path = Path(__file__).with_name("research") / "champion_registry.json"
+    if registry_path.exists():
+        registry = json.loads(registry_path.read_text())
+        st.subheader("Rolling research champions")
+        st.caption(registry["as_of"] + " · " + registry["method"])
+        st.dataframe(pd.DataFrame([{"horizon": h, "forecast": c.get("forecast"),
+            "champion": json.dumps(c["champion"]), "previous champion MAE": c.get("incumbent_mae"),
+            "challenger MAE": c.get("challenger_mae"), "original production MAE": c.get("production_mae"),
+            "improvement %": c.get("improvement_pct"), "status": c["status"]}
+            for h,c in registry["horizons"].items()]), hide_index=True)
+    production_path = Path(__file__).with_name("research") / "production_review.json"
+    if production_path.exists():
+        report = json.loads(production_path.read_text())
+        st.subheader("Primary benchmark: deployed Streamlit blend")
+        st.caption(report["method"])
+        rows = [{"horizon": h, "challenger": name, **metrics,
+                 "selected": name == c.get("selected_on_earlier_replay")}
+                for h,c in report["horizons"].items()
+                for name,metrics in c.get("comparisons", {}).items()]
+        st.dataframe(pd.DataFrame(rows), hide_index=True)
+        st.caption("Positive improvement means lower MAE than the recorded production blend. No automatic promotion.")
+        st.download_button("Download production comparison", production_path.read_bytes(), "production_review.json")
+    review_path = Path(__file__).with_name("research") / "horizon_review.json"
+    if review_path.exists():
+        review = json.loads(review_path.read_text())
+        st.caption(review["as_of"] + " · " + review["method"])
+        rows = []
+        errors = {}
+        for h, c in review["horizons"].items():
+            scores = c.get("holdout_mae", {})
+            errors[h] = scores
+            rows.append({"horizon": h, "selected on earlier data": c["selected"],
+                         "forecast": c["forecast"], "best observed on holdout": c.get("best_observed"),
+                         "holdout observations": c.get("holdout_n"), "status": c["status"]})
+        st.dataframe(pd.DataFrame(rows), hide_index=True)
+        st.subheader("Matched holdout MAE · lower is better")
+        st.dataframe(pd.DataFrame(errors).T.reindex(HORIZONS))
+        st.download_button("Download horizon review", review_path.read_bytes(), "horizon_review.json")
+    champion_path = Path(__file__).with_name("research") / "champions.json"
+    if champion_path.exists():
+        report = json.loads(champion_path.read_text())
+        st.caption("Quote as of " + report["as_of"] + " · exploratory research, not production")
+        rows = [{"horizon": h, "forecast": c.get("forecast"), "status": c["status"],
+                 "review_n": c.get("n"), "candidate_MAE": c.get("candidate_mae"),
+                 "random_walk_MAE": c.get("baseline_mae"),
+                 "candidate": json.dumps(c.get("candidate"))}
+                for h,c in report["horizons"].items()]
+        st.dataframe(pd.DataFrame(rows), hide_index=True)
+        st.json(report.get("sources", {}))
+    st.header("Training windows")
+    path = Path(__file__).with_name("research") / "window_report.json"
+    if not path.exists():
+        st.info("Awaiting the first successful research run.")
+        return
+    try:
+        report = json.loads(path.read_text())
+        rows = [{"horizon": item["horizon"], **c} for item in report["results"]
+                for c in item.get("comparisons", [])]
+        table = pd.DataFrame(rows)
+    except (ValueError, KeyError, OSError) as exc:
+        st.warning(f"Research report unavailable: {exc}")
+        return
+    st.caption(report.get("method", "") + " · " + report.get("as_of", ""))
+    if table.empty or "holdout_mae" not in table:
+        st.info("No eligible matched comparisons yet.")
+        return
+    table["improvement_pct"] = 100 * (1 - table.holdout_mae / table.holdout_reference_mae.where(table.holdout_reference_mae > 0))
+    heat = table.pivot(index="horizon", columns="months", values="improvement_pct").reindex(HORIZONS).reindex(columns=[3,7,12,24,48])
+    st.caption("Holdout MAE improvement versus matched 48-month reference (%); positive is better. Blank = unavailable.")
+    fig, ax = plt.subplots(figsize=(8,4))
+    import numpy as np
+    values = heat.to_numpy(dtype=float)
+    finite = values[np.isfinite(values)]
+    limit = max(1, abs(finite).max()) if len(finite) else 1
+    im = ax.imshow(values, cmap="RdYlGn", vmin=-limit, vmax=limit, aspect="auto")
+    ax.set_xticks(range(len(heat.columns)), heat.columns)
+    ax.set_yticks(range(len(heat.index)), heat.index)
+    ax.set_xlabel("Training months")
+    for i in range(len(heat.index)):
+        for j in range(len(heat.columns)):
+            if np.isfinite(values[i,j]):
+                ax.text(j,i,f"{values[i,j]:.1f}",ha="center",va="center",fontsize=9)
+    fig.colorbar(im, ax=ax, label="MAE improvement (%)")
+    fig.tight_layout()
+    st.pyplot(fig)
+    plt.close(fig)
+    h = st.selectbox("Research horizon", HORIZONS, key="research_horizon")
+    st.dataframe(table[table.horizon.eq(h)], hide_index=True)
+    st.subheader("Seven-month challenger")
+    st.dataframe(table[table.months.eq(7)], hide_index=True)
+    st.download_button("Download research report", path.read_bytes(), "window_report.json", "application/json")
+    st.caption("Exploratory retrospective results; no automatic model promotion. Pairwise samples may differ across windows.")
+
+
+@st.fragment(run_every="60s")
+def ai_lab():
+    root=Path(__file__).with_name("research")
+    st.header("AI Research Lab")
+    p=root/"llm_latest.json"
+    if not p.exists():
+        st.info("Awaiting a successful AI research publication.")
+        return
+    report=json.loads(p.read_text())
+    stamp=pd.Timestamp(report["timestamp"])
+    st.caption(f"Research run: {stamp.tz_convert(TZ):%Y-%m-%d %H:%M ART} · {report.get('model')} · {report.get('status')}")
+    health=root/"data_health.json"
+    if health.exists():
+        h=json.loads(health.read_text())
+        st.caption(f"Data refresh: {h.get('as_of')} · quote age at refresh: {h.get('age_hours')} hours")
+        if (pd.Timestamp.now(tz="UTC")-pd.Timestamp(h["as_of"])).total_seconds()>86400:
+            st.warning("Research snapshot is more than 24 hours old; not a live quote.")
+    for m in report.get("messages",[]):
+        with st.expander(m.get("role",m.get("tool","Research step")).replace("_"," ").title()):
+            st.json(m.get("response",m))
+    for name in ["champion_registry.json","novel_latest.json"]:
+        f=root/name
+        if f.exists():
+            r=json.loads(f.read_text())
+            st.subheader(name.replace(".json","").replace("_"," ").title())
+            st.caption(str(r.get("as_of"))+" · "+str(r.get("method")))
+            st.dataframe(pd.DataFrame([{"horizon":k,**{a:b for a,b in v.items() if not isinstance(b,(dict,list))}} for k,v in r.get("horizons",{}).items()]),hide_index=True)
+    history=root/"lab_history.json"
+    if history.exists():
+        rows=json.loads(history.read_text())
+        st.metric("Recorded research runs",len(rows))
+        st.download_button("Download research history",history.read_bytes(),"lab_history.json")
+    st.caption("Exploratory research; no automatic production promotion.")
+
 st.set_page_config(page_title="USD/ARS forecasts", layout="wide")
 st.title("USD/ARS forecasts")
-render()
+production, research, lab = st.tabs(["Production forecasts", "Quantitative research", "AI Research Lab"])
+with production:
+    render()
+with research:
+    research_panel()
+
+with lab:
+    ai_lab()
