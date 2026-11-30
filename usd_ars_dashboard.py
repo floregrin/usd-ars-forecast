@@ -1,4 +1,5 @@
 """Run beside usd_ars.sqlite with streamlit run usd_ars_dashboard.py."""
+import json
 import os
 import sqlite3
 from contextlib import closing
@@ -166,6 +167,56 @@ def render():
             finish(fig, ax)
 
 
+def research_panel():
+    st.header("Quantitative research · Training windows")
+    path = Path(__file__).with_name("research") / "window_report.json"
+    if not path.exists():
+        st.info("Awaiting the first successful research run.")
+        return
+    try:
+        report = json.loads(path.read_text())
+        rows = [{"horizon": item["horizon"], **c} for item in report["results"]
+                for c in item.get("comparisons", [])]
+        table = pd.DataFrame(rows)
+    except (ValueError, KeyError, OSError) as exc:
+        st.warning(f"Research report unavailable: {exc}")
+        return
+    st.caption(report.get("method", "") + " · " + report.get("as_of", ""))
+    if table.empty or "holdout_mae" not in table:
+        st.info("No eligible matched comparisons yet.")
+        return
+    table["improvement_pct"] = 100 * (1 - table.holdout_mae / table.holdout_reference_mae.where(table.holdout_reference_mae > 0))
+    heat = table.pivot(index="horizon", columns="months", values="improvement_pct").reindex(HORIZONS).reindex(columns=[3,7,12,24,48])
+    st.caption("Holdout MAE improvement versus matched 48-month reference (%); positive is better. Blank = unavailable.")
+    fig, ax = plt.subplots(figsize=(8,4))
+    import numpy as np
+    values = heat.to_numpy(dtype=float)
+    finite = values[np.isfinite(values)]
+    limit = max(1, abs(finite).max()) if len(finite) else 1
+    im = ax.imshow(values, cmap="RdYlGn", vmin=-limit, vmax=limit, aspect="auto")
+    ax.set_xticks(range(len(heat.columns)), heat.columns)
+    ax.set_yticks(range(len(heat.index)), heat.index)
+    ax.set_xlabel("Training months")
+    for i in range(len(heat.index)):
+        for j in range(len(heat.columns)):
+            if np.isfinite(values[i,j]):
+                ax.text(j,i,f"{values[i,j]:.1f}",ha="center",va="center",fontsize=9)
+    fig.colorbar(im, ax=ax, label="MAE improvement (%)")
+    fig.tight_layout()
+    st.pyplot(fig)
+    plt.close(fig)
+    h = st.selectbox("Research horizon", HORIZONS, key="research_horizon")
+    st.dataframe(table[table.horizon.eq(h)], hide_index=True)
+    st.subheader("Seven-month challenger")
+    st.dataframe(table[table.months.eq(7)], hide_index=True)
+    st.download_button("Download research report", path.read_bytes(), "window_report.json", "application/json")
+    st.caption("Exploratory retrospective results; no automatic model promotion. Pairwise samples may differ across windows.")
+
+
 st.set_page_config(page_title="USD/ARS forecasts", layout="wide")
 st.title("USD/ARS forecasts")
-render()
+production, research = st.tabs(["Production forecasts", "Quantitative research"])
+with production:
+    render()
+with research:
+    research_panel()
