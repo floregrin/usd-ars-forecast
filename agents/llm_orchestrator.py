@@ -40,9 +40,9 @@ def select_model():
     if MODEL:
         if MODEL not in available: raise RuntimeError("Configured Gemini model unavailable: "+MODEL)
     else:
-        preferred=["gemini-2.5-flash-lite","gemini-2.5-flash","gemini-3.1-flash-lite","gemini-3-flash-preview"]
+        preferred=["gemini-3.5-flash-lite","gemini-3.1-flash-lite"]
         candidates=[m for m in preferred if m in available]
-        candidates += sorted(m for m in available if m.startswith("gemini-") and "flash" in m and not any(x in m for x in ("image","audio","tts","live","robotics","preview","exp")))
+
         if not candidates: raise RuntimeError("No suitable Gemini Flash text model available: "+str(available))
         MODEL=candidates[0]
     print("Selected Gemini model:",MODEL,flush=True)
