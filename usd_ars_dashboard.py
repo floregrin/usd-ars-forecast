@@ -169,6 +169,18 @@ def render():
 
 def research_panel():
     st.header("Quantitative research · Reviewed predictors")
+    production_path = Path(__file__).with_name("research") / "production_review.json"
+    if production_path.exists():
+        report = json.loads(production_path.read_text())
+        st.subheader("Primary benchmark: deployed Streamlit blend")
+        st.caption(report["method"])
+        rows = [{"horizon": h, "challenger": name, **metrics,
+                 "selected": name == c.get("selected_on_earlier_replay")}
+                for h,c in report["horizons"].items()
+                for name,metrics in c.get("comparisons", {}).items()]
+        st.dataframe(pd.DataFrame(rows), hide_index=True)
+        st.caption("Positive improvement means lower MAE than the recorded production blend. No automatic promotion.")
+        st.download_button("Download production comparison", production_path.read_bytes(), "production_review.json")
     review_path = Path(__file__).with_name("research") / "horizon_review.json"
     if review_path.exists():
         review = json.loads(review_path.read_text())
