@@ -168,7 +168,19 @@ def render():
 
 
 def research_panel():
-    st.header("Quantitative research · Training windows")
+    st.header("Quantitative research · Reviewed predictors")
+    champion_path = Path(__file__).with_name("research") / "champions.json"
+    if champion_path.exists():
+        report = json.loads(champion_path.read_text())
+        st.caption("Quote as of " + report["as_of"] + " · exploratory research, not production")
+        rows = [{"horizon": h, "forecast": c.get("forecast"), "status": c["status"],
+                 "review_n": c.get("n"), "candidate_MAE": c.get("candidate_mae"),
+                 "random_walk_MAE": c.get("baseline_mae"),
+                 "candidate": json.dumps(c.get("candidate"))}
+                for h,c in report["horizons"].items()]
+        st.dataframe(pd.DataFrame(rows), hide_index=True)
+        st.json(report.get("sources", {}))
+    st.header("Training windows")
     path = Path(__file__).with_name("research") / "window_report.json"
     if not path.exists():
         st.info("Awaiting the first successful research run.")
