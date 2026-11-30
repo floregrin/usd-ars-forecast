@@ -263,10 +263,47 @@ def research_panel():
     st.caption("Exploratory retrospective results; no automatic model promotion. Pairwise samples may differ across windows.")
 
 
+@st.fragment(run_every="60s")
+def ai_lab():
+    root=Path(__file__).with_name("research")
+    st.header("AI Research Lab")
+    p=root/"llm_latest.json"
+    if not p.exists():
+        st.info("Awaiting a successful AI research publication.")
+        return
+    report=json.loads(p.read_text())
+    stamp=pd.Timestamp(report["timestamp"])
+    st.caption(f"Research run: {stamp.tz_convert(TZ):%Y-%m-%d %H:%M ART} · {report.get('model')} · {report.get('status')}")
+    health=root/"data_health.json"
+    if health.exists():
+        h=json.loads(health.read_text())
+        st.caption(f"Data refresh: {h.get('as_of')} · quote age at refresh: {h.get('age_hours')} hours")
+        if (pd.Timestamp.now(tz="UTC")-pd.Timestamp(h["as_of"])).total_seconds()>86400:
+            st.warning("Research snapshot is more than 24 hours old; not a live quote.")
+    for m in report.get("messages",[]):
+        with st.expander(m.get("role",m.get("tool","Research step")).replace("_"," ").title()):
+            st.json(m.get("response",m))
+    for name in ["champion_registry.json","novel_latest.json"]:
+        f=root/name
+        if f.exists():
+            r=json.loads(f.read_text())
+            st.subheader(name.replace(".json","").replace("_"," ").title())
+            st.caption(str(r.get("as_of"))+" · "+str(r.get("method")))
+            st.dataframe(pd.DataFrame([{"horizon":k,**{a:b for a,b in v.items() if not isinstance(b,(dict,list))}} for k,v in r.get("horizons",{}).items()]),hide_index=True)
+    history=root/"lab_history.json"
+    if history.exists():
+        rows=json.loads(history.read_text())
+        st.metric("Recorded research runs",len(rows))
+        st.download_button("Download research history",history.read_bytes(),"lab_history.json")
+    st.caption("Exploratory research; no automatic production promotion.")
+
 st.set_page_config(page_title="USD/ARS forecasts", layout="wide")
 st.title("USD/ARS forecasts")
-production, research = st.tabs(["Production forecasts", "Quantitative research"])
+production, research, lab = st.tabs(["Production forecasts", "Quantitative research", "AI Research Lab"])
 with production:
     render()
 with research:
     research_panel()
+
+with lab:
+    ai_lab()

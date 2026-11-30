@@ -14,6 +14,9 @@ on:
       - '.github/workflows/fx-agents.yml'
   schedule:
     - cron: '45 21 * * 1-5'
+concurrency:
+  group: fx-lab-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -38,25 +41,12 @@ jobs:
           path: |
             usd_ars.sqlite
             research/champion_registry.json
+            research/lab_history.json
           key: fx-agents-v1-${{ github.run_id }}
           restore-keys: fx-agents-v1-
       - run: python -m compileall -q agents usd_ars_dashboard.py
       - run: python -m agents.data_agent
         if: github.event_name != 'pull_request'
-      - run: python -m agents.research_agent
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-      - run: python -m agents.window_research
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-      - run: python -m agents.champion_research
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-      - run: python -m agents.publication_agent
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-      - run: python -m agents.horizon_review
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-      - run: python -m agents.production_review
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-      - run: python -m agents.continuous_review
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - name: LLM research and validation
         if: github.event_name != 'pull_request'
         env:
@@ -69,15 +59,15 @@ jobs:
             python -m agents.llm_orchestrator
           fi
       - name: Publish research reports
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/*.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish FX agent research"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

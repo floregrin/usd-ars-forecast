@@ -1,5 +1,7 @@
 """Bounded LLM research loop. No generated code execution or production writes."""
 import json, os, sqlite3, subprocess, sys, time
+from agents.lab_memory import compact, context as memory_context, save
+
 from urllib.error import HTTPError
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -51,7 +53,7 @@ LOG = []
 def ask(role, context):
     prompt = Path("agents/prompts", role + ".md").read_text()
     body = {"systemInstruction":{"parts":[{"text":prompt}]},
-            "contents":[{"parts":[{"text":json.dumps(context, default=str)}]}],
+            "contents":[{"parts":[{"text":json.dumps(compact(context), default=str)[:48000]}]}],
             "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":2048}}
     print("Calling agent:",role,flush=True)
     raw=request_json("models/"+MODEL+":generateContent",body)
@@ -64,11 +66,11 @@ def ask(role, context):
 def reports():
     result={}
     for p in sorted(ROOT.glob("*.json")):
-        if p.name != "llm_latest.json":
+        if p.name not in {"llm_latest.json","lab_history.json","live_registry.json"}:
             raw=json.loads(p.read_text())
             if isinstance(raw,dict) and isinstance(raw.get("horizons"),dict):
                 raw={**raw,"horizons":{h:{k:v for k,v in x.items() if k not in {"review","rows","predictions"}} if isinstance(x,dict) else x for h,x in raw["horizons"].items()}}
-            result[p.name]=raw
+            result[p.name]=compact(raw)
     return result
 
 def run():
@@ -81,10 +83,11 @@ def run():
     if data.get("proceed") is not True: raise RuntimeError("Data engineer declined research: "+str(data.get("rationale")))
     feedback=None
     executed=set()
+    from agents.novel_experiment import run as novel_run
     for _ in range(2):
-        plan=ask("quantitative_researcher",{"data":data,"reports":reports(),"feedback":feedback})
+        plan=ask("quantitative_researcher",{"data":data,"reports":reports(),"feedback":feedback,"memory":memory_context()})
         selected=plan.get("tools",[])
-        if not isinstance(selected,list) or not 1<=len(selected)<=2 or any(not isinstance(t,str) or t not in TOOLS for t in selected):
+        if not isinstance(selected,list) or not 0<=len(selected)<=1 or any(not isinstance(t,str) or t not in TOOLS for t in selected):
             raise ValueError("Invalid tool plan")
         for name in dict.fromkeys(selected):
             if name in executed:
@@ -94,9 +97,14 @@ def run():
             subprocess.run([sys.executable,"-m","agents."+name],check=True,timeout=2400)
             executed.add(name)
             LOG.append({"tool":name,"status":"completed"})
+        if plan.get("novel") is True and "novel" not in executed:
+            spec=ask("research_developer",{"plan":plan,"memory":memory_context()})
+            novel_run(spec)
+            executed.add("novel")
         feedback=ask("model_validator",{"plan":plan,"executed_tools":sorted(executed),"reports":reports()})
         if feedback.get("revise") is not True: break
     ask("publication_manager",{"validation":feedback,"reports":reports()})
+    save({"timestamp":datetime.now(timezone.utc).isoformat(),"messages":LOG,"reports":reports()})
 
 if __name__=="__main__":
     status="failed"
