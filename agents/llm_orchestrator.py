@@ -1,25 +1,64 @@
 """Bounded LLM research loop. No generated code execution or production writes."""
-import json, os, sqlite3, subprocess, sys
+import json, os, sqlite3, subprocess, sys, time
+from urllib.error import HTTPError
 from pathlib import Path
 from urllib.request import Request, urlopen
 from datetime import datetime, timezone
 
 ROOT = Path("research")
 TOOLS = {"window_research", "champion_research", "continuous_review"}
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
+MODEL = os.getenv("GEMINI_MODEL", "")
+API = "https://generativelanguage.googleapis.com/v1beta/"
+def request_json(path, body=None):
+    key=os.environ["GEMINI_API_KEY"]
+    req=Request(API+path, data=None if body is None else json.dumps(body).encode(),
+                headers={"Content-Type":"application/json","x-goog-api-key":key})
+    for attempt in range(3):
+        try:
+            with urlopen(req,timeout=90) as response:
+                return json.load(response)
+        except HTTPError as exc:
+            detail=exc.read().decode(errors="replace").replace(key,"[REDACTED]")
+            if exc.code in (429,500,502,503,504) and attempt<2:
+                time.sleep(15*(attempt+1))
+                continue
+            raise RuntimeError(f"Gemini HTTP {exc.code}: {detail[:1500]}") from None
+
+def select_model():
+    global MODEL
+    available=[]
+    page="models?pageSize=100"
+    while page:
+        result=request_json(page)
+        available.extend(m["name"].removeprefix("models/") for m in result.get("models",[]) if "generateContent" in m.get("supportedGenerationMethods",[]))
+        token=result.get("nextPageToken")
+        if token:
+            from urllib.parse import quote
+            page="models?pageSize=100&pageToken="+quote(token,safe="")
+        else:
+            page=None
+    if MODEL:
+        if MODEL not in available: raise RuntimeError("Configured Gemini model unavailable: "+MODEL)
+    else:
+        preferred=["gemini-2.5-flash-lite","gemini-2.5-flash","gemini-3.1-flash-lite","gemini-3-flash-preview"]
+        candidates=[m for m in preferred if m in available]
+        candidates += sorted(m for m in available if m.startswith("gemini-") and "flash" in m and not any(x in m for x in ("image","audio","tts","live","robotics","preview","exp")))
+        if not candidates: raise RuntimeError("No suitable Gemini Flash text model available: "+str(available))
+        MODEL=candidates[0]
+    print("Selected Gemini model:",MODEL,flush=True)
+
 LOG = []
 def ask(role, context):
     prompt = Path("agents/prompts", role + ".md").read_text()
     body = {"systemInstruction":{"parts":[{"text":prompt}]},
             "contents":[{"parts":[{"text":json.dumps(context, default=str)}]}],
             "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":2048}}
-    req = Request("https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent",
-        data=json.dumps(body).encode(), headers={"Content-Type":"application/json","x-goog-api-key":os.environ["GEMINI_API_KEY"]})
-    with urlopen(req, timeout=90) as response:
-        raw=json.load(response)
+    print("Calling agent:",role,flush=True)
+    raw=request_json("models/"+MODEL+":generateContent",body)
     answer=json.loads("".join(p["text"] for p in raw["candidates"][0]["content"]["parts"] if "text" in p and not p.get("thought")))
     if not isinstance(answer,dict): raise ValueError("Expected JSON object")
     LOG.append({"role":role,"response":answer,"usage":raw.get("usageMetadata",{})})
+    print("Agent completed:",role,flush=True)
     return answer
 
 def reports():
@@ -34,11 +73,12 @@ def reports():
 
 def run():
     ROOT.mkdir(exist_ok=True)
+    select_model()
     with sqlite3.connect("usd_ars.sqlite") as db:
         summary=db.execute("SELECT COUNT(*), MIN(bar_end), MAX(bar_end), MAX(first_seen) FROM quotes").fetchone()
     context={"archive":summary,"now":datetime.now(timezone.utc).isoformat()}
     data=ask("data_engineer",context)
-    if data.get("proceed") is not True: return
+    if data.get("proceed") is not True: raise RuntimeError("Data engineer declined research: "+str(data.get("rationale")))
     feedback=None
     for _ in range(2):
         plan=ask("quantitative_researcher",{"data":data,"reports":reports(),"feedback":feedback})
