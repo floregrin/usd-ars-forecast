@@ -76,6 +76,31 @@ def historical_panel():
     finish(fig, ax)
 
 
+def prospective_panel(h,version):
+    st.caption("Prospective validation only — no reconstructed forecasts.")
+    path=SNAPSHOT/"prospective.json"
+    if not path.exists():
+        st.info("Awaiting first prospective publication.")
+        return
+    state=json.loads(path.read_text())
+    rows=[r for r in state["rows"] if r["horizon"]==h and r["version"]==version]
+    scored=[r for r in rows if r["status"]=="scored"]
+    st.metric("Live champion MAE",f"{sum(abs(r['actual']-r['prediction']) for r in scored)/len(scored):.2f}" if scored else "Not yet available")
+    st.caption(f"{len(scored)} scored · {sum(r['status']=='pending' for r in rows)} pending · {sum(r['status']=='unmatched' for r in rows)} unmatched · {version}")
+    if scored:
+        g=pd.DataFrame(scored).sort_values("target")
+        fig,ax=plt.subplots(figsize=(10,4))
+        t=pd.to_datetime(g.target,utc=True)
+        ax.plot(t,g.actual,"o-",label="Actual")
+        ax.plot(t,g.prediction,"o-",label="Issued champion")
+        finish(fig,ax)
+    else:
+        st.info("Waiting for actual forecasts to mature.")
+    trial=state["trials"].get(h)
+    if trial:st.caption(f"Shadow trial: {trial['status']} · {trial['gate']['n']}/20 non-overlapping pairs")
+    with st.expander("Promotion history"):
+        st.write([r for r in state["decisions"] if r["horizon"]==h])
+
 def approved_panel(bundle):
     forecast_tab, backtest_tab, lab = st.tabs(["Forecast","Backtesting","AI Research Lab"])
     with forecast_tab:
@@ -96,15 +121,7 @@ def approved_panel(bundle):
     with backtest_tab:
         h=st.select_slider("Backtesting horizon",HORIZONS,key="approved_backtest")
         row=bundle["horizons"][h]
-        st.metric("Champion MAE",f"{row['mae']:.2f}" if row["mae"] is not None else "Unavailable")
-        st.caption(f"{row['n']} matched forecasts · model {row['version']} · retrospective reconstruction, not live validation")
-        g=pd.DataFrame(row["backtest"])
-        if not g.empty:
-            fig,ax=plt.subplots(figsize=(10,4))
-            t=pd.to_datetime(g.target,utc=True)
-            ax.plot(t,g.actual,label="Actual")
-            ax.plot(t,g.prediction,label="Approved champion")
-            finish(fig,ax)
+        prospective_panel(h,row["version"])
     with lab:
         ai_lab()
 

@@ -2,18 +2,23 @@
 import hashlib,json,sqlite3
 from pathlib import Path
 import pandas as pd
+import prospective as live
 from fx_model import HORIZONS,TZ,make_pairs,fit_model,forecast,match
 def main():
     config=json.loads(Path("approved_champions.json").read_text())
     assert config["schema"]==1 and set(config["horizons"])==set(HORIZONS)
+    issued=pd.Timestamp.now(tz="UTC")
     with sqlite3.connect("usd_ars.sqlite") as db:
-        q=pd.read_sql_query("SELECT bar_end,close FROM prices ORDER BY bar_end",db)
+        q=pd.read_sql_query("SELECT bar_end,close FROM prices WHERE first_seen<=? AND bar_end<=? ORDER BY bar_end",db,params=(issued.timestamp(),issued.timestamp()))
     p=pd.Series(q.close.to_numpy(),index=pd.to_datetime(q.bar_end,unit="s",utc=True))
     assert len(p)>0 and (p>0).all()
     pairs=make_pairs(p)
     daily=p.groupby(p.index.tz_convert(TZ).normalize()).tail(1)
-    quote=p.index[-1]; issued=pd.Timestamp.now(tz="UTC")
+    quote=p.index[-1]
     if issued-quote>pd.Timedelta(days=4):raise RuntimeError("Stale quote archive")
+    state=live.load(config,issued)
+    live.nominate(state,config,issued)
+    digest=hashlib.sha256(q.to_csv(index=False).encode()).hexdigest()
     result={"issued_at":issued.isoformat(),"quote_at":quote.isoformat(),"base_price":float(p.iloc[-1]),"horizons":{},"history":[{"time":t.isoformat(),"close":float(v)} for t,v in daily.tail(365).items()]}
     for h,offset in HORIZONS.items():
         spec=config["horizons"][h]; months=int(spec["months"]); weight=float(spec["xgb_weight"])
@@ -27,6 +32,7 @@ def main():
         target=issued.tz_convert(TZ)+offset
         pred=predict(quote,float(p.iloc[-1]),target)
         if pred is None:raise RuntimeError("Insufficient training data: "+h)
+        live.issue(state,h,spec,pairs,quote,float(p.iloc[-1]),issued,target,pred,digest)
         rows=[]
         for t in daily.index[::5]:
             due=t.tz_convert(TZ)+offset
@@ -42,4 +48,6 @@ def main():
         result["horizons"][h]={"version":version,"config":spec,"target":target.isoformat(),"prediction":pred,"mae":mae,"n":len(scored),"backtest":scored}
     out=Path("snapshot/approved_champions.json")
     out.write_text(json.dumps(result,allow_nan=False,indent=2))
+    live.PATH.write_text(json.dumps(state,allow_nan=False,indent=2))
+    live.REG.write_text(json.dumps(config,allow_nan=False,indent=2))
 if __name__=="__main__":main()
