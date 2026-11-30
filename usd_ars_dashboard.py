@@ -169,6 +169,22 @@ def render():
 
 def research_panel():
     st.header("Quantitative research · Reviewed predictors")
+    review_path = Path(__file__).with_name("research") / "horizon_review.json"
+    if review_path.exists():
+        review = json.loads(review_path.read_text())
+        st.caption(review["as_of"] + " · " + review["method"])
+        rows = []
+        errors = {}
+        for h, c in review["horizons"].items():
+            scores = c.get("holdout_mae", {})
+            errors[h] = scores
+            rows.append({"horizon": h, "selected on earlier data": c["selected"],
+                         "forecast": c["forecast"], "best observed on holdout": c.get("best_observed"),
+                         "holdout observations": c.get("holdout_n"), "status": c["status"]})
+        st.dataframe(pd.DataFrame(rows), hide_index=True)
+        st.subheader("Matched holdout MAE · lower is better")
+        st.dataframe(pd.DataFrame(errors).T.reindex(HORIZONS))
+        st.download_button("Download horizon review", review_path.read_bytes(), "horizon_review.json")
     champion_path = Path(__file__).with_name("research") / "champions.json"
     if champion_path.exists():
         report = json.loads(champion_path.read_text())
