@@ -31,6 +31,7 @@ jobs:
       - run: python -m agents.window_research
       - run: python -m agents.champion_research
       - run: python -m agents.publication_agent
+      - run: python -m agents.horizon_review
       - name: Publish research reports
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
