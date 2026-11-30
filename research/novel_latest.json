@@ -1,0 +1,112 @@
+{
+  "spec": {
+    "method": "median_drift",
+    "months": 24,
+    "lookback": 180,
+    "weight": 0.45,
+    "rationale": "Exploiting median drift on cross-sectional G10 FX momentum dynamically adjusted by emerging market sovereign yield spread spillover metrics mitigates outlier distortion and captures regime-dependent macroeconomic shifts."
+  },
+  "as_of": "2026-11-30 19:00:00+00:00",
+  "data_sha256": "4366c3fbe026eae7a24d92a1b2f4195fba2e6a6c3fe2edf54f613c160ea49b9c",
+  "horizons": {
+    "1D": {
+      "n": 54,
+      "incumbent_mae": 4.0859262589881,
+      "challenger_mae": 4.071831298267089,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "weight": 0.09
+      }
+    },
+    "7D": {
+      "n": 55,
+      "incumbent_mae": 18.486798344180816,
+      "challenger_mae": 18.79115142906471,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "weight": 0.26
+      }
+    },
+    "14D": {
+      "n": 54,
+      "incumbent_mae": 24.58751573962834,
+      "challenger_mae": 25.199967278605794,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "weight": 0.22
+      }
+    },
+    "1M": {
+      "n": 48,
+      "incumbent_mae": 24.629967057441217,
+      "challenger_mae": 27.555958983035023,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.1
+        },
+        "weight": 0.22
+      }
+    },
+    "3M": {
+      "n": 48,
+      "incumbent_mae": 69.15999055041719,
+      "challenger_mae": 80.5551677800972,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "weight": 0.2
+      }
+    },
+    "6M": {
+      "n": 41,
+      "incumbent_mae": 96.70121920376897,
+      "challenger_mae": 142.59225413048173,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "weight": 0.25
+      }
+    },
+    "1Y": {
+      "n": 24,
+      "incumbent_mae": 86.82715224585097,
+      "challenger_mae": 157.6322641387122,
+      "incumbent": {
+        "months": 48,
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "weight": 0.15
+      }
+    }
+  },
+  "method": "Matched retrospective comparison; not live approval"
+}
