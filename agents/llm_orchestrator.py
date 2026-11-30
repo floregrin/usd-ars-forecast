@@ -76,27 +76,39 @@ def run():
     select_model()
     with sqlite3.connect("usd_ars.sqlite") as db:
         summary=db.execute("SELECT COUNT(*), MIN(bar_end), MAX(bar_end), MAX(first_seen) FROM quotes").fetchone()
-    context={"archive":summary,"now":datetime.now(timezone.utc).isoformat()}
+    context={"archive":summary,"data_health":json.loads((ROOT/"data_health.json").read_text()),"now":datetime.now(timezone.utc).isoformat()}
     data=ask("data_engineer",context)
     if data.get("proceed") is not True: raise RuntimeError("Data engineer declined research: "+str(data.get("rationale")))
     feedback=None
+    executed=set()
     for _ in range(2):
         plan=ask("quantitative_researcher",{"data":data,"reports":reports(),"feedback":feedback})
         selected=plan.get("tools",[])
         if not isinstance(selected,list) or not 1<=len(selected)<=2 or any(not isinstance(t,str) or t not in TOOLS for t in selected):
             raise ValueError("Invalid tool plan")
         for name in dict.fromkeys(selected):
+            if name in executed:
+                LOG.append({"tool":name,"status":"reused_same_run"})
+                continue
+            print("Executing research tool:",name,flush=True)
             subprocess.run([sys.executable,"-m","agents."+name],check=True,timeout=2400)
+            executed.add(name)
             LOG.append({"tool":name,"status":"completed"})
-        feedback=ask("model_validator",{"plan":plan,"reports":reports()})
+        feedback=ask("model_validator",{"plan":plan,"executed_tools":sorted(executed),"reports":reports()})
         if feedback.get("revise") is not True: break
     ask("publication_manager",{"validation":feedback,"reports":reports()})
 
 if __name__=="__main__":
     status="failed"
     try:
-        run()
+        if "--preflight" in sys.argv:
+            select_model()
+            raw=request_json("models/"+MODEL+":generateContent",{"contents":[{"parts":[{"text":"Reply with OK."}]}],"generationConfig":{"maxOutputTokens":128}})
+            if not raw.get("candidates"): raise RuntimeError("Gemini preflight returned no candidates")
+            print("Gemini generation preflight passed",flush=True)
+        else:
+            run()
         status="completed"
     finally:
         ROOT.mkdir(exist_ok=True)
-        (ROOT/"llm_latest.json").write_text(json.dumps({"status":status,"model":MODEL,"timestamp":datetime.now(timezone.utc).isoformat(),"messages":LOG},indent=2))
+        (ROOT/("llm_preflight.json" if "--preflight" in sys.argv else "llm_latest.json")).write_text(json.dumps({"status":status,"model":MODEL,"timestamp":datetime.now(timezone.utc).isoformat(),"messages":LOG},indent=2))
