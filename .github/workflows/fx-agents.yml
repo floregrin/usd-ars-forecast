@@ -1,6 +1,12 @@
 name: FX agents
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'agents/**'
+      - 'usd_ars_dashboard.py'
+      - '.github/workflows/fx-agents.yml'
   pull_request:
     paths:
       - 'agents/**'
@@ -33,6 +39,7 @@ jobs:
       - run: python -m agents.publication_agent
       - run: python -m agents.horizon_review
       - run: python -m agents.production_review
+      - run: python -m agents.continuous_review
       - name: Publish research reports
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
