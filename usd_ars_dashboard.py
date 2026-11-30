@@ -107,7 +107,12 @@ def approved_panel(bundle):
         h=st.select_slider("Prediction horizon",HORIZONS,key="approved_forecast")
         row=bundle["horizons"][h]
         st.metric("Approved champion prediction",f"{row['prediction']:,.2f}")
-        st.caption(f"Quote: {bundle['base_price']:,.2f} · {bundle['quote_at']} · Issued: {bundle['issued_at']} · Target: {row['target']}")
+        a,b=st.columns(2)
+        a.metric("Reference USD/ARS",f"{bundle['base_price']:,.2f}")
+        b.metric("Target date",pd.Timestamp(row["target"]).tz_convert(TZ).strftime("%d %b %Y"))
+        st.caption(f"Updated {pd.Timestamp(bundle['issued_at']).tz_convert(TZ):%d %b %Y}")
+        with st.expander("Forecast details"):
+            st.write({"Quote time":bundle["quote_at"],"Issue time":bundle["issued_at"],"Target time":row["target"]})
         if pd.Timestamp.now(tz="UTC")-pd.Timestamp(bundle["quote_at"])>pd.Timedelta(hours=24):
             st.warning("Quote snapshot is more than 24 hours old.")
         st.caption(f"Model version: {row['version']}")
@@ -121,7 +126,21 @@ def approved_panel(bundle):
     with backtest_tab:
         h=st.select_slider("Backtesting horizon",HORIZONS,key="approved_backtest")
         row=bundle["horizons"][h]
-        prospective_panel(h,row["version"])
+        historical,live=st.tabs(["Historical performance","Live validation"])
+        with historical:
+            st.metric("Historical champion MAE",f"{row['mae']:.2f}" if row["mae"] is not None else "Unavailable")
+            st.caption(f"{row['n']} matched historical forecasts · ARS per USD")
+            st.caption("Retrospective reconstruction; not independent prospective evidence.")
+            g=pd.DataFrame(row["backtest"])
+            if not g.empty:
+                g=g.sort_values("target")
+                fig,ax=plt.subplots(figsize=(10,4))
+                t=pd.to_datetime(g.target,utc=True).dt.tz_convert(TZ)
+                ax.plot(t,g.actual,"o-",label="Actual")
+                ax.plot(t,g.prediction,"o-",label="Champion")
+                finish(fig,ax)
+        with live:
+            prospective_panel(h,row["version"])
     with lab:
         ai_lab()
 
