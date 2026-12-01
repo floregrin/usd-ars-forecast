@@ -18,6 +18,9 @@ def run():
     origins=p.groupby(p.index.tz_convert(TZ).normalize()).tail(1).index[::5]
     for h,offset in HORIZONS.items():
         spec=specs[h]
+        if spec.get("method","xgboost_blend")!="xgboost_blend":
+            out["horizons"][h]={"status":"retained; legacy grid not applicable to this method","champion":spec}
+            continue
         production={"months":spec["months"],"params":spec["params"],"weight":spec["xgb_weight"]}
         old=prior.get("horizons",{}).get(h,{})
         incumbent=production
