@@ -16,19 +16,22 @@ def main():
     daily=p.groupby(p.index.tz_convert(TZ).normalize()).tail(1)
     quote=p.index[-1]
     if issued-quote>pd.Timedelta(days=4):raise RuntimeError("Stale quote archive")
+    before=json.loads(json.dumps(config["horizons"]))
+    out=Path("snapshot/approved_champions.json")
+    old=json.loads(out.read_text()) if out.exists() else {"horizons":{}}
     state=live.load(config,issued)
     live.nominate(state,config,issued)
     digest=hashlib.sha256(q.to_csv(index=False).encode()).hexdigest()
     result={"issued_at":issued.isoformat(),"quote_at":quote.isoformat(),"base_price":float(p.iloc[-1]),"horizons":{},"history":[{"time":t.isoformat(),"close":float(v)} for t,v in daily.tail(365).items()]}
     for h,offset in HORIZONS.items():
-        spec=config["horizons"][h]; months=int(spec["months"]); weight=float(spec["xgb_weight"])
-        assert 1<=months<=48 and 0<=weight<=1
-        version=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()[:16]
+        spec=config["horizons"][h]
+        version=live.version(spec)
+        prior=old["horizons"].get(h,{})
+        previous=before[h] if before[h]!=spec else prior.get("previous_config",prior.get("config",spec))
+        if prior.get("config",spec)!=spec:
+            previous=prior["config"]
         def predict(t,base,target):
-            if weight==0:return float(base)
-            train=pairs[(pairs.start>=t-pd.DateOffset(months=months))&(pairs.end<=t)]
-            if len(train)<40:return None
-            return forecast(fit_model(train,spec["params"]),base,t,target,weight)[1]
+            return live.predict(spec,pairs,t,base,target)
         target=issued.tz_convert(TZ)+offset
         pred=predict(quote,float(p.iloc[-1]),target)
         if pred is None:raise RuntimeError("Insufficient training data: "+h)
@@ -43,14 +46,12 @@ def main():
         scored=[]
         for t,due,end,actual in rows[-24:]:
             y=predict(t,float(p.loc[t]),due)
-            if y is not None:
-                base=float(p.loc[t])
-                row={"target":due.isoformat(),"actual":actual,"prediction":y,"no_change":base}
-                if weight>0:
-                    row["xgboost"]=base+(y-base)/weight
-                scored.append(row)
-        mae=sum(abs(x["actual"]-x["prediction"]) for x in scored)/len(scored) if scored else None
-        result["horizons"][h]={"version":version,"config":spec,"target":target.isoformat(),"prediction":pred,"mae":mae,"n":len(scored),"backtest":scored}
+            base=float(p.loc[t])
+            prev=y if previous==spec else live.predict(previous,pairs,t,base,due)
+            if y is not None and prev is not None:
+                scored.append({"origin":t.isoformat(),"target":due.isoformat(),"actual_at":end.isoformat(),"actual":actual,"prediction":y,"current_champion":y,"previous_champion":prev,"no_change":base})
+        metrics={k:sum(abs(x["actual"]-x[k]) for x in scored)/len(scored) if scored else None for k in ("current_champion","previous_champion","no_change")}
+        result["horizons"][h]={"version":version,"config":spec,"previous_config":previous,"previous_version":live.version(previous),"target":target.isoformat(),"prediction":pred,"mae":metrics["current_champion"],"metrics":metrics,"n":len(scored),"backtest":scored}
     out=Path("snapshot/approved_champions.json")
     out.write_text(json.dumps(result,allow_nan=False,indent=2))
     live.PATH.write_text(json.dumps(state,allow_nan=False,indent=2))
