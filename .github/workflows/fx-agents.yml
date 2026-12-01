@@ -1,0 +1,75 @@
+name: FX agents
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, fx-agents-v1]
+    paths:
+      - 'agents/**'
+      - 'usd_ars_dashboard.py'
+      - '.github/workflows/fx-agents.yml'
+  pull_request:
+    paths:
+      - 'agents/**'
+      - 'usd_ars_dashboard.py'
+      - '.github/workflows/fx-agents.yml'
+  schedule:
+    - cron: '45 21 * * 1-5'
+concurrency:
+  group: fx-lab-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  agents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Gemini generation preflight
+        if: github.event_name != 'pull_request'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m agents.llm_orchestrator --preflight
+      - run: pip install -r requirements-training.txt
+        if: github.event_name != 'pull_request'
+      - uses: actions/cache@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: |
+            usd_ars.sqlite
+            research/champion_registry.json
+            research/lab_history.json
+          key: fx-agents-v1-${{ github.run_id }}
+          restore-keys: fx-agents-v1-
+      - run: python -m compileall -q agents usd_ars_dashboard.py
+      - run: python -m agents.data_agent
+        if: github.event_name != 'pull_request'
+      - name: LLM research and validation
+        if: github.event_name != 'pull_request'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY is missing"
+            exit 1
+          else
+            python -m agents.llm_orchestrator
+          fi
+      - name: Publish research reports
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/*.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish FX agent research"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fx-agent-reports
+          path: research/

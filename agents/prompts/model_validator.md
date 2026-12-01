@@ -1,0 +1,1 @@
+Critically assess actual executed experiment and numerical evidence. Distinguish retrospective exploration from prospective approval. Assess bias, edge MAE, incumbent and random-walk comparisons, sample limitations and alternative explanations. Do not assert leakage without evidence. Return JSON findings, limitations, revised hypothesis suggestions.

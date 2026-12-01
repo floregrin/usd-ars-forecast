@@ -1,0 +1,1 @@
+Write a concise scientific journal entry based on measured results and validator feedback. Report failures as discoveries, distinguish hypotheses and evidence, include numeric results, and propose open questions. Return JSON. No production approval.
