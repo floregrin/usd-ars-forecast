@@ -63,16 +63,16 @@ def nominate(state,config,now):
     for h,e in candidates.items():
         if h not in HORIZONS or state["trials"].get(h,{}).get("status")=="active":continue
         try:
-            c=e["challenger"];p=c["params"]
-            if set(p)-{"max_depth","n_estimators","learning_rate"}:continue
-            if not all(isinstance(v,(int,float)) and math.isfinite(v) for v in p.values()):continue
-            if not 1<=p.get("max_depth",6)<=10 or not 1<=p.get("n_estimators",100)<=500 or not 0<p.get("learning_rate",.3)<=1:continue
-            s={"months":int(c["months"]),"xgb_weight":float(c["weight"]),"params":p}
-            if not 1<=s["months"]<=48 or not 0<=s["xgb_weight"]<=1:continue
+            c=e["challenger"]
             if e.get("holdout_n",0)<20 or (e.get("improvement_pct") or 0)<5:continue
             inc=version(config["horizons"][h])
             old=e["previous_champion"]
-            if version({"months":old["months"],"params":old["params"],"xgb_weight":old["weight"]})!=inc:continue
+            def normalize(c):
+                if "weight" in c and "method" not in c:
+                    return {"months":int(c["months"]),"params":c["params"],"xgb_weight":float(c["weight"])}
+                return c
+            s=normalize(c)
+            if version(normalize(old))!=inc:continue
             if version(s)==inc or any(d["horizon"]==h and d["trial"]["candidate"]==s and d["trial"]["incumbent"]==inc for d in state["decisions"]):continue
             state["trials"][h]={"id":h+version(s)+now.isoformat(),"candidate":s,"incumbent":inc,"status":"active","gate":{"n":0,"required":POLICY[h][0],"passed":False}}
         except (KeyError,TypeError,ValueError):continue
@@ -81,6 +81,11 @@ def issue(state,h,s,pairs,quote,base,now,target,pred,digest):
     r={"horizon":h,"issued_at":now.isoformat(),"quote_at":quote.isoformat(),"target":target.isoformat(),"base":base,"prediction":pred,"version":version(s),"config":s,"data_sha256":digest,"status":"pending"}
     t=state["trials"].get(h,{})
     if t.get("status")=="active" and t["incumbent"]==version(s):
-        b=predict(t["candidate"],pairs,quote,base,target)
+        try:
+            b=predict(t["candidate"],pairs,quote,base,target)
+        except Exception as exc:
+            t["status"]="execution_failed"
+            t["error"]=type(exc).__name__+": "+str(exc)
+            b=None
         if b is not None:r.update(trial_id=t["id"],challenger=b,challenger_config=t["candidate"])
     state["rows"].append(r)
