@@ -1,6 +1,6 @@
 {
-  "issued_at": "2026-12-01T02:08:51.600442+00:00",
-  "quote_at": "2026-12-01T01:00:00+00:00",
+  "issued_at": "2026-12-01T02:15:41.730797+00:00",
+  "quote_at": "2026-12-01T02:09:00+00:00",
   "base_price": 1609.5,
   "horizons": {
     "1D": {
@@ -14,178 +14,265 @@
         "xgb_weight": 0.09,
         "months": 48
       },
-      "target": "2026-12-01T23:08:51.600442-03:00",
-      "prediction": 1609.6545443673858,
+      "previous_config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.09,
+        "months": 48
+      },
+      "previous_version": "9d402ea028631830",
+      "target": "2026-12-01T23:15:41.730797-03:00",
+      "prediction": 1609.7451552803104,
       "mae": 1.701260130283752,
+      "metrics": {
+        "current_champion": 1.701260130283752,
+        "previous_champion": 1.701260130283752,
+        "no_change": 1.6564381917317708
+      },
       "n": 24,
       "backtest": [
         {
+          "origin": "2026-07-02T21:00:00+00:00",
           "target": "2026-07-03T18:00:00-03:00",
+          "actual_at": "2026-07-03T21:00:00+00:00",
           "actual": 1488.0,
           "prediction": 1488.1389605373456,
-          "no_change": 1488.0,
-          "xgboost": 1489.5440059705068
+          "current_champion": 1488.1389605373456,
+          "previous_champion": 1488.1389605373456,
+          "no_change": 1488.0
         },
         {
+          "origin": "2026-07-09T02:00:00+00:00",
           "target": "2026-07-09T23:00:00-03:00",
+          "actual_at": "2026-07-10T02:00:00+00:00",
           "actual": 1487.0,
           "prediction": 1487.1412940075238,
-          "no_change": 1487.0,
-          "xgboost": 1488.5699334169312
+          "current_champion": 1487.1412940075238,
+          "previous_champion": 1487.1412940075238,
+          "no_change": 1487.0
         },
         {
+          "origin": "2026-07-14T22:00:00+00:00",
           "target": "2026-07-15T19:00:00-03:00",
+          "actual_at": "2026-07-16T02:00:00+00:00",
           "actual": 1475.5,
           "prediction": 1470.1354314066282,
-          "no_change": 1470.0,
-          "xgboost": 1471.5047934069798
+          "current_champion": 1470.1354314066282,
+          "previous_champion": 1470.1354314066282,
+          "no_change": 1470.0
         },
         {
+          "origin": "2026-07-20T21:00:00+00:00",
           "target": "2026-07-21T18:00:00-03:00",
+          "actual_at": "2026-07-21T21:00:00+00:00",
           "actual": 1477.5,
           "prediction": 1481.1324751125944,
-          "no_change": 1481.0,
-          "xgboost": 1482.4719456954936
+          "current_champion": 1481.1324751125944,
+          "previous_champion": 1481.1324751125944,
+          "no_change": 1481.0
         },
         {
+          "origin": "2026-07-27T01:00:00+00:00",
           "target": "2026-07-27T22:00:00-03:00",
+          "actual_at": "2026-07-28T01:00:00+00:00",
           "actual": 1496.5,
           "prediction": 1496.1409241523781,
-          "no_change": 1496.0,
-          "xgboost": 1497.5658239153126
+          "current_champion": 1496.1409241523781,
+          "previous_champion": 1496.1409241523781,
+          "no_change": 1496.0
         },
         {
+          "origin": "2026-07-31T18:00:00+00:00",
           "target": "2026-08-01T15:00:00-03:00",
+          "actual_at": "2026-08-03T00:00:00+00:00",
           "actual": 1485.0,
           "prediction": 1485.1367587855464,
-          "no_change": 1485.0,
-          "xgboost": 1486.5195420616262
+          "current_champion": 1485.1367587855464,
+          "previous_champion": 1485.1367587855464,
+          "no_change": 1485.0
         },
         {
+          "origin": "2026-08-14T02:00:00+00:00",
           "target": "2026-08-14T23:00:00-03:00",
+          "actual_at": "2026-08-17T01:00:00+00:00",
           "actual": 1487.5,
           "prediction": 1491.6340367064702,
-          "no_change": 1491.5,
-          "xgboost": 1492.9892967385574
+          "current_champion": 1491.6340367064702,
+          "previous_champion": 1491.6340367064702,
+          "no_change": 1491.5
         },
         {
+          "origin": "2026-08-20T02:00:00+00:00",
           "target": "2026-08-20T23:00:00-03:00",
+          "actual_at": "2026-08-21T14:00:00+00:00",
           "actual": 1497.0,
           "prediction": 1497.1342322931162,
-          "no_change": 1497.0,
-          "xgboost": 1498.4914699235128
+          "current_champion": 1497.1342322931162,
+          "previous_champion": 1497.1342322931162,
+          "no_change": 1497.0
         },
         {
+          "origin": "2026-08-25T23:00:00+00:00",
           "target": "2026-08-26T20:00:00-03:00",
+          "actual_at": "2026-08-26T23:00:00+00:00",
           "actual": 1513.5,
           "prediction": 1511.6376599675812,
-          "no_change": 1511.5,
-          "xgboost": 1513.0295551953461
+          "current_champion": 1511.6376599675812,
+          "previous_champion": 1511.6376599675812,
+          "no_change": 1511.5
         },
         {
+          "origin": "2026-09-02T02:00:00+00:00",
           "target": "2026-09-02T23:00:00-03:00",
+          "actual_at": "2026-09-03T02:00:00+00:00",
           "actual": 1510.5,
           "prediction": 1512.6382417042146,
-          "no_change": 1512.5,
-          "xgboost": 1514.0360189357175
+          "current_champion": 1512.6382417042146,
+          "previous_champion": 1512.6382417042146,
+          "no_change": 1512.5
         },
         {
+          "origin": "2026-09-08T02:00:00+00:00",
           "target": "2026-09-08T23:00:00-03:00",
+          "actual_at": "2026-09-09T02:00:00+00:00",
           "actual": 1511.5,
           "prediction": 1511.1334736940023,
-          "no_change": 1511.0,
-          "xgboost": 1512.4830410444702
+          "current_champion": 1511.1334736940023,
+          "previous_champion": 1511.1334736940023,
+          "no_change": 1511.0
         },
         {
+          "origin": "2026-09-15T02:00:00+00:00",
           "target": "2026-09-15T23:00:00-03:00",
+          "actual_at": "2026-09-16T02:00:00+00:00",
           "actual": 1506.0,
           "prediction": 1507.632777933373,
-          "no_change": 1507.5,
-          "xgboost": 1508.9753103708117
+          "current_champion": 1507.632777933373,
+          "previous_champion": 1507.632777933373,
+          "no_change": 1507.5
         },
         {
+          "origin": "2026-09-21T02:00:00+00:00",
           "target": "2026-09-21T23:00:00-03:00",
+          "actual_at": "2026-09-22T03:00:00+00:00",
           "actual": 1514.0,
           "prediction": 1514.1327461080984,
-          "no_change": 1514.0,
-          "xgboost": 1515.4749567566494
+          "current_champion": 1514.1327461080984,
+          "previous_champion": 1514.1327461080984,
+          "no_change": 1514.0
         },
         {
+          "origin": "2026-09-25T20:00:00+00:00",
           "target": "2026-09-26T17:00:00-03:00",
+          "actual_at": "2026-09-28T00:00:00+00:00",
           "actual": 1524.5,
           "prediction": 1524.6335726230632,
-          "no_change": 1524.5,
-          "xgboost": 1525.9841402562574
+          "current_champion": 1524.6335726230632,
+          "previous_champion": 1524.6335726230632,
+          "no_change": 1524.5
         },
         {
+          "origin": "2026-10-01T19:00:00+00:00",
           "target": "2026-10-02T16:00:00-03:00",
+          "actual_at": "2026-10-02T20:00:00+00:00",
           "actual": 1524.25,
           "prediction": 1524.387508641339,
-          "no_change": 1524.25,
-          "xgboost": 1525.7778737926565
+          "current_champion": 1524.387508641339,
+          "previous_champion": 1524.387508641339,
+          "no_change": 1524.25
         },
         {
+          "origin": "2026-10-08T02:00:00+00:00",
           "target": "2026-10-08T23:00:00-03:00",
+          "actual_at": "2026-10-09T02:00:00+00:00",
           "actual": 1516.0,
           "prediction": 1517.1316158473019,
-          "no_change": 1517.0,
-          "xgboost": 1518.4623983033541
+          "current_champion": 1517.1316158473019,
+          "previous_champion": 1517.1316158473019,
+          "no_change": 1517.0
         },
         {
+          "origin": "2026-10-14T22:00:00+00:00",
           "target": "2026-10-15T19:00:00-03:00",
+          "actual_at": "2026-10-15T22:00:00+00:00",
           "actual": 1512.5,
           "prediction": 1513.1310203826251,
-          "no_change": 1513.0,
-          "xgboost": 1514.4557820291682
+          "current_champion": 1513.1310203826251,
+          "previous_champion": 1513.1310203826251,
+          "no_change": 1513.0
         },
         {
+          "origin": "2026-10-21T02:00:00+00:00",
           "target": "2026-10-21T23:00:00-03:00",
+          "actual_at": "2026-10-22T02:00:00+00:00",
           "actual": 1525.5,
           "prediction": 1524.629601790794,
-          "no_change": 1524.5,
-          "xgboost": 1525.94001989771
+          "current_champion": 1524.629601790794,
+          "previous_champion": 1524.629601790794,
+          "no_change": 1524.5
         },
         {
+          "origin": "2026-10-27T01:00:00+00:00",
           "target": "2026-10-27T22:00:00-03:00",
+          "actual_at": "2026-10-28T01:00:00+00:00",
           "actual": 1538.2454833984375,
           "prediction": 1540.63139115256,
-          "no_change": 1540.5,
-          "xgboost": 1541.95990169511
+          "current_champion": 1540.63139115256,
+          "previous_champion": 1540.63139115256,
+          "no_change": 1540.5
         },
         {
+          "origin": "2026-11-03T02:55:00+00:00",
           "target": "2026-11-03T23:55:00-03:00",
+          "actual_at": "2026-11-04T03:00:00+00:00",
           "actual": 1550.5,
           "prediction": 1545.1273839840917,
-          "no_change": 1545.0,
-          "xgboost": 1546.415377601019
+          "current_champion": 1545.1273839840917,
+          "previous_champion": 1545.1273839840917,
+          "no_change": 1545.0
         },
         {
+          "origin": "2026-11-10T02:26:00+00:00",
           "target": "2026-11-10T23:26:00-03:00",
+          "actual_at": "2026-11-11T02:50:00+00:00",
           "actual": 1545.25,
           "prediction": 1545.3756966888136,
-          "no_change": 1545.25,
-          "xgboost": 1546.6466298757068
+          "current_champion": 1545.3756966888136,
+          "previous_champion": 1545.3756966888136,
+          "no_change": 1545.25
         },
         {
+          "origin": "2026-11-16T02:19:00+00:00",
           "target": "2026-11-16T23:19:00-03:00",
+          "actual_at": "2026-11-17T02:33:00+00:00",
           "actual": 1549.5,
           "prediction": 1543.6198165284732,
-          "no_change": 1543.5,
-          "xgboost": 1544.8312947608129
+          "current_champion": 1543.6198165284732,
+          "previous_champion": 1543.6198165284732,
+          "no_change": 1543.5
         },
         {
+          "origin": "2026-11-20T23:00:00+00:00",
           "target": "2026-11-21T20:00:00-03:00",
+          "actual_at": "2026-11-23T00:22:00+00:00",
           "actual": 1579.5,
           "prediction": 1579.6399039145729,
-          "no_change": 1579.5,
-          "xgboost": 1581.0544879396984
+          "current_champion": 1579.6399039145729,
+          "previous_champion": 1579.6399039145729,
+          "no_change": 1579.5
         },
         {
+          "origin": "2026-11-26T23:00:00+00:00",
           "target": "2026-11-27T20:00:00-03:00",
+          "actual_at": "2026-11-27T23:00:00+00:00",
           "actual": 1605.0,
           "prediction": 1601.1522143893621,
-          "no_change": 1601.0,
-          "xgboost": 1602.6912709929127
+          "current_champion": 1601.1522143893621,
+          "previous_champion": 1601.1522143893621,
+          "no_change": 1601.0
         }
       ]
     },
@@ -200,178 +287,265 @@
         "xgb_weight": 0.26,
         "months": 48
       },
-      "target": "2026-12-07T23:08:51.600442-03:00",
-      "prediction": 1611.7746645078773,
+      "previous_config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.26,
+        "months": 48
+      },
+      "previous_version": "6051da70e638c81f",
+      "target": "2026-12-07T23:15:41.730797-03:00",
+      "prediction": 1614.152928218086,
       "mae": 9.000227217868021,
+      "metrics": {
+        "current_champion": 9.000227217868021,
+        "previous_champion": 9.000227217868021,
+        "no_change": 9.270645141601562
+      },
       "n": 24,
       "backtest": [
         {
+          "origin": "2026-07-02T21:00:00+00:00",
           "target": "2026-07-09T18:00:00-03:00",
+          "actual_at": "2026-07-09T22:00:00+00:00",
           "actual": 1487.0,
           "prediction": 1490.4259422362666,
-          "no_change": 1488.0,
-          "xgboost": 1497.3305470625637
+          "current_champion": 1490.4259422362666,
+          "previous_champion": 1490.4259422362666,
+          "no_change": 1488.0
         },
         {
+          "origin": "2026-07-09T02:00:00+00:00",
           "target": "2026-07-15T23:00:00-03:00",
+          "actual_at": "2026-07-16T02:00:00+00:00",
           "actual": 1475.5,
           "prediction": 1489.4097379807483,
-          "no_change": 1487.0,
-          "xgboost": 1496.2682230028781
+          "current_champion": 1489.4097379807483,
+          "previous_champion": 1489.4097379807483,
+          "no_change": 1487.0
         },
         {
+          "origin": "2026-07-14T22:00:00+00:00",
           "target": "2026-07-21T19:00:00-03:00",
+          "actual_at": "2026-07-21T23:00:00+00:00",
           "actual": 1477.5,
           "prediction": 1472.3500610906858,
-          "no_change": 1470.0,
-          "xgboost": 1479.0386965026378
+          "current_champion": 1472.3500610906858,
+          "previous_champion": 1472.3500610906858,
+          "no_change": 1470.0
         },
         {
+          "origin": "2026-07-20T21:00:00+00:00",
           "target": "2026-07-27T18:00:00-03:00",
+          "actual_at": "2026-07-27T21:00:00+00:00",
           "actual": 1496.5,
           "prediction": 1483.3491288341336,
-          "no_change": 1481.0,
-          "xgboost": 1490.0351109005137
+          "current_champion": 1483.3491288341336,
+          "previous_champion": 1483.3491288341336,
+          "no_change": 1481.0
         },
         {
+          "origin": "2026-07-27T01:00:00+00:00",
           "target": "2026-08-02T22:00:00-03:00",
+          "actual_at": "2026-08-03T03:00:00+00:00",
           "actual": 1485.0,
           "prediction": 1498.3622435930708,
-          "no_change": 1496.0,
-          "xgboost": 1505.0855522810416
+          "current_champion": 1498.3622435930708,
+          "previous_champion": 1498.3622435930708,
+          "no_change": 1496.0
         },
         {
+          "origin": "2026-07-31T18:00:00+00:00",
           "target": "2026-08-07T15:00:00-03:00",
+          "actual_at": "2026-08-07T18:00:00+00:00",
           "actual": 1498.5,
           "prediction": 1487.3164907345285,
-          "no_change": 1485.0,
-          "xgboost": 1493.9095797481866
+          "current_champion": 1487.3164907345285,
+          "previous_champion": 1487.3164907345285,
+          "no_change": 1485.0
         },
         {
+          "origin": "2026-08-06T23:00:00+00:00",
           "target": "2026-08-13T20:00:00-03:00",
+          "actual_at": "2026-08-14T02:00:00+00:00",
           "actual": 1491.5,
           "prediction": 1501.8330052694503,
-          "no_change": 1499.5,
-          "xgboost": 1508.4730971901934
+          "current_champion": 1501.8330052694503,
+          "previous_champion": 1501.8330052694503,
+          "no_change": 1499.5
         },
         {
+          "origin": "2026-08-14T02:00:00+00:00",
           "target": "2026-08-20T23:00:00-03:00",
+          "actual_at": "2026-08-21T14:00:00+00:00",
           "actual": 1497.0,
           "prediction": 1493.7816218614935,
-          "no_change": 1491.5,
-          "xgboost": 1500.2754686980518
+          "current_champion": 1493.7816218614935,
+          "previous_champion": 1493.7816218614935,
+          "no_change": 1491.5
         },
         {
+          "origin": "2026-08-20T02:00:00+00:00",
           "target": "2026-08-26T23:00:00-03:00",
+          "actual_at": "2026-08-27T02:00:00+00:00",
           "actual": 1514.25,
           "prediction": 1499.3061699827892,
-          "no_change": 1497.0,
-          "xgboost": 1505.8698845491895
+          "current_champion": 1499.3061699827892,
+          "previous_champion": 1499.3061699827892,
+          "no_change": 1497.0
         },
         {
+          "origin": "2026-08-25T23:00:00+00:00",
           "target": "2026-09-01T20:00:00-03:00",
+          "actual_at": "2026-09-01T23:00:00+00:00",
           "actual": 1512.5,
           "prediction": 1513.8372051718309,
-          "no_change": 1511.5,
-          "xgboost": 1520.489250660888
+          "current_champion": 1513.8372051718309,
+          "previous_champion": 1513.8372051718309,
+          "no_change": 1511.5
         },
         {
+          "origin": "2026-09-02T02:00:00+00:00",
           "target": "2026-09-08T23:00:00-03:00",
+          "actual_at": "2026-09-09T02:00:00+00:00",
           "actual": 1511.5,
           "prediction": 1514.8222102612735,
-          "no_change": 1512.5,
-          "xgboost": 1521.4315779279752
+          "current_champion": 1514.8222102612735,
+          "previous_champion": 1514.8222102612735,
+          "no_change": 1512.5
         },
         {
+          "origin": "2026-09-08T02:00:00+00:00",
           "target": "2026-09-14T23:00:00-03:00",
+          "actual_at": "2026-09-15T02:00:00+00:00",
           "actual": 1507.5,
           "prediction": 1513.3109049037191,
-          "no_change": 1511.0,
-          "xgboost": 1519.8880957835352
+          "current_champion": 1513.3109049037191,
+          "previous_champion": 1513.3109049037191,
+          "no_change": 1511.0
         },
         {
+          "origin": "2026-09-15T02:00:00+00:00",
           "target": "2026-09-21T23:00:00-03:00",
+          "actual_at": "2026-09-22T03:00:00+00:00",
           "actual": 1514.0,
           "prediction": 1509.7771040366217,
-          "no_change": 1507.5,
-          "xgboost": 1516.258092448545
+          "current_champion": 1509.7771040366217,
+          "previous_champion": 1509.7771040366217,
+          "no_change": 1507.5
         },
         {
+          "origin": "2026-09-21T02:00:00+00:00",
           "target": "2026-09-27T23:00:00-03:00",
+          "actual_at": "2026-09-28T03:00:00+00:00",
           "actual": 1524.5,
           "prediction": 1516.2743605077658,
-          "no_change": 1514.0,
-          "xgboost": 1522.7475404144839
+          "current_champion": 1516.2743605077658,
+          "previous_champion": 1516.2743605077658,
+          "no_change": 1514.0
         },
         {
+          "origin": "2026-09-25T20:00:00+00:00",
           "target": "2026-10-02T17:00:00-03:00",
+          "actual_at": "2026-10-02T20:00:00+00:00",
           "actual": 1524.25,
           "prediction": 1526.7719856314209,
-          "no_change": 1524.5,
-          "xgboost": 1533.2384062746958
+          "current_champion": 1526.7719856314209,
+          "previous_champion": 1526.7719856314209,
+          "no_change": 1524.5
         },
         {
+          "origin": "2026-10-01T19:00:00+00:00",
           "target": "2026-10-08T16:00:00-03:00",
+          "actual_at": "2026-10-08T19:00:00+00:00",
           "actual": 1516.0,
           "prediction": 1526.5579059618085,
-          "no_change": 1524.25,
-          "xgboost": 1533.1265613915712
+          "current_champion": 1526.5579059618085,
+          "previous_champion": 1526.5579059618085,
+          "no_change": 1524.25
         },
         {
+          "origin": "2026-10-08T02:00:00+00:00",
           "target": "2026-10-14T23:00:00-03:00",
+          "actual_at": "2026-10-15T03:00:00+00:00",
           "actual": 1513.0,
           "prediction": 1519.2530019384399,
-          "no_change": 1517.0,
-          "xgboost": 1525.6653920709225
+          "current_champion": 1519.2530019384399,
+          "previous_champion": 1519.2530019384399,
+          "no_change": 1517.0
         },
         {
+          "origin": "2026-10-14T22:00:00+00:00",
           "target": "2026-10-21T19:00:00-03:00",
+          "actual_at": "2026-10-21T23:00:00+00:00",
           "actual": 1525.5,
           "prediction": 1515.2386771241042,
-          "no_change": 1513.0,
-          "xgboost": 1521.61029663117
+          "current_champion": 1515.2386771241042,
+          "previous_champion": 1515.2386771241042,
+          "no_change": 1513.0
         },
         {
+          "origin": "2026-10-21T02:00:00+00:00",
           "target": "2026-10-27T23:00:00-03:00",
+          "actual_at": "2026-10-28T02:00:00+00:00",
           "actual": 1538.2454833984375,
           "prediction": 1526.7362918396282,
-          "no_change": 1524.5,
-          "xgboost": 1533.1011224601084
+          "current_champion": 1526.7362918396282,
+          "previous_champion": 1526.7362918396282,
+          "no_change": 1524.5
         },
         {
+          "origin": "2026-10-27T01:00:00+00:00",
           "target": "2026-11-02T22:00:00-03:00",
+          "actual_at": "2026-11-03T01:40:00+00:00",
           "actual": 1545.0,
           "prediction": 1542.761274972174,
-          "no_change": 1540.5,
-          "xgboost": 1549.1972114314387
+          "current_champion": 1542.761274972174,
+          "previous_champion": 1542.761274972174,
+          "no_change": 1540.5
         },
         {
+          "origin": "2026-11-03T02:55:00+00:00",
           "target": "2026-11-09T23:55:00-03:00",
+          "actual_at": "2026-11-10T03:00:00+00:00",
           "actual": 1545.25,
           "prediction": 1547.2844032462503,
-          "no_change": 1545.0,
-          "xgboost": 1553.7861663317321
+          "current_champion": 1547.2844032462503,
+          "previous_champion": 1547.2844032462503,
+          "no_change": 1545.0
         },
         {
+          "origin": "2026-11-10T02:26:00+00:00",
           "target": "2026-11-16T23:26:00-03:00",
+          "actual_at": "2026-11-17T02:33:00+00:00",
           "actual": 1549.5,
           "prediction": 1547.5152881353767,
-          "no_change": 1545.25,
-          "xgboost": 1553.962646674526
+          "current_champion": 1547.5152881353767,
+          "previous_champion": 1547.5152881353767,
+          "no_change": 1545.25
         },
         {
+          "origin": "2026-11-16T02:19:00+00:00",
           "target": "2026-11-22T23:19:00-03:00",
+          "actual_at": "2026-11-23T03:00:00+00:00",
           "actual": 1579.5,
           "prediction": 1545.6670054881954,
-          "no_change": 1543.5,
-          "xgboost": 1551.8346364930592
+          "current_champion": 1545.6670054881954,
+          "previous_champion": 1545.6670054881954,
+          "no_change": 1543.5
         },
         {
+          "origin": "2026-11-20T23:00:00+00:00",
           "target": "2026-11-27T20:00:00-03:00",
+          "actual_at": "2026-11-27T23:00:00+00:00",
           "actual": 1605.0,
           "prediction": 1581.7851017563873,
-          "no_change": 1579.5,
-          "xgboost": 1588.2888529091822
+          "current_champion": 1581.7851017563873,
+          "previous_champion": 1581.7851017563873,
+          "no_change": 1579.5
         }
       ]
     },
@@ -386,178 +560,265 @@
         "xgb_weight": 0.22,
         "months": 48
       },
-      "target": "2026-12-14T23:08:51.600442-03:00",
-      "prediction": 1612.9497413087113,
+      "previous_config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.22,
+        "months": 48
+      },
+      "previous_version": "6603fa497cd91ee5",
+      "target": "2026-12-14T23:15:41.730797-03:00",
+      "prediction": 1615.714736868252,
       "mae": 14.093831595995075,
+      "metrics": {
+        "current_champion": 14.093831595995075,
+        "previous_champion": 14.093831595995075,
+        "no_change": 15.6875
+      },
       "n": 24,
       "backtest": [
         {
+          "origin": "2026-06-15T02:00:00+00:00",
           "target": "2026-06-28T23:00:00-03:00",
+          "actual_at": "2026-06-29T03:00:00+00:00",
           "actual": 1477.0,
           "prediction": 1432.3588741179426,
-          "no_change": 1428.5,
-          "xgboost": 1446.040336899739
+          "current_champion": 1432.3588741179426,
+          "previous_champion": 1432.3588741179426,
+          "no_change": 1428.5
         },
         {
+          "origin": "2026-06-26T22:00:00+00:00",
           "target": "2026-07-10T19:00:00-03:00",
+          "actual_at": "2026-07-10T22:00:00+00:00",
           "actual": 1487.0,
           "prediction": 1481.0146610165102,
-          "no_change": 1477.0,
-          "xgboost": 1495.2484591659556
+          "current_champion": 1481.0146610165102,
+          "previous_champion": 1481.0146610165102,
+          "no_change": 1477.0
         },
         {
+          "origin": "2026-07-02T21:00:00+00:00",
           "target": "2026-07-16T18:00:00-03:00",
+          "actual_at": "2026-07-16T22:00:00+00:00",
           "actual": 1475.0,
           "prediction": 1492.0676937275716,
-          "no_change": 1488.0,
-          "xgboost": 1506.4895169435074
+          "current_champion": 1492.0676937275716,
+          "previous_champion": 1492.0676937275716,
+          "no_change": 1488.0
         },
         {
+          "origin": "2026-07-09T02:00:00+00:00",
           "target": "2026-07-22T23:00:00-03:00",
+          "actual_at": "2026-07-23T02:00:00+00:00",
           "actual": 1482.25,
           "prediction": 1491.0987984716514,
-          "no_change": 1487.0,
-          "xgboost": 1505.6309021438701
+          "current_champion": 1491.0987984716514,
+          "previous_champion": 1491.0987984716514,
+          "no_change": 1487.0
         },
         {
+          "origin": "2026-07-14T22:00:00+00:00",
           "target": "2026-07-28T19:00:00-03:00",
+          "actual_at": "2026-07-28T23:00:00+00:00",
           "actual": 1499.25,
           "prediction": 1474.0353793017246,
-          "no_change": 1470.0,
-          "xgboost": 1488.3426331896571
+          "current_champion": 1474.0353793017246,
+          "previous_champion": 1474.0353793017246,
+          "no_change": 1470.0
         },
         {
+          "origin": "2026-07-20T21:00:00+00:00",
           "target": "2026-08-03T18:00:00-03:00",
+          "actual_at": "2026-08-03T21:00:00+00:00",
           "actual": 1494.0,
           "prediction": 1484.9963659220407,
-          "no_change": 1481.0,
-          "xgboost": 1499.1652996456396
+          "current_champion": 1484.9963659220407,
+          "previous_champion": 1484.9963659220407,
+          "no_change": 1481.0
         },
         {
+          "origin": "2026-07-27T01:00:00+00:00",
           "target": "2026-08-09T22:00:00-03:00",
+          "actual_at": "2026-08-10T03:00:00+00:00",
           "actual": 1498.5,
           "prediction": 1499.9779483227517,
-          "no_change": 1496.0,
-          "xgboost": 1514.081583285235
+          "current_champion": 1499.9779483227517,
+          "previous_champion": 1499.9779483227517,
+          "no_change": 1496.0
         },
         {
+          "origin": "2026-07-31T18:00:00+00:00",
           "target": "2026-08-14T15:00:00-03:00",
+          "actual_at": "2026-08-14T18:00:00+00:00",
           "actual": 1487.5,
           "prediction": 1488.9510578440638,
-          "no_change": 1485.0,
-          "xgboost": 1502.9593538366537
+          "current_champion": 1488.9510578440638,
+          "previous_champion": 1488.9510578440638,
+          "no_change": 1485.0
         },
         {
+          "origin": "2026-08-06T23:00:00+00:00",
           "target": "2026-08-20T20:00:00-03:00",
+          "actual_at": "2026-08-21T14:00:00+00:00",
           "actual": 1497.0,
           "prediction": 1503.49062042097,
-          "no_change": 1499.5,
-          "xgboost": 1517.6391837316812
+          "current_champion": 1503.49062042097,
+          "previous_champion": 1503.49062042097,
+          "no_change": 1499.5
         },
         {
+          "origin": "2026-08-14T02:00:00+00:00",
           "target": "2026-08-27T23:00:00-03:00",
+          "actual_at": "2026-08-28T02:00:00+00:00",
           "actual": 1512.0,
           "prediction": 1495.4087932485622,
-          "no_change": 1491.5,
-          "xgboost": 1509.2672420389192
+          "current_champion": 1495.4087932485622,
+          "previous_champion": 1495.4087932485622,
+          "no_change": 1491.5
         },
         {
+          "origin": "2026-08-20T02:00:00+00:00",
           "target": "2026-09-02T23:00:00-03:00",
+          "actual_at": "2026-09-03T02:00:00+00:00",
           "actual": 1510.5,
           "prediction": 1500.9024986250881,
-          "no_change": 1497.0,
-          "xgboost": 1514.738630114037
+          "current_champion": 1500.9024986250881,
+          "previous_champion": 1500.9024986250881,
+          "no_change": 1497.0
         },
         {
+          "origin": "2026-08-25T23:00:00+00:00",
           "target": "2026-09-08T20:00:00-03:00",
+          "actual_at": "2026-09-08T23:00:00+00:00",
           "actual": 1511.5,
           "prediction": 1515.411828729672,
-          "no_change": 1511.5,
-          "xgboost": 1529.281039680327
+          "current_champion": 1515.411828729672,
+          "previous_champion": 1515.411828729672,
+          "no_change": 1511.5
         },
         {
+          "origin": "2026-09-02T02:00:00+00:00",
           "target": "2026-09-15T23:00:00-03:00",
+          "actual_at": "2026-09-16T02:00:00+00:00",
           "actual": 1506.0,
           "prediction": 1516.3974187734493,
-          "no_change": 1512.5,
-          "xgboost": 1530.215539879315
+          "current_champion": 1516.3974187734493,
+          "previous_champion": 1516.3974187734493,
+          "no_change": 1512.5
         },
         {
+          "origin": "2026-09-08T02:00:00+00:00",
           "target": "2026-09-21T23:00:00-03:00",
+          "actual_at": "2026-09-22T03:00:00+00:00",
           "actual": 1514.0,
           "prediction": 1514.8895137238258,
-          "no_change": 1511.0,
-          "xgboost": 1528.6796078355717
+          "current_champion": 1514.8895137238258,
+          "previous_champion": 1514.8895137238258,
+          "no_change": 1511.0
         },
         {
+          "origin": "2026-09-15T02:00:00+00:00",
           "target": "2026-09-28T23:00:00-03:00",
+          "actual_at": "2026-09-29T02:00:00+00:00",
           "actual": 1524.5,
           "prediction": 1511.3681093755213,
-          "no_change": 1507.5,
-          "xgboost": 1525.0823153432784
+          "current_champion": 1511.3681093755213,
+          "previous_champion": 1511.3681093755213,
+          "no_change": 1507.5
         },
         {
+          "origin": "2026-09-21T02:00:00+00:00",
           "target": "2026-10-04T23:00:00-03:00",
+          "actual_at": "2026-10-05T02:00:00+00:00",
           "actual": 1524.25,
           "prediction": 1517.8240045199034,
-          "no_change": 1514.0,
-          "xgboost": 1531.3818387268336
+          "current_champion": 1517.8240045199034,
+          "previous_champion": 1517.8240045199034,
+          "no_change": 1514.0
         },
         {
+          "origin": "2026-10-01T19:00:00+00:00",
           "target": "2026-10-15T16:00:00-03:00",
+          "actual_at": "2026-10-15T20:00:00+00:00",
           "actual": 1512.5,
           "prediction": 1528.1026235232757,
-          "no_change": 1524.25,
-          "xgboost": 1541.7619251057988
+          "current_champion": 1528.1026235232757,
+          "previous_champion": 1528.1026235232757,
+          "no_change": 1524.25
         },
         {
+          "origin": "2026-10-08T02:00:00+00:00",
           "target": "2026-10-21T23:00:00-03:00",
+          "actual_at": "2026-10-22T02:00:00+00:00",
           "actual": 1525.5,
           "prediction": 1520.7889742288442,
-          "no_change": 1517.0,
-          "xgboost": 1534.2226101311098
+          "current_champion": 1520.7889742288442,
+          "previous_champion": 1520.7889742288442,
+          "no_change": 1517.0
         },
         {
+          "origin": "2026-10-14T22:00:00+00:00",
           "target": "2026-10-28T19:00:00-03:00",
+          "actual_at": "2026-10-28T22:00:00+00:00",
           "actual": 1541.5,
           "prediction": 1516.740287099199,
-          "no_change": 1513.0,
-          "xgboost": 1530.0013049963586
+          "current_champion": 1516.740287099199,
+          "previous_champion": 1516.740287099199,
+          "no_change": 1513.0
         },
         {
+          "origin": "2026-10-21T02:00:00+00:00",
           "target": "2026-11-03T23:00:00-03:00",
+          "actual_at": "2026-11-04T02:20:00+00:00",
           "actual": 1550.5,
           "prediction": 1528.232728681689,
-          "no_change": 1524.5,
-          "xgboost": 1541.4669485531317
+          "current_champion": 1528.232728681689,
+          "previous_champion": 1528.232728681689,
+          "no_change": 1524.5
         },
         {
+          "origin": "2026-10-27T01:00:00+00:00",
           "target": "2026-11-09T22:00:00-03:00",
+          "actual_at": "2026-11-10T01:01:00+00:00",
           "actual": 1545.25,
           "prediction": 1544.2791611123866,
-          "no_change": 1540.5,
-          "xgboost": 1557.678005056303
+          "current_champion": 1544.2791611123866,
+          "previous_champion": 1544.2791611123866,
+          "no_change": 1540.5
         },
         {
+          "origin": "2026-11-03T02:55:00+00:00",
           "target": "2026-11-16T23:55:00-03:00",
+          "actual_at": "2026-11-17T03:00:00+00:00",
           "actual": 1549.5,
           "prediction": 1548.8128957295578,
-          "no_change": 1545.0,
-          "xgboost": 1562.3313442252627
+          "current_champion": 1548.8128957295578,
+          "previous_champion": 1548.8128957295578,
+          "no_change": 1545.0
         },
         {
+          "origin": "2026-11-10T02:26:00+00:00",
           "target": "2026-11-23T23:26:00-03:00",
+          "actual_at": "2026-11-24T02:35:00+00:00",
           "actual": 1579.5,
           "prediction": 1549.074875987364,
-          "no_change": 1545.25,
-          "xgboost": 1562.6357999425638
+          "current_champion": 1549.074875987364,
+          "previous_champion": 1549.074875987364,
+          "no_change": 1545.25
         },
         {
+          "origin": "2026-11-16T02:19:00+00:00",
           "target": "2026-11-29T23:19:00-03:00",
+          "actual_at": "2026-11-30T03:35:00+00:00",
           "actual": 1605.0,
           "prediction": 1547.2979362670158,
-          "no_change": 1543.5,
-          "xgboost": 1560.7633466682535
+          "current_champion": 1547.2979362670158,
+          "previous_champion": 1547.2979362670158,
+          "no_change": 1543.5
         }
       ]
     },
@@ -572,178 +833,265 @@
         "xgb_weight": 0.22,
         "months": 48
       },
-      "target": "2026-12-30T23:08:51.600442-03:00",
-      "prediction": 1617.3913780305597,
+      "previous_config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.22,
+        "months": 48
+      },
+      "previous_version": "095e65809a10a62f",
+      "target": "2026-12-30T23:15:41.730797-03:00",
+      "prediction": 1617.391872925156,
       "mae": 17.780726784169133,
+      "metrics": {
+        "current_champion": 17.780726784169133,
+        "previous_champion": 17.780726784169133,
+        "no_change": 24.239583333333332
+      },
       "n": 24,
       "backtest": [
         {
+          "origin": "2026-05-21T02:00:00+00:00",
           "target": "2026-06-20T23:00:00-03:00",
+          "actual_at": "2026-06-22T04:00:00+00:00",
           "actual": 1463.0,
           "prediction": 1404.3989716426008,
-          "no_change": 1397.0,
-          "xgboost": 1430.631689284549
+          "current_champion": 1404.3989716426008,
+          "previous_champion": 1404.3989716426008,
+          "no_change": 1397.0
         },
         {
+          "origin": "2026-06-02T00:00:00+00:00",
           "target": "2026-07-01T21:00:00-03:00",
+          "actual_at": "2026-07-02T03:00:00+00:00",
           "actual": 1489.0,
           "prediction": 1434.4431317545268,
-          "no_change": 1427.0,
-          "xgboost": 1460.832417066031
+          "current_champion": 1434.4431317545268,
+          "previous_champion": 1434.4431317545268,
+          "no_change": 1427.0
         },
         {
+          "origin": "2026-06-09T02:00:00+00:00",
           "target": "2026-07-08T23:00:00-03:00",
+          "actual_at": "2026-07-09T02:00:00+00:00",
           "actual": 1487.0,
           "prediction": 1453.8576019538564,
-          "no_change": 1446.0,
-          "xgboost": 1481.716372517529
+          "current_champion": 1453.8576019538564,
+          "previous_champion": 1453.8576019538564,
+          "no_change": 1446.0
         },
         {
+          "origin": "2026-06-15T02:00:00+00:00",
           "target": "2026-07-14T23:00:00-03:00",
+          "actual_at": "2026-07-15T13:00:00+00:00",
           "actual": 1470.0,
           "prediction": 1436.153491036842,
-          "no_change": 1428.5,
-          "xgboost": 1463.2885956220093
+          "current_champion": 1436.153491036842,
+          "previous_champion": 1436.153491036842,
+          "no_change": 1428.5
         },
         {
+          "origin": "2026-06-19T23:00:00+00:00",
           "target": "2026-07-19T20:00:00-03:00",
+          "actual_at": "2026-07-20T00:00:00+00:00",
           "actual": 1478.0,
           "prediction": 1470.7984105344278,
-          "no_change": 1463.0,
-          "xgboost": 1498.4473206110356
+          "current_champion": 1470.7984105344278,
+          "previous_champion": 1470.7984105344278,
+          "no_change": 1463.0
         },
         {
+          "origin": "2026-06-26T22:00:00+00:00",
           "target": "2026-07-26T19:00:00-03:00",
+          "actual_at": "2026-07-27T01:00:00+00:00",
           "actual": 1496.0,
           "prediction": 1484.8844746762684,
-          "no_change": 1477.0,
-          "xgboost": 1512.8385212557653
+          "current_champion": 1484.8844746762684,
+          "previous_champion": 1484.8844746762684,
+          "no_change": 1477.0
         },
         {
+          "origin": "2026-07-02T21:00:00+00:00",
           "target": "2026-08-02T18:00:00-03:00",
+          "actual_at": "2026-08-03T00:00:00+00:00",
           "actual": 1485.0,
           "prediction": 1495.9364800491314,
-          "no_change": 1488.0,
-          "xgboost": 1524.0749093142338
+          "current_champion": 1495.9364800491314,
+          "previous_champion": 1495.9364800491314,
+          "no_change": 1488.0
         },
         {
+          "origin": "2026-07-09T02:00:00+00:00",
           "target": "2026-08-08T23:00:00-03:00",
+          "actual_at": "2026-08-10T03:00:00+00:00",
           "actual": 1498.5,
           "prediction": 1494.911755587971,
-          "no_change": 1487.0,
-          "xgboost": 1522.9625253998677
+          "current_champion": 1494.911755587971,
+          "previous_champion": 1494.911755587971,
+          "no_change": 1487.0
         },
         {
+          "origin": "2026-07-20T21:00:00+00:00",
           "target": "2026-08-20T18:00:00-03:00",
+          "actual_at": "2026-08-20T21:00:00+00:00",
           "actual": 1497.0,
           "prediction": 1488.8996566565802,
-          "no_change": 1481.0,
-          "xgboost": 1516.9075302571828
+          "current_champion": 1488.8996566565802,
+          "previous_champion": 1488.8996566565802,
+          "no_change": 1481.0
         },
         {
+          "origin": "2026-07-27T01:00:00+00:00",
           "target": "2026-08-26T22:00:00-03:00",
+          "actual_at": "2026-08-27T01:00:00+00:00",
           "actual": 1514.25,
           "prediction": 1503.9058698583524,
-          "no_change": 1496.0,
-          "xgboost": 1531.93577208342
+          "current_champion": 1503.9058698583524,
+          "previous_champion": 1503.9058698583524,
+          "no_change": 1496.0
         },
         {
+          "origin": "2026-07-31T18:00:00+00:00",
           "target": "2026-08-31T15:00:00-03:00",
+          "actual_at": "2026-08-31T18:00:00+00:00",
           "actual": 1508.5,
           "prediction": 1492.8639212730443,
-          "no_change": 1485.0,
-          "xgboost": 1520.745096695656
+          "current_champion": 1492.8639212730443,
+          "previous_champion": 1492.8639212730443,
+          "no_change": 1485.0
         },
         {
+          "origin": "2026-08-06T23:00:00+00:00",
           "target": "2026-09-06T20:00:00-03:00",
+          "actual_at": "2026-09-07T01:00:00+00:00",
           "actual": 1508.5,
           "prediction": 1507.436872984645,
-          "no_change": 1499.5,
-          "xgboost": 1535.5766953847506
+          "current_champion": 1507.436872984645,
+          "previous_champion": 1507.436872984645,
+          "no_change": 1499.5
         },
         {
+          "origin": "2026-08-14T02:00:00+00:00",
           "target": "2026-09-13T23:00:00-03:00",
+          "actual_at": "2026-09-14T04:00:00+00:00",
           "actual": 1508.5,
           "prediction": 1499.3624176481048,
-          "no_change": 1491.5,
-          "xgboost": 1527.23826203684
+          "current_champion": 1499.3624176481048,
+          "previous_champion": 1499.3624176481048,
+          "no_change": 1491.5
         },
         {
+          "origin": "2026-08-20T02:00:00+00:00",
           "target": "2026-09-19T23:00:00-03:00",
+          "actual_at": "2026-09-21T01:00:00+00:00",
           "actual": 1514.0,
           "prediction": 1504.9640997469487,
-          "no_change": 1497.0,
-          "xgboost": 1533.2004533952213
+          "current_champion": 1504.9640997469487,
+          "previous_champion": 1504.9640997469487,
+          "no_change": 1497.0
         },
         {
+          "origin": "2026-09-02T02:00:00+00:00",
           "target": "2026-10-01T23:00:00-03:00",
+          "actual_at": "2026-10-02T03:00:00+00:00",
           "actual": 1524.25,
           "prediction": 1520.2513485004342,
-          "no_change": 1512.5,
-          "xgboost": 1547.7334022747011
+          "current_champion": 1520.2513485004342,
+          "previous_champion": 1520.2513485004342,
+          "no_change": 1512.5
         },
         {
+          "origin": "2026-09-08T02:00:00+00:00",
           "target": "2026-10-07T23:00:00-03:00",
+          "actual_at": "2026-10-08T02:00:00+00:00",
           "actual": 1517.0,
           "prediction": 1518.7085556495138,
-          "no_change": 1511.0,
-          "xgboost": 1546.0388893159716
+          "current_champion": 1518.7085556495138,
+          "previous_champion": 1518.7085556495138,
+          "no_change": 1511.0
         },
         {
+          "origin": "2026-09-15T02:00:00+00:00",
           "target": "2026-10-14T23:00:00-03:00",
+          "actual_at": "2026-10-15T03:00:00+00:00",
           "actual": 1513.0,
           "prediction": 1515.1310616897965,
-          "no_change": 1507.5,
-          "xgboost": 1542.1866440445297
+          "current_champion": 1515.1310616897965,
+          "previous_champion": 1515.1310616897965,
+          "no_change": 1507.5
         },
         {
+          "origin": "2026-09-21T02:00:00+00:00",
           "target": "2026-10-20T23:00:00-03:00",
+          "actual_at": "2026-10-21T02:00:00+00:00",
           "actual": 1524.5,
           "prediction": 1521.6510063528792,
-          "no_change": 1514.0,
-          "xgboost": 1548.7773016039964
+          "current_champion": 1521.6510063528792,
+          "previous_champion": 1521.6510063528792,
+          "no_change": 1514.0
         },
         {
+          "origin": "2026-09-25T20:00:00+00:00",
           "target": "2026-10-25T17:00:00-03:00",
+          "actual_at": "2026-10-26T02:00:00+00:00",
           "actual": 1529.0,
           "prediction": 1532.0792621419473,
-          "no_change": 1524.5,
-          "xgboost": 1558.951191554306
+          "current_champion": 1532.0792621419473,
+          "previous_champion": 1532.0792621419473,
+          "no_change": 1524.5
         },
         {
+          "origin": "2026-10-01T19:00:00+00:00",
           "target": "2026-11-01T16:00:00-03:00",
+          "actual_at": "2026-11-02T03:04:00+00:00",
           "actual": 1534.0,
           "prediction": 1531.7885144339252,
-          "no_change": 1524.25,
-          "xgboost": 1558.51597469966
+          "current_champion": 1531.7885144339252,
+          "previous_champion": 1531.7885144339252,
+          "no_change": 1524.25
         },
         {
+          "origin": "2026-10-08T02:00:00+00:00",
           "target": "2026-11-07T23:00:00-03:00",
+          "actual_at": "2026-11-09T03:40:00+00:00",
           "actual": 1545.0,
           "prediction": 1524.472782233162,
-          "no_change": 1517.0,
-          "xgboost": 1550.967191968918
+          "current_champion": 1524.472782233162,
+          "previous_champion": 1524.472782233162,
+          "no_change": 1517.0
         },
         {
+          "origin": "2026-10-14T22:00:00+00:00",
           "target": "2026-11-14T19:00:00-03:00",
+          "actual_at": "2026-11-16T00:25:00+00:00",
           "actual": 1543.5,
           "prediction": 1520.3416116666692,
-          "no_change": 1513.0,
-          "xgboost": 1546.3709621212238
+          "current_champion": 1520.3416116666692,
+          "previous_champion": 1520.3416116666692,
+          "no_change": 1513.0
         },
         {
+          "origin": "2026-10-21T02:00:00+00:00",
           "target": "2026-11-20T23:00:00-03:00",
+          "actual_at": "2026-11-23T00:22:00+00:00",
           "actual": 1579.5,
           "prediction": 1531.851375221459,
-          "no_change": 1524.5,
-          "xgboost": 1557.9153419157226
+          "current_champion": 1531.851375221459,
+          "previous_champion": 1531.851375221459,
+          "no_change": 1524.5
         },
         {
+          "origin": "2026-10-27T01:00:00+00:00",
           "target": "2026-11-26T22:00:00-03:00",
+          "actual_at": "2026-11-27T03:06:00+00:00",
           "actual": 1601.0,
           "prediction": 1547.8806029476323,
-          "no_change": 1540.5,
-          "xgboost": 1574.0481952165103
+          "current_champion": 1547.8806029476323,
+          "previous_champion": 1547.8806029476323,
+          "no_change": 1540.5
         }
       ]
     },
@@ -758,178 +1106,265 @@
         "xgb_weight": 0.2,
         "months": 48
       },
-      "target": "2027-02-28T23:08:51.600442-03:00",
-      "prediction": 1621.0603163433311,
+      "previous_config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.2,
+        "months": 48
+      },
+      "previous_version": "ee845607626838b7",
+      "target": "2027-02-28T23:15:41.730797-03:00",
+      "prediction": 1621.0607796978607,
       "mae": 50.195101631718025,
+      "metrics": {
+        "current_champion": 50.195101631718025,
+        "previous_champion": 50.195101631718025,
+        "no_change": 74.35125223795573
+      },
       "n": 24,
       "backtest": [
         {
+          "origin": "2026-03-27T22:00:00+00:00",
           "target": "2026-06-27T19:00:00-03:00",
+          "actual_at": "2026-06-29T00:00:00+00:00",
           "actual": 1477.0,
           "prediction": 1407.961366395887,
-          "no_change": 1384.0,
-          "xgboost": 1503.8068319794345
+          "current_champion": 1407.961366395887,
+          "previous_champion": 1407.961366395887,
+          "no_change": 1384.0
         },
         {
+          "origin": "2026-04-03T01:00:00+00:00",
           "target": "2026-07-02T22:00:00-03:00",
+          "actual_at": "2026-07-03T04:00:00+00:00",
           "actual": 1488.0,
           "prediction": 1410.0723475339184,
-          "no_change": 1386.0699462890625,
-          "xgboost": 1506.0819525133422
+          "current_champion": 1410.0723475339184,
+          "previous_champion": 1410.0723475339184,
+          "no_change": 1386.0699462890625
         },
         {
+          "origin": "2026-04-08T23:00:00+00:00",
           "target": "2026-07-08T20:00:00-03:00",
+          "actual_at": "2026-07-08T23:00:00+00:00",
           "actual": 1487.0,
           "prediction": 1411.0908286029332,
-          "no_change": 1386.5,
-          "xgboost": 1509.4541430146662
+          "current_champion": 1411.0908286029332,
+          "previous_champion": 1411.0908286029332,
+          "no_change": 1386.5
         },
         {
+          "origin": "2026-04-15T01:00:00+00:00",
           "target": "2026-07-14T22:00:00-03:00",
+          "actual_at": "2026-07-15T13:00:00+00:00",
           "actual": 1470.0,
           "prediction": 1388.9502159317162,
-          "no_change": 1365.0,
-          "xgboost": 1484.7510796585811
+          "current_champion": 1388.9502159317162,
+          "previous_champion": 1388.9502159317162,
+          "no_change": 1365.0
         },
         {
+          "origin": "2026-04-21T01:00:00+00:00",
           "target": "2026-07-20T22:00:00-03:00",
+          "actual_at": "2026-07-21T03:00:00+00:00",
           "actual": 1481.0,
           "prediction": 1400.0683311844632,
-          "no_change": 1376.0,
-          "xgboost": 1496.341655922316
+          "current_champion": 1400.0683311844632,
+          "previous_champion": 1400.0683311844632,
+          "no_change": 1376.0
         },
         {
+          "origin": "2026-04-27T02:00:00+00:00",
           "target": "2026-07-26T23:00:00-03:00",
+          "actual_at": "2026-07-27T05:00:00+00:00",
           "actual": 1496.0,
           "prediction": 1422.350291455883,
-          "no_change": 1398.0,
-          "xgboost": 1519.7514572794153
+          "current_champion": 1422.350291455883,
+          "previous_champion": 1422.350291455883,
+          "no_change": 1398.0
         },
         {
+          "origin": "2026-05-01T19:00:00+00:00",
           "target": "2026-08-01T16:00:00-03:00",
+          "actual_at": "2026-08-03T00:00:00+00:00",
           "actual": 1485.0,
           "prediction": 1416.3485461935188,
-          "no_change": 1392.25,
-          "xgboost": 1512.742730967594
+          "current_champion": 1416.3485461935188,
+          "previous_champion": 1416.3485461935188,
+          "no_change": 1392.25
         },
         {
+          "origin": "2026-05-08T22:00:00+00:00",
           "target": "2026-08-08T19:00:00-03:00",
+          "actual_at": "2026-08-10T03:00:00+00:00",
           "actual": 1498.5,
           "prediction": 1422.3222560841045,
-          "no_change": 1397.5,
-          "xgboost": 1521.6112804205227
+          "current_champion": 1422.3222560841045,
+          "previous_champion": 1422.3222560841045,
+          "no_change": 1397.5
         },
         {
+          "origin": "2026-05-21T02:00:00+00:00",
           "target": "2026-08-20T23:00:00-03:00",
+          "actual_at": "2026-08-21T14:00:00+00:00",
           "actual": 1497.0,
           "prediction": 1421.6504707842212,
-          "no_change": 1397.0,
-          "xgboost": 1520.2523539211059
+          "current_champion": 1421.6504707842212,
+          "previous_champion": 1421.6504707842212,
+          "no_change": 1397.0
         },
         {
+          "origin": "2026-05-26T23:00:00+00:00",
           "target": "2026-08-26T20:00:00-03:00",
+          "actual_at": "2026-08-26T23:00:00+00:00",
           "actual": 1513.5,
           "prediction": 1434.7372170082565,
-          "no_change": 1410.0,
-          "xgboost": 1533.6860850412825
+          "current_champion": 1434.7372170082565,
+          "previous_champion": 1434.7372170082565,
+          "no_change": 1410.0
         },
         {
+          "origin": "2026-06-02T00:00:00+00:00",
           "target": "2026-09-01T21:00:00-03:00",
+          "actual_at": "2026-09-02T01:00:00+00:00",
           "actual": 1512.5,
           "prediction": 1451.9893855429282,
-          "no_change": 1427.0,
-          "xgboost": 1551.9469277146409
+          "current_champion": 1451.9893855429282,
+          "previous_champion": 1451.9893855429282,
+          "no_change": 1427.0
         },
         {
+          "origin": "2026-06-09T02:00:00+00:00",
           "target": "2026-09-08T23:00:00-03:00",
+          "actual_at": "2026-09-09T02:00:00+00:00",
           "actual": 1511.5,
           "prediction": 1471.0019625382686,
-          "no_change": 1446.0,
-          "xgboost": 1571.0098126913429
+          "current_champion": 1471.0019625382686,
+          "previous_champion": 1471.0019625382686,
+          "no_change": 1446.0
         },
         {
+          "origin": "2026-06-15T02:00:00+00:00",
           "target": "2026-09-14T23:00:00-03:00",
+          "actual_at": "2026-09-15T02:00:00+00:00",
           "actual": 1507.5,
           "prediction": 1452.7246106849502,
-          "no_change": 1428.5,
-          "xgboost": 1549.623053424751
+          "current_champion": 1452.7246106849502,
+          "previous_champion": 1452.7246106849502,
+          "no_change": 1428.5
         },
         {
+          "origin": "2026-06-19T23:00:00+00:00",
           "target": "2026-09-19T20:00:00-03:00",
+          "actual_at": "2026-09-21T01:00:00+00:00",
           "actual": 1514.0,
           "prediction": 1487.5928617348584,
-          "no_change": 1463.0,
-          "xgboost": 1585.964308674292
+          "current_champion": 1487.5928617348584,
+          "previous_champion": 1487.5928617348584,
+          "no_change": 1463.0
         },
         {
+          "origin": "2026-06-26T22:00:00+00:00",
           "target": "2026-09-26T19:00:00-03:00",
+          "actual_at": "2026-09-28T00:00:00+00:00",
           "actual": 1524.5,
           "prediction": 1501.6368019229358,
-          "no_change": 1477.0,
-          "xgboost": 1600.1840096146789
+          "current_champion": 1501.6368019229358,
+          "previous_champion": 1501.6368019229358,
+          "no_change": 1477.0
         },
         {
+          "origin": "2026-07-02T21:00:00+00:00",
           "target": "2026-10-02T18:00:00-03:00",
+          "actual_at": "2026-10-02T21:00:00+00:00",
           "actual": 1524.25,
           "prediction": 1512.6387166416987,
-          "no_change": 1488.0,
-          "xgboost": 1611.1935832084935
+          "current_champion": 1512.6387166416987,
+          "previous_champion": 1512.6387166416987,
+          "no_change": 1488.0
         },
         {
+          "origin": "2026-07-09T02:00:00+00:00",
           "target": "2026-10-08T23:00:00-03:00",
+          "actual_at": "2026-10-09T02:00:00+00:00",
           "actual": 1516.0,
           "prediction": 1511.3897427569332,
-          "no_change": 1487.0,
-          "xgboost": 1608.9487137846659
+          "current_champion": 1511.3897427569332,
+          "previous_champion": 1511.3897427569332,
+          "no_change": 1487.0
         },
         {
+          "origin": "2026-07-14T22:00:00+00:00",
           "target": "2026-10-14T19:00:00-03:00",
+          "actual_at": "2026-10-14T22:00:00+00:00",
           "actual": 1513.0,
           "prediction": 1493.9167141178336,
-          "no_change": 1470.0,
-          "xgboost": 1589.5835705891682
+          "current_champion": 1493.9167141178336,
+          "previous_champion": 1493.9167141178336,
+          "no_change": 1470.0
         },
         {
+          "origin": "2026-07-20T21:00:00+00:00",
           "target": "2026-10-20T18:00:00-03:00",
+          "actual_at": "2026-10-20T21:00:00+00:00",
           "actual": 1524.5,
           "prediction": 1504.7423128220091,
-          "no_change": 1481.0,
-          "xgboost": 1599.7115641100456
+          "current_champion": 1504.7423128220091,
+          "previous_champion": 1504.7423128220091,
+          "no_change": 1481.0
         },
         {
+          "origin": "2026-07-27T01:00:00+00:00",
           "target": "2026-10-26T22:00:00-03:00",
+          "actual_at": "2026-10-27T01:00:00+00:00",
           "actual": 1540.5,
           "prediction": 1519.796894974327,
-          "no_change": 1496.0,
-          "xgboost": 1614.9844748716348
+          "current_champion": 1519.796894974327,
+          "previous_champion": 1519.796894974327,
+          "no_change": 1496.0
         },
         {
+          "origin": "2026-07-31T18:00:00+00:00",
           "target": "2026-10-31T15:00:00-03:00",
+          "actual_at": "2026-11-02T03:04:00+00:00",
           "actual": 1534.0,
           "prediction": 1508.3979439186392,
-          "no_change": 1485.0,
-          "xgboost": 1601.9897195931958
+          "current_champion": 1508.3979439186392,
+          "previous_champion": 1508.3979439186392,
+          "no_change": 1485.0
         },
         {
+          "origin": "2026-08-14T02:00:00+00:00",
           "target": "2026-11-13T23:00:00-03:00",
+          "actual_at": "2026-11-16T00:25:00+00:00",
           "actual": 1543.5,
           "prediction": 1514.5619979922844,
-          "no_change": 1491.5,
-          "xgboost": 1606.8099899614222
+          "current_champion": 1514.5619979922844,
+          "previous_champion": 1514.5619979922844,
+          "no_change": 1491.5
         },
         {
+          "origin": "2026-08-20T02:00:00+00:00",
           "target": "2026-11-19T23:00:00-03:00",
+          "actual_at": "2026-11-20T04:09:00+00:00",
           "actual": 1564.5,
           "prediction": 1520.0029166495158,
-          "no_change": 1497.0,
-          "xgboost": 1612.014583247579
+          "current_champion": 1520.0029166495158,
+          "previous_champion": 1520.0029166495158,
+          "no_change": 1497.0
         },
         {
+          "origin": "2026-08-25T23:00:00+00:00",
           "target": "2026-11-25T20:00:00-03:00",
+          "actual_at": "2026-11-25T23:00:00+00:00",
           "actual": 1602.0,
           "prediction": 1534.6228273666832,
-          "no_change": 1511.5,
-          "xgboost": 1627.1141368334158
+          "current_champion": 1534.6228273666832,
+          "previous_champion": 1534.6228273666832,
+          "no_change": 1511.5
         }
       ]
     },
@@ -944,178 +1379,265 @@
         "xgb_weight": 0.25,
         "months": 48
       },
-      "target": "2027-05-30T23:08:51.600442-03:00",
-      "prediction": 1639.8256019904227,
+      "previous_config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.25,
+        "months": 48
+      },
+      "previous_version": "76988ec358883829",
+      "target": "2027-05-30T23:15:41.730797-03:00",
+      "prediction": 1639.8256406768728,
       "mae": 51.35475894838359,
+      "metrics": {
+        "current_champion": 51.35475894838359,
+        "previous_champion": 51.35475894838359,
+        "no_change": 113.22666931152344
+      },
       "n": 24,
       "backtest": [
         {
+          "origin": "2026-01-08T01:00:00+00:00",
           "target": "2026-07-07T22:00:00-03:00",
+          "actual_at": "2026-07-08T01:00:00+00:00",
           "actual": 1491.5,
           "prediction": 1531.046477225286,
-          "no_change": 1460.0,
-          "xgboost": 1744.185908901144
+          "current_champion": 1531.046477225286,
+          "previous_champion": 1531.046477225286,
+          "no_change": 1460.0
         },
         {
+          "origin": "2026-01-14T02:00:00+00:00",
           "target": "2026-07-13T23:00:00-03:00",
+          "actual_at": "2026-07-14T03:00:00+00:00",
           "actual": 1482.0,
           "prediction": 1527.6592404543685,
-          "no_change": 1457.0,
-          "xgboost": 1739.636961817474
+          "current_champion": 1527.6592404543685,
+          "previous_champion": 1527.6592404543685,
+          "no_change": 1457.0
         },
         {
+          "origin": "2026-01-20T02:00:00+00:00",
           "target": "2026-07-19T23:00:00-03:00",
+          "actual_at": "2026-07-20T03:00:00+00:00",
           "actual": 1478.0,
           "prediction": 1505.0034853246327,
-          "no_change": 1434.0,
-          "xgboost": 1718.0139412985309
+          "current_champion": 1505.0034853246327,
+          "previous_champion": 1505.0034853246327,
+          "no_change": 1434.0
         },
         {
+          "origin": "2026-01-26T01:00:00+00:00",
           "target": "2026-07-25T22:00:00-03:00",
+          "actual_at": "2026-07-27T01:00:00+00:00",
           "actual": 1496.0,
           "prediction": 1504.680337864844,
-          "no_change": 1434.0,
-          "xgboost": 1716.721351459376
+          "current_champion": 1504.680337864844,
+          "previous_champion": 1504.680337864844,
+          "no_change": 1434.0
         },
         {
+          "origin": "2026-01-30T16:00:00+00:00",
           "target": "2026-07-30T13:00:00-03:00",
+          "actual_at": "2026-07-30T16:00:00+00:00",
           "actual": 1491.0,
           "prediction": 1519.5915620598896,
-          "no_change": 1447.0,
-          "xgboost": 1737.3662482395584
+          "current_champion": 1519.5915620598896,
+          "previous_champion": 1519.5915620598896,
+          "no_change": 1447.0
         },
         {
+          "origin": "2026-02-06T23:00:00+00:00",
           "target": "2026-08-06T20:00:00-03:00",
+          "actual_at": "2026-08-06T23:00:00+00:00",
           "actual": 1499.5,
           "prediction": 1502.906658259128,
-          "no_change": 1431.489990234375,
-          "xgboost": 1717.1566623333874
+          "current_champion": 1502.906658259128,
+          "previous_champion": 1502.906658259128,
+          "no_change": 1431.489990234375
         },
         {
+          "origin": "2026-02-13T20:00:00+00:00",
           "target": "2026-08-13T17:00:00-03:00",
+          "actual_at": "2026-08-13T21:00:00+00:00",
           "actual": 1491.5,
           "prediction": 1469.9594875313849,
-          "no_change": 1399.0,
-          "xgboost": 1682.8379501255395
+          "current_champion": 1469.9594875313849,
+          "previous_champion": 1469.9594875313849,
+          "no_change": 1399.0
         },
         {
+          "origin": "2026-02-20T23:00:00+00:00",
           "target": "2026-08-20T20:00:00-03:00",
+          "actual_at": "2026-08-21T14:00:00+00:00",
           "actual": 1497.0,
           "prediction": 1444.0373332356016,
-          "no_change": 1375.0,
-          "xgboost": 1651.1493329424065
+          "current_champion": 1444.0373332356016,
+          "previous_champion": 1444.0373332356016,
+          "no_change": 1375.0
         },
         {
+          "origin": "2026-02-26T23:00:00+00:00",
           "target": "2026-08-26T20:00:00-03:00",
+          "actual_at": "2026-08-26T23:00:00+00:00",
           "actual": 1513.5,
           "prediction": 1478.5765745143976,
-          "no_change": 1408.0,
-          "xgboost": 1690.3062980575905
+          "current_champion": 1478.5765745143976,
+          "previous_champion": 1478.5765745143976,
+          "no_change": 1408.0
         },
         {
+          "origin": "2026-03-05T02:00:00+00:00",
           "target": "2026-09-04T23:00:00-03:00",
+          "actual_at": "2026-09-07T01:00:00+00:00",
           "actual": 1508.5,
           "prediction": 1478.9100534574586,
-          "no_change": 1400.5,
-          "xgboost": 1714.1402138298345
+          "current_champion": 1478.9100534574586,
+          "previous_champion": 1478.9100534574586,
+          "no_change": 1400.5
         },
         {
+          "origin": "2026-03-11T02:00:00+00:00",
           "target": "2026-09-10T23:00:00-03:00",
+          "actual_at": "2026-09-11T02:00:00+00:00",
           "actual": 1512.5,
           "prediction": 1477.2306049901572,
-          "no_change": 1399.0,
-          "xgboost": 1711.9224199606288
+          "current_champion": 1477.2306049901572,
+          "previous_champion": 1477.2306049901572,
+          "no_change": 1399.0
         },
         {
+          "origin": "2026-03-17T02:00:00+00:00",
           "target": "2026-09-16T23:00:00-03:00",
+          "actual_at": "2026-09-17T04:00:00+00:00",
           "actual": 1512.0,
           "prediction": 1474.120539283159,
-          "no_change": 1396.0,
-          "xgboost": 1708.4821571326356
+          "current_champion": 1474.120539283159,
+          "previous_champion": 1474.120539283159,
+          "no_change": 1396.0
         },
         {
+          "origin": "2026-03-23T01:00:00+00:00",
           "target": "2026-09-22T22:00:00-03:00",
+          "actual_at": "2026-09-23T02:00:00+00:00",
           "actual": 1514.0,
           "prediction": 1468.1091622283207,
-          "no_change": 1390.5,
-          "xgboost": 1700.9366489132826
+          "current_champion": 1468.1091622283207,
+          "previous_champion": 1468.1091622283207,
+          "no_change": 1390.5
         },
         {
+          "origin": "2026-03-27T22:00:00+00:00",
           "target": "2026-09-27T19:00:00-03:00",
+          "actual_at": "2026-09-28T00:00:00+00:00",
           "actual": 1524.5,
           "prediction": 1462.5510171125832,
-          "no_change": 1384.0,
-          "xgboost": 1698.2040684503327
+          "current_champion": 1462.5510171125832,
+          "previous_champion": 1462.5510171125832,
+          "no_change": 1384.0
         },
         {
+          "origin": "2026-04-03T01:00:00+00:00",
           "target": "2026-10-02T22:00:00-03:00",
+          "actual_at": "2026-10-05T00:00:00+00:00",
           "actual": 1524.25,
           "prediction": 1462.0416066950686,
-          "no_change": 1386.0699462890625,
-          "xgboost": 1689.9565879130869
+          "current_champion": 1462.0416066950686,
+          "previous_champion": 1462.0416066950686,
+          "no_change": 1386.0699462890625
         },
         {
+          "origin": "2026-04-08T23:00:00+00:00",
           "target": "2026-10-08T20:00:00-03:00",
+          "actual_at": "2026-10-09T01:00:00+00:00",
           "actual": 1516.0,
           "prediction": 1462.3498910735038,
-          "no_change": 1386.5,
-          "xgboost": 1689.8995642940154
+          "current_champion": 1462.3498910735038,
+          "previous_champion": 1462.3498910735038,
+          "no_change": 1386.5
         },
         {
+          "origin": "2026-04-15T01:00:00+00:00",
           "target": "2026-10-14T22:00:00-03:00",
+          "actual_at": "2026-10-15T03:00:00+00:00",
           "actual": 1513.0,
           "prediction": 1439.6321641154877,
-          "no_change": 1365.0,
-          "xgboost": 1663.528656461951
+          "current_champion": 1439.6321641154877,
+          "previous_champion": 1439.6321641154877,
+          "no_change": 1365.0
         },
         {
+          "origin": "2026-04-21T01:00:00+00:00",
           "target": "2026-10-20T22:00:00-03:00",
+          "actual_at": "2026-10-21T01:00:00+00:00",
           "actual": 1524.5,
           "prediction": 1450.7649589697944,
-          "no_change": 1376.0,
-          "xgboost": 1675.0598358791776
+          "current_champion": 1450.7649589697944,
+          "previous_champion": 1450.7649589697944,
+          "no_change": 1376.0
         },
         {
+          "origin": "2026-04-27T02:00:00+00:00",
           "target": "2026-10-26T23:00:00-03:00",
+          "actual_at": "2026-10-27T03:00:00+00:00",
           "actual": 1540.5,
           "prediction": 1474.31540736784,
-          "no_change": 1398.0,
-          "xgboost": 1703.2616294713598
+          "current_champion": 1474.31540736784,
+          "previous_champion": 1474.31540736784,
+          "no_change": 1398.0
         },
         {
+          "origin": "2026-05-01T19:00:00+00:00",
           "target": "2026-11-01T16:00:00-03:00",
+          "actual_at": "2026-11-02T03:04:00+00:00",
           "actual": 1534.0,
           "prediction": 1468.1962768546555,
-          "no_change": 1392.25,
-          "xgboost": 1696.035107418622
+          "current_champion": 1468.1962768546555,
+          "previous_champion": 1468.1962768546555,
+          "no_change": 1392.25
         },
         {
+          "origin": "2026-05-08T22:00:00+00:00",
           "target": "2026-11-08T19:00:00-03:00",
+          "actual_at": "2026-11-09T03:40:00+00:00",
           "actual": 1545.0,
           "prediction": 1474.4668399208692,
-          "no_change": 1397.5,
-          "xgboost": 1705.367359683477
+          "current_champion": 1474.4668399208692,
+          "previous_champion": 1474.4668399208692,
+          "no_change": 1397.5
         },
         {
+          "origin": "2026-05-15T00:00:00+00:00",
           "target": "2026-11-14T21:00:00-03:00",
+          "actual_at": "2026-11-16T00:25:00+00:00",
           "actual": 1543.5,
           "prediction": 1468.204493708822,
-          "no_change": 1391.5,
-          "xgboost": 1698.3179748352877
+          "current_champion": 1468.204493708822,
+          "previous_champion": 1468.204493708822,
+          "no_change": 1391.5
         },
         {
+          "origin": "2026-05-21T02:00:00+00:00",
           "target": "2026-11-20T23:00:00-03:00",
+          "actual_at": "2026-11-23T00:22:00+00:00",
           "actual": 1579.5,
           "prediction": 1473.9054990720051,
-          "no_change": 1397.0,
-          "xgboost": 1704.6219962880205
+          "current_champion": 1473.9054990720051,
+          "previous_champion": 1473.9054990720051,
+          "no_change": 1397.0
         },
         {
+          "origin": "2026-05-26T23:00:00+00:00",
           "target": "2026-11-26T20:00:00-03:00",
+          "actual_at": "2026-11-26T23:00:00+00:00",
           "actual": 1601.0,
           "prediction": 1487.7516362958338,
-          "no_change": 1410.0,
-          "xgboost": 1721.0065451833352
+          "current_champion": 1487.7516362958338,
+          "previous_champion": 1487.7516362958338,
+          "no_change": 1410.0
         }
       ]
     },
@@ -1130,178 +1652,265 @@
         "xgb_weight": 0.15,
         "months": 48
       },
-      "target": "2027-11-30T23:08:51.600442-03:00",
-      "prediction": 1654.7068019876222,
+      "previous_config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.15,
+        "months": 48
+      },
+      "previous_version": "cb07ed074aabb2ce",
+      "target": "2027-11-30T23:15:41.730797-03:00",
+      "prediction": 1654.705191769845,
       "mae": 45.05108225416521,
+      "metrics": {
+        "current_champion": 45.05108225416521,
+        "previous_champion": 45.05108225416521,
+        "no_change": 164.32310485839844
+      },
       "n": 24,
       "backtest": [
         {
+          "origin": "2025-06-18T02:00:00+00:00",
           "target": "2026-06-17T23:00:00-03:00",
+          "actual_at": "2026-06-18T02:00:00+00:00",
           "actual": 1441.0,
           "prediction": 1340.8195874731202,
-          "no_change": 1160.0,
-          "xgboost": 2365.4639164874684
+          "current_champion": 1340.8195874731202,
+          "previous_champion": 1340.8195874731202,
+          "no_change": 1160.0
         },
         {
+          "origin": "2025-06-25T02:00:00+00:00",
           "target": "2026-06-24T23:00:00-03:00",
+          "actual_at": "2026-06-25T03:00:00+00:00",
           "actual": 1479.0,
           "prediction": 1354.06000281543,
-          "no_change": 1173.0,
-          "xgboost": 2380.0666854362
+          "current_champion": 1354.06000281543,
+          "previous_champion": 1354.06000281543,
+          "no_change": 1173.0
         },
         {
+          "origin": "2025-07-01T22:00:00+00:00",
           "target": "2026-07-01T19:00:00-03:00",
+          "actual_at": "2026-07-01T23:00:00+00:00",
           "actual": 1489.0,
           "prediction": 1403.0371322211643,
-          "no_change": 1220.0,
-          "xgboost": 2440.247548141095
+          "current_champion": 1403.0371322211643,
+          "previous_champion": 1403.0371322211643,
+          "no_change": 1220.0
         },
         {
+          "origin": "2025-07-08T21:00:00+00:00",
           "target": "2026-07-08T18:00:00-03:00",
+          "actual_at": "2026-07-08T23:00:00+00:00",
           "actual": 1487.0,
           "prediction": 1438.3363281376544,
-          "no_change": 1254.0,
-          "xgboost": 2482.9088542510294
+          "current_champion": 1438.3363281376544,
+          "previous_champion": 1438.3363281376544,
+          "no_change": 1254.0
         },
         {
+          "origin": "2025-07-15T02:00:00+00:00",
           "target": "2026-07-14T23:00:00-03:00",
+          "actual_at": "2026-07-15T13:00:00+00:00",
           "actual": 1470.0,
           "prediction": 1458.4968123881245,
-          "no_change": 1278.0,
-          "xgboost": 2481.3120825874967
+          "current_champion": 1458.4968123881245,
+          "previous_champion": 1458.4968123881245,
+          "no_change": 1278.0
         },
         {
+          "origin": "2025-07-22T00:00:00+00:00",
           "target": "2026-07-21T21:00:00-03:00",
+          "actual_at": "2026-07-22T00:00:00+00:00",
           "actual": 1477.5,
           "prediction": 1450.701036000724,
-          "no_change": 1273.0,
-          "xgboost": 2457.6735733381593
+          "current_champion": 1450.701036000724,
+          "previous_champion": 1450.701036000724,
+          "no_change": 1273.0
         },
         {
+          "origin": "2025-07-29T02:00:00+00:00",
           "target": "2026-07-28T23:00:00-03:00",
+          "actual_at": "2026-07-29T02:00:00+00:00",
           "actual": 1499.25,
           "prediction": 1468.9972814234427,
-          "no_change": 1293.0,
-          "xgboost": 2466.315209489618
+          "current_champion": 1468.9972814234427,
+          "previous_champion": 1468.9972814234427,
+          "no_change": 1293.0
         },
         {
+          "origin": "2025-08-04T22:00:00+00:00",
           "target": "2026-08-04T19:00:00-03:00",
+          "actual_at": "2026-08-04T22:00:00+00:00",
           "actual": 1496.0,
           "prediction": 1537.6583839438072,
-          "no_change": 1357.0,
-          "xgboost": 2561.389226292048
+          "current_champion": 1537.6583839438072,
+          "previous_champion": 1537.6583839438072,
+          "no_change": 1357.0
         },
         {
+          "origin": "2025-08-11T01:00:00+00:00",
           "target": "2026-08-10T22:00:00-03:00",
+          "actual_at": "2026-08-11T03:00:00+00:00",
           "actual": 1498.25,
           "prediction": 1496.4846377424037,
-          "no_change": 1325.0,
-          "xgboost": 2468.2309182826916
+          "current_champion": 1496.4846377424037,
+          "previous_champion": 1496.4846377424037,
+          "no_change": 1325.0
         },
         {
+          "origin": "2025-08-15T21:00:00+00:00",
           "target": "2026-08-15T18:00:00-03:00",
+          "actual_at": "2026-08-17T01:00:00+00:00",
           "actual": 1487.5,
           "prediction": 1464.4613312823124,
-          "no_change": 1298.0,
-          "xgboost": 2407.742208548749
+          "current_champion": 1464.4613312823124,
+          "previous_champion": 1464.4613312823124,
+          "no_change": 1298.0
         },
         {
+          "origin": "2025-08-22T02:00:00+00:00",
           "target": "2026-08-21T23:00:00-03:00",
+          "actual_at": "2026-08-24T00:00:00+00:00",
           "actual": 1499.0,
           "prediction": 1478.058893073996,
-          "no_change": 1314.0,
-          "xgboost": 2407.72595382664
+          "current_champion": 1478.058893073996,
+          "previous_champion": 1478.058893073996,
+          "no_change": 1314.0
         },
         {
+          "origin": "2025-08-28T00:00:00+00:00",
           "target": "2026-08-27T21:00:00-03:00",
+          "actual_at": "2026-08-28T00:00:00+00:00",
           "actual": 1512.0,
           "prediction": 1512.3616777621562,
-          "no_change": 1348.0,
-          "xgboost": 2443.744518414375
+          "current_champion": 1512.3616777621562,
+          "previous_champion": 1512.3616777621562,
+          "no_change": 1348.0
         },
         {
+          "origin": "2025-09-04T00:00:00+00:00",
           "target": "2026-09-03T21:00:00-03:00",
+          "actual_at": "2026-09-04T00:00:00+00:00",
           "actual": 1508.25,
           "prediction": 1524.8734466790393,
-          "no_change": 1361.0,
-          "xgboost": 2453.4896445269287
+          "current_champion": 1524.8734466790393,
+          "previous_champion": 1524.8734466790393,
+          "no_change": 1361.0
         },
         {
+          "origin": "2025-09-10T20:00:00+00:00",
           "target": "2026-09-10T17:00:00-03:00",
+          "actual_at": "2026-09-10T22:00:00+00:00",
           "actual": 1512.5,
           "prediction": 1593.2118130421263,
-          "no_change": 1423.5,
-          "xgboost": 2554.912086947509
+          "current_champion": 1593.2118130421263,
+          "previous_champion": 1593.2118130421263,
+          "no_change": 1423.5
         },
         {
+          "origin": "2025-09-17T01:00:00+00:00",
           "target": "2026-09-16T22:00:00-03:00",
+          "actual_at": "2026-09-17T04:00:00+00:00",
           "actual": 1512.0,
           "prediction": 1642.625931467502,
-          "no_change": 1469.0,
-          "xgboost": 2626.506209783346
+          "current_champion": 1642.625931467502,
+          "previous_champion": 1642.625931467502,
+          "no_change": 1469.0
         },
         {
+          "origin": "2025-09-24T02:00:00+00:00",
           "target": "2026-09-23T23:00:00-03:00",
+          "actual_at": "2026-09-24T02:00:00+00:00",
           "actual": 1515.5,
           "prediction": 1524.0550777351043,
-          "no_change": 1366.0,
-          "xgboost": 2419.700518234029
+          "current_champion": 1524.0550777351043,
+          "previous_champion": 1524.0550777351043,
+          "no_change": 1366.0
         },
         {
+          "origin": "2025-09-30T02:00:00+00:00",
           "target": "2026-09-29T23:00:00-03:00",
+          "actual_at": "2026-09-30T02:00:00+00:00",
           "actual": 1524.25,
           "prediction": 1510.4972760449275,
-          "no_change": 1356.0,
-          "xgboost": 2385.981840299517
+          "current_champion": 1510.4972760449275,
+          "previous_champion": 1510.4972760449275,
+          "no_change": 1356.0
         },
         {
+          "origin": "2025-10-07T02:00:00+00:00",
           "target": "2026-10-06T23:00:00-03:00",
+          "actual_at": "2026-10-07T02:00:00+00:00",
           "actual": 1520.25,
           "prediction": 1591.295121426472,
-          "no_change": 1429.5,
-          "xgboost": 2508.1341428431465
+          "current_champion": 1591.295121426472,
+          "previous_champion": 1591.295121426472,
+          "no_change": 1429.5
         },
         {
+          "origin": "2025-10-13T02:00:00+00:00",
           "target": "2026-10-12T23:00:00-03:00",
+          "actual_at": "2026-10-13T02:00:00+00:00",
           "actual": 1516.5,
           "prediction": 1578.2688940213063,
-          "no_change": 1421.4954833984375,
-          "xgboost": 2466.651554217563
+          "current_champion": 1578.2688940213063,
+          "previous_champion": 1578.2688940213063,
+          "no_change": 1421.4954833984375
         },
         {
+          "origin": "2025-10-17T23:00:00+00:00",
           "target": "2026-10-17T20:00:00-03:00",
+          "actual_at": "2026-10-19T00:00:00+00:00",
           "actual": 1517.5,
           "prediction": 1608.3620570352132,
-          "no_change": 1450.0,
-          "xgboost": 2505.7470469014215
+          "current_champion": 1608.3620570352132,
+          "previous_champion": 1608.3620570352132,
+          "no_change": 1450.0
         },
         {
+          "origin": "2025-11-06T02:00:00+00:00",
           "target": "2026-11-05T23:00:00-03:00",
+          "actual_at": "2026-11-06T02:33:00+00:00",
           "actual": 1544.5,
           "prediction": 1603.9948258232785,
-          "no_change": 1449.5,
-          "xgboost": 2479.4655054885234
+          "current_champion": 1603.9948258232785,
+          "previous_champion": 1603.9948258232785,
+          "no_change": 1449.5
         },
         {
+          "origin": "2025-11-12T02:00:00+00:00",
           "target": "2026-11-11T23:00:00-03:00",
+          "actual_at": "2026-11-12T02:00:00+00:00",
           "actual": 1544.0,
           "prediction": 1552.0652522282128,
-          "no_change": 1405.0,
-          "xgboost": 2385.435014854752
+          "current_champion": 1552.0652522282128,
+          "previous_champion": 1552.0652522282128,
+          "no_change": 1405.0
         },
         {
+          "origin": "2025-11-19T02:00:00+00:00",
           "target": "2026-11-18T23:00:00-03:00",
+          "actual_at": "2026-11-19T04:33:00+00:00",
           "actual": 1559.0,
           "prediction": 1541.7536793619868,
-          "no_change": 1397.0,
-          "xgboost": 2362.024529079912
+          "current_champion": 1541.7536793619868,
+          "previous_champion": 1541.7536793619868,
+          "no_change": 1397.0
         },
         {
+          "origin": "2025-11-26T02:00:00+00:00",
           "target": "2026-11-25T23:00:00-03:00",
+          "actual_at": "2026-11-26T04:26:00+00:00",
           "actual": 1602.0,
           "prediction": 1595.5925090989667,
-          "no_change": 1447.0,
-          "xgboost": 2437.616727326445
+          "current_champion": 1595.5925090989667,
+          "previous_champion": 1595.5925090989667,
+          "no_change": 1447.0
         }
       ]
     }
@@ -2764,7 +3373,7 @@
       "close": 1605.0
     },
     {
-      "time": "2026-12-01T01:00:00+00:00",
+      "time": "2026-12-01T02:09:00+00:00",
       "close": 1609.5
     }
   ]
