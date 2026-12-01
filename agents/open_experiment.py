@@ -58,6 +58,9 @@ def run(spec,cycle):
                     return {"mae":sum(map(abs,errors))/len(rows),"bias":sum(errors)/len(rows),"edge_mae":sum(map(abs,errors[-4:]))/len(errors[-4:])}
                 out["horizons"][h]={"n":len(rows),"incumbent":metrics("incumbent"),"random_walk":metrics("random_walk"),"candidate":metrics("prediction"),"rows":rows}
     out["source"]=str(source)
+    if out.get("status")=="completed" and out["horizons"]:
+        from agents.register_candidate import register
+        register(code,out)
     (ROOT/f"open_{os.getenv('GITHUB_RUN_ID','local')}_{cycle}.json").write_text(json.dumps(out,indent=2,allow_nan=False))
     (ROOT/"open_latest.json").write_text(json.dumps(out,indent=2,allow_nan=False))
     return out

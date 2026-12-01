@@ -10,6 +10,8 @@ from fx_model import fit_model, forecast, DAY
 
 def predict(s,pairs,t,base,target):
     method=s.get("method","xgboost_blend")
+    if method=="agent_plugin":
+        return agent_predict(s,pairs,t,base,target)
     if method=="plugin":
         return plugin_predict(s,pairs,t,base,target)
     if method=="random_walk":
@@ -48,3 +50,25 @@ def plugin_predict(s,pairs,t,base,target):
     if value is None:return None
     value=float(value)
     return value if math.isfinite(value) and value>0 else None
+
+def agent_predict(s,pairs,t,base,target):
+    import json, subprocess, tempfile, os
+    from fx_model import TZ,HORIZONS
+    digest=s["sha256"]
+    if not re.fullmatch(r"[0-9a-f]{64}",digest):raise ValueError("Invalid digest")
+    path=Path(__file__).resolve().parent/"research"/"models"/(digest+".py")
+    code=path.read_bytes()
+    if hashlib.sha256(code).hexdigest()!=digest:raise ValueError("Digest mismatch")
+    a=pairs.loc[(pairs.h=="adjacent")&(pairs.end<=t)].sort_values("end")
+    if a.empty or a.end.iloc[-1]!=t:return None
+    prices=pd.Series(float(base)*np.exp(-a.y.iloc[::-1].cumsum().iloc[::-1].to_numpy()),index=pd.DatetimeIndex(a.start))
+    prices=pd.concat([prices,pd.Series([base],index=[t])])
+    daily=prices.groupby(prices.index.tz_convert(TZ).normalize()).tail(1)
+    case={"dates":[str(x) for x in daily.index],"prices":daily.tolist(),"base":float(base),"target":str(target),"horizon":s["horizon"]}
+    with tempfile.TemporaryDirectory() as tmp:
+        os.chmod(tmp,0o755)
+        Path(tmp,"candidate.py").write_bytes(code)
+        Path(tmp,"case.json").write_text(json.dumps(case))
+        cmd=["docker","run","--rm","--network=none","--read-only","--cap-drop=ALL","--security-opt=no-new-privileges","--pids-limit=64","--memory=512m","--cpus=1","--user=65534:65534","--tmpfs","/tmp:size=32m","-v",tmp+":/input:ro","python:3.11-slim","python","-I","-B","-c","import json,sys;sys.path.insert(0,'/input');from candidate import predict;print(json.dumps(float(predict(json.load(open('/input/case.json'))))))"]
+        value=float(json.loads(subprocess.run(cmd,capture_output=True,text=True,timeout=40,check=True).stdout))
+    return value if math.isfinite(value) and 0<value<1e7 else None
