@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-11-30 20:13:00+00:00",
-  "data_sha256": "cb50bb170ed65feb3c04db3e8a2af0c44e1de4a62a2817f3489ded1e573f98dc",
+  "as_of": "2026-12-01 01:00:00+00:00",
+  "data_sha256": "6199f899321778dbdf73a8321cb1ff16dfd76814fa7e25a4e069af919c093b7f",
   "production_config": "77035bc5d9da4c8733c03e8074fa53783b1d8c77f16a177a8a01b99381edea39",
   "horizons": {
     "1D": {
@@ -40,7 +40,7 @@
       "holdout_n": 56,
       "evaluation_start": "2025-12-03 00:00:00+00:00",
       "evaluation_end": "2026-11-27 23:00:00+00:00",
-      "forecast": 1609.653320526568
+      "forecast": 1609.6530844095516
     },
     "7D": {
       "champion": {
@@ -79,7 +79,7 @@
       "holdout_n": 56,
       "evaluation_start": "2025-11-06 02:00:00+00:00",
       "evaluation_end": "2026-11-27 23:00:00+00:00",
-      "forecast": 1612.047941134296
+      "forecast": 1612.0497730458937
     },
     "14D": {
       "champion": {
@@ -118,7 +118,7 @@
       "holdout_n": 57,
       "evaluation_start": "2025-11-19 02:00:00+00:00",
       "evaluation_end": "2026-11-30 03:35:00+00:00",
-      "forecast": 1613.6858634229736
+      "forecast": 1613.7084926630778
     },
     "1M": {
       "champion": {
@@ -157,7 +157,7 @@
       "holdout_n": 54,
       "evaluation_start": "2025-10-24 00:00:00+00:00",
       "evaluation_end": "2026-11-27 03:06:00+00:00",
-      "forecast": 1617.3873157401354
+      "forecast": 1617.3913780305597
     },
     "3M": {
       "champion": {
@@ -196,7 +196,7 @@
       "holdout_n": 50,
       "evaluation_start": "2025-10-07 02:00:00+00:00",
       "evaluation_end": "2026-11-25 23:00:00+00:00",
-      "forecast": 1621.056600834715
+      "forecast": 1621.0603163433311
     },
     "6M": {
       "champion": {
@@ -235,7 +235,7 @@
       "holdout_n": 48,
       "evaluation_start": "2025-07-29 02:00:00+00:00",
       "evaluation_end": "2026-11-26 23:00:00+00:00",
-      "forecast": 1639.822581234112
+      "forecast": 1639.8256019904227
     },
     "1Y": {
       "champion": {
@@ -274,7 +274,7 @@
       "holdout_n": 37,
       "evaluation_start": "2025-03-03 21:00:00+00:00",
       "evaluation_end": "2026-11-26 04:26:00+00:00",
-      "forecast": 1654.7060588090626
+      "forecast": 1654.7068019876222
     }
   },
   "method": "Same fresh archived quotes, matched origins and targets; rolling retrospective research winners, not independently approved production models. Historical receipt times unavailable."
