@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Adaptive volatility-scaled trend momentum combined with robust exponential smoothing corrects the severe underprediction bias in 3M and 6M FX horizons without destabilizing short-term 1D-7D accuracy.",
+  "cycle": 0,
+  "data_sha256": "70368686cbb674b47cc15a427d63c0e252f0936e4c6e0dd7ef25d41f191eb821",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_46543121544_0.py"
+}
