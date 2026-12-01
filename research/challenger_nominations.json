@@ -1,28 +1,28 @@
 {
-  "as_of": "2026-12-01 02:09:00+00:00",
-  "data_sha256": "02d0168ae8a86f960dec41a89f4f3d4dabb78a2e6f85ecfd83b09381c1915bf4",
-  "production_config": "77035bc5d9da4c8733c03e8074fa53783b1d8c77f16a177a8a01b99381edea39",
+  "as_of": "2026-12-01 02:19:00+00:00",
+  "data_sha256": "07933bb8a493b3e2b74e4c59837bb8fcdf4907ed9a2d5614ccb1e12da6941471",
   "horizons": {
     "1D": {
       "champion": {
-        "months": 48,
         "params": {
           "max_depth": 5,
           "n_estimators": 100,
           "learning_rate": 0.1
         },
-        "weight": 0.09
+        "xgb_weight": 0.09,
+        "months": 48
       },
       "previous_champion": {
-        "months": 48,
         "params": {
           "max_depth": 5,
           "n_estimators": 100,
           "learning_rate": 0.1
         },
-        "weight": 0.09
+        "xgb_weight": 0.09,
+        "months": 48
       },
-      "status": "research champion retained",
+      "status": "retained",
+      "errors": [],
       "challenger": {
         "months": 12,
         "params": {
@@ -30,38 +30,35 @@
           "n_estimators": 100,
           "learning_rate": 0.1
         },
-        "weight": 0.5
+        "xgb_weight": 0.5
       },
       "incumbent_mae": 2.7613558543209984,
-      "production_mae": 2.7613558543209984,
       "challenger_mae": 2.8340729973045313,
       "improvement_pct": -2.6333854388866484,
       "selection_n": 104,
-      "holdout_n": 56,
-      "evaluation_start": "2025-12-03 00:00:00+00:00",
-      "evaluation_end": "2026-11-27 23:00:00+00:00",
-      "forecast": 1609.6546272885162
+      "holdout_n": 56
     },
     "7D": {
       "champion": {
-        "months": 48,
         "params": {
           "max_depth": 5,
           "n_estimators": 100,
           "learning_rate": 0.1
         },
-        "weight": 0.26
+        "xgb_weight": 0.26,
+        "months": 48
       },
       "previous_champion": {
-        "months": 48,
         "params": {
           "max_depth": 5,
           "n_estimators": 100,
           "learning_rate": 0.1
         },
-        "weight": 0.26
+        "xgb_weight": 0.26,
+        "months": 48
       },
-      "status": "research champion retained",
+      "status": "retained",
+      "errors": [],
       "challenger": {
         "months": 48,
         "params": {
@@ -69,38 +66,35 @@
           "n_estimators": 100,
           "learning_rate": 0.1
         },
-        "weight": 0.25
+        "xgb_weight": 0.25
       },
       "incumbent_mae": 12.533414220266248,
-      "production_mae": 12.533414220266248,
       "challenger_mae": 12.532486130380306,
       "improvement_pct": 0.007404924704723648,
       "selection_n": 101,
-      "holdout_n": 56,
-      "evaluation_start": "2025-11-06 02:00:00+00:00",
-      "evaluation_end": "2026-11-27 23:00:00+00:00",
-      "forecast": 1612.0525338677928
+      "holdout_n": 56
     },
     "14D": {
       "champion": {
-        "months": 48,
         "params": {
           "max_depth": 5,
           "n_estimators": 100,
           "learning_rate": 0.1
         },
-        "weight": 0.22
+        "xgb_weight": 0.22,
+        "months": 48
       },
       "previous_champion": {
-        "months": 48,
         "params": {
           "max_depth": 5,
           "n_estimators": 100,
           "learning_rate": 0.1
         },
-        "weight": 0.22
+        "xgb_weight": 0.22,
+        "months": 48
       },
-      "status": "research champion retained",
+      "status": "retained",
+      "errors": [],
       "challenger": {
         "months": 48,
         "params": {
@@ -108,38 +102,35 @@
           "n_estimators": 100,
           "learning_rate": 0.1
         },
-        "weight": 0.22
+        "xgb_weight": 0.22
       },
       "incumbent_mae": 17.297579493053433,
-      "production_mae": 17.297579493053433,
       "challenger_mae": 17.297579493053433,
       "improvement_pct": 0.0,
       "selection_n": 103,
-      "holdout_n": 57,
-      "evaluation_start": "2025-11-19 02:00:00+00:00",
-      "evaluation_end": "2026-11-30 03:35:00+00:00",
-      "forecast": 1613.7075343024444
+      "holdout_n": 57
     },
     "1M": {
       "champion": {
-        "months": 48,
         "params": {
           "max_depth": 1,
           "n_estimators": 50,
           "learning_rate": 0.1
         },
-        "weight": 0.22
+        "xgb_weight": 0.22,
+        "months": 48
       },
       "previous_champion": {
-        "months": 48,
         "params": {
           "max_depth": 1,
           "n_estimators": 50,
           "learning_rate": 0.1
         },
-        "weight": 0.22
+        "xgb_weight": 0.22,
+        "months": 48
       },
-      "status": "research champion retained",
+      "status": "retained",
+      "errors": [],
       "challenger": {
         "months": 48,
         "params": {
@@ -147,77 +138,71 @@
           "n_estimators": 50,
           "learning_rate": 0.1
         },
-        "weight": 0.22
+        "xgb_weight": 0.22
       },
       "incumbent_mae": 23.053126706842736,
-      "production_mae": 23.053126706842736,
       "challenger_mae": 23.053126706842736,
       "improvement_pct": 0.0,
       "selection_n": 93,
-      "holdout_n": 54,
-      "evaluation_start": "2025-10-24 00:00:00+00:00",
-      "evaluation_end": "2026-11-27 03:06:00+00:00",
-      "forecast": 1617.391872925156
+      "holdout_n": 54
     },
     "3M": {
       "champion": {
-        "months": 48,
         "params": {
           "max_depth": 1,
           "n_estimators": 50,
           "learning_rate": 0.03
         },
-        "weight": 0.2
+        "xgb_weight": 0.2,
+        "months": 48
       },
       "previous_champion": {
-        "months": 48,
         "params": {
           "max_depth": 1,
           "n_estimators": 50,
           "learning_rate": 0.03
         },
-        "weight": 0.2
+        "xgb_weight": 0.2,
+        "months": 48
       },
-      "status": "research champion retained",
+      "status": "retained",
+      "errors": [],
       "challenger": {
         "months": 48,
         "params": {
           "max_depth": 1,
           "n_estimators": 50,
-          "learning_rate": 0.05
+          "learning_rate": 0.03
         },
-        "weight": 0.2
+        "xgb_weight": 0.2
       },
-      "incumbent_mae": 50.80637740507805,
-      "production_mae": 50.80637740507805,
-      "challenger_mae": 49.83750925388462,
-      "improvement_pct": 1.9069813686354187,
+      "incumbent_mae": 50.806377405078045,
+      "challenger_mae": 50.806377405078045,
+      "improvement_pct": 0.0,
       "selection_n": 79,
-      "holdout_n": 50,
-      "evaluation_start": "2025-10-07 02:00:00+00:00",
-      "evaluation_end": "2026-11-25 23:00:00+00:00",
-      "forecast": 1621.0607796978607
+      "holdout_n": 50
     },
     "6M": {
       "champion": {
-        "months": 48,
         "params": {
           "max_depth": 1,
           "n_estimators": 50,
           "learning_rate": 0.03
         },
-        "weight": 0.25
+        "xgb_weight": 0.25,
+        "months": 48
       },
       "previous_champion": {
-        "months": 48,
         "params": {
           "max_depth": 1,
           "n_estimators": 50,
           "learning_rate": 0.03
         },
-        "weight": 0.25
+        "xgb_weight": 0.25,
+        "months": 48
       },
-      "status": "research champion retained",
+      "status": "retained",
+      "errors": [],
       "challenger": {
         "months": 24,
         "params": {
@@ -225,57 +210,49 @@
           "n_estimators": 50,
           "learning_rate": 0.03
         },
-        "weight": 0.25
+        "xgb_weight": 0.25
       },
       "incumbent_mae": 66.92226667622579,
-      "production_mae": 66.92226667622579,
       "challenger_mae": 64.27025660681724,
       "improvement_pct": 3.962821645356307,
       "selection_n": 61,
-      "holdout_n": 48,
-      "evaluation_start": "2025-07-29 02:00:00+00:00",
-      "evaluation_end": "2026-11-26 23:00:00+00:00",
-      "forecast": 1639.8256406768728
+      "holdout_n": 48
     },
     "1Y": {
       "champion": {
-        "months": 48,
         "params": {
           "max_depth": 1,
           "n_estimators": 50,
           "learning_rate": 0.03
         },
-        "weight": 0.15
+        "xgb_weight": 0.15,
+        "months": 48
       },
       "previous_champion": {
-        "months": 48,
         "params": {
           "max_depth": 1,
           "n_estimators": 50,
           "learning_rate": 0.03
         },
-        "weight": 0.15
+        "xgb_weight": 0.15,
+        "months": 48
       },
-      "status": "research champion retained",
+      "status": "retained",
+      "errors": [],
       "challenger": {
-        "months": 48,
+        "months": 24,
         "params": {
           "max_depth": 1,
           "n_estimators": 50,
           "learning_rate": 0.03
         },
-        "weight": 0.15
+        "xgb_weight": 0.15
       },
       "incumbent_mae": 61.12161198181147,
-      "production_mae": 61.12161198181147,
-      "challenger_mae": 61.12161198181147,
-      "improvement_pct": 0.0,
+      "challenger_mae": 142.0067101836331,
+      "improvement_pct": -132.33469402916165,
       "selection_n": 13,
-      "holdout_n": 37,
-      "evaluation_start": "2025-03-03 21:00:00+00:00",
-      "evaluation_end": "2026-11-26 04:26:00+00:00",
-      "forecast": 1654.705191769845
+      "holdout_n": 37
     }
-  },
-  "method": "Same fresh archived quotes, matched origins and targets; rolling retrospective research winners, not independently approved production models. Historical receipt times unavailable."
+  }
 }
