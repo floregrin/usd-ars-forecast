@@ -43,7 +43,12 @@ def main():
         scored=[]
         for t,due,end,actual in rows[-24:]:
             y=predict(t,float(p.loc[t]),due)
-            if y is not None:scored.append({"target":due.isoformat(),"actual":actual,"prediction":y})
+            if y is not None:
+                base=float(p.loc[t])
+                row={"target":due.isoformat(),"actual":actual,"prediction":y,"no_change":base}
+                if weight>0:
+                    row["xgboost"]=base+(y-base)/weight
+                scored.append(row)
         mae=sum(abs(x["actual"]-x["prediction"]) for x in scored)/len(scored) if scored else None
         result["horizons"][h]={"version":version,"config":spec,"target":target.isoformat(),"prediction":pred,"mae":mae,"n":len(scored),"backtest":scored}
     out=Path("snapshot/approved_champions.json")
