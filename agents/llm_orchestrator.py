@@ -51,7 +51,7 @@ def select_model():
 
 LOG = []
 CALLS = 0
-MAX_CALLS = 7
+MAX_CALLS = 8
 MAX_INPUT_BYTES = 24000
 def ask(role, context):
     global CALLS
@@ -69,7 +69,7 @@ def ask(role, context):
         else: raise RuntimeError("Research input exceeds bounded context budget")
     body = {"systemInstruction":{"parts":[{"text":prompt}]},
             "contents":[{"parts":[{"text":json.dumps(payload, default=str)}]}],
-            "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":2048}}
+            "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":8192 if role=="research_developer" else 2048}}
     print("Calling agent:",role,flush=True)
     raw=request_json("models/"+MODEL+":generateContent",body)
     answer=json.loads("".join(p["text"] for p in raw["candidates"][0]["content"]["parts"] if "text" in p and not p.get("thought")))
@@ -97,29 +97,18 @@ def run():
     data=ask("data_engineer",context)
     if data.get("proceed") is not True: raise RuntimeError("Data engineer declined research: "+str(data.get("rationale")))
     subprocess.run([sys.executable,"-m","agents.boundary_diagnostics"],check=True,timeout=300)
-    feedback=None
-    executed=set()
-    from agents.novel_experiment import run as novel_run
-    for _ in range(2):
-        plan=ask("quantitative_researcher",{"data":data,"reports":reports(),"feedback":feedback,"memory":memory_context()})
-        selected=plan.get("tools",[])
-        if not isinstance(selected,list) or not 0<=len(selected)<=1 or any(not isinstance(t,str) or t not in TOOLS for t in selected):
-            raise ValueError("Invalid tool plan")
-        for name in dict.fromkeys(selected):
-            if name in executed:
-                LOG.append({"tool":name,"status":"reused_same_run"})
-                continue
-            print("Executing research tool:",name,flush=True)
-            subprocess.run([sys.executable,"-m","agents."+name],check=True,timeout=2400)
-            executed.add(name)
-            LOG.append({"tool":name,"status":"completed"})
-        if plan.get("novel") is True and "novel" not in executed:
-            spec=ask("research_developer",{"plan":plan,"memory":memory_context()})
-            novel_run(spec)
-            executed.add("novel")
-        feedback=ask("model_validator",{"plan":plan,"executed_tools":sorted(executed),"reports":reports()})
-        if feedback.get("revise") is not True: break
-    ask("publication_manager",{"validation":feedback,"reports":reports()})
+    from agents.open_experiment import run as open_run
+    subprocess.run(["docker","pull","python:3.11-slim"],check=True,timeout=180)
+    feedback=None; previous=None
+    for cycle in range(2):
+        plan=ask("quantitative_researcher",{"data":data,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text()),"feedback":feedback,"previous":previous,"memory":memory_context()})
+        spec=ask("research_developer",{"plan":plan,"feedback":feedback,"previous":previous})
+        try: result=open_run(spec,cycle)
+        except Exception as e: result={"status":"failed","error":type(e).__name__}
+        previous=compact(result)
+        LOG.append({"tool":"open_experiment","cycle":cycle,"status":result.get("status")})
+        feedback=ask("model_validator",{"plan":plan,"result":previous})
+    ask("publication_manager",{"validation":feedback,"result":previous,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text())})
     save({"timestamp":datetime.now(timezone.utc).isoformat(),"messages":LOG,"reports":reports()})
 
 if __name__=="__main__":
