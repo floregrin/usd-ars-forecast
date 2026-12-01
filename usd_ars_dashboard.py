@@ -136,9 +136,17 @@ def approved_panel(bundle):
                 g=g.sort_values("target")
                 fig,ax=plt.subplots(figsize=(10,4))
                 t=pd.to_datetime(g.target,utc=True).dt.tz_convert(TZ)
-                ax.plot(t,g.actual,"o-",label="Actual")
-                ax.plot(t,g.prediction,"o-",label="Champion")
+                for field,label in [("actual","Actual"),("no_change","No Change"),("previous_champion","Previous Champion"),("current_champion","Current Champion")]:
+                    if field in g:
+                        ax.plot(t,g[field],"o-",label=label)
+                if "current_champion" not in g:
+                    ax.plot(t,g.prediction,"o-",label="Current Champion (legacy snapshot)")
+                ax.set_title(f"{h} historical champion comparison")
                 finish(fig,ax)
+                st.write(row.get("metrics",{}))
+                with st.expander("Champion methodologies"):
+                    st.json({"current":row["config"],"previous":row.get("previous_config")})
+                st.download_button("Download matched historical forecasts",g.to_csv(index=False),f"{h}_champions.csv")
         with live:
             prospective_panel(h,row["version"])
     with lab:
