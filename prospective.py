@@ -9,10 +9,8 @@ REG=Path("approved_champions.json")
 def version(s):
     return hashlib.sha256(json.dumps(s,sort_keys=True).encode()).hexdigest()[:16]
 def predict(s,pairs,t,base,target):
-    if s["xgb_weight"]==0:return base
-    train=pairs[(pairs.start>=t-pd.DateOffset(months=s["months"]))&(pairs.end<=t)]
-    if len(train)<40:return None
-    return forecast(fit_model(train,s["params"]),base,t,target,s["xgb_weight"])[1]
+    from model_engine import predict
+    return predict(s,pairs,t,base,target)
 # Fixed sample sizes, conservative calendar-time Bartlett HAC.
 POLICY={"1D":(60,3),"7D":(90,9),"14D":(120,16),"1M":(180,35),"3M":(300,95),"6M":(450,190),"1Y":(750,370)}
 def gate(rows,h):
