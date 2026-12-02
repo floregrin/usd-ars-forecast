@@ -1,7 +1,7 @@
 {
   "source": "published production snapshot",
-  "issued_at": "2026-12-01T02:23:36.711002+00:00",
-  "quote_at": "2026-12-01T02:19:00+00:00",
+  "issued_at": "2026-12-02T16:25:45.442986+00:00",
+  "quote_at": "2026-12-02T16:00:00+00:00",
   "horizons": {
     "1D": {
       "all": {
@@ -158,30 +158,30 @@
     "3M": {
       "all": {
         "n": 24,
-        "mae": 50.195101631718025,
-        "bias": -50.195101631718025,
+        "mae": 50.68219790469653,
+        "bias": -50.68219790469653,
         "underprediction_fraction": 1.0
       },
       "first_half": {
         "n": 12,
-        "mae": 71.53806506199176,
-        "bias": -71.53806506199176,
+        "mae": 70.34946137123649,
+        "bias": -70.34946137123649,
         "underprediction_fraction": 1.0
       },
       "last_half": {
         "n": 12,
-        "mae": 28.85213820144429,
-        "bias": -28.85213820144429,
+        "mae": 31.014934438156576,
+        "bias": -31.014934438156576,
         "underprediction_fraction": 1.0
       },
       "last_four": {
         "n": 4,
-        "mae": 41.603578518219365,
-        "bias": -41.603578518219365,
+        "mae": 55.38530053677846,
+        "bias": -55.38530053677846,
         "underprediction_fraction": 1.0
       },
       "median_spacing_days": 6.0,
-      "last_target": "2026-11-25 23:00:00+00:00",
+      "last_target": "2026-12-02 02:00:00+00:00",
       "config": {
         "params": {
           "max_depth": 1,
@@ -196,30 +196,30 @@
     "6M": {
       "all": {
         "n": 24,
-        "mae": 51.35475894838359,
-        "bias": -38.61411218270451,
-        "underprediction_fraction": 0.75
+        "mae": 54.3313837456711,
+        "bias": -44.88627674876585,
+        "underprediction_fraction": 0.7916666666666666
       },
       "first_half": {
         "n": 12,
-        "mae": 30.421097347999176,
-        "bias": -4.939803816641017,
-        "underprediction_fraction": 0.5
+        "mae": 30.949794060198617,
+        "bias": -12.059580066388131,
+        "underprediction_fraction": 0.5833333333333334
       },
       "last_half": {
         "n": 12,
-        "mae": 72.288420548768,
-        "bias": -72.288420548768,
+        "mae": 77.71297343114357,
+        "bias": -77.71297343114357,
         "underprediction_fraction": 1.0
       },
       "last_four": {
         "n": 4,
-        "mae": 91.16788275061748,
-        "bias": -91.16788275061748,
+        "mae": 101.28096082088132,
+        "bias": -101.28096082088132,
         "underprediction_fraction": 1.0
       },
       "median_spacing_days": 6.0,
-      "last_target": "2026-11-26 23:00:00+00:00",
+      "last_target": "2026-12-02 00:00:00+00:00",
       "config": {
         "params": {
           "max_depth": 1,

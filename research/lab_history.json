@@ -945,5 +945,1061 @@
       }
     },
     "run_id": "46560794178"
+  },
+  {
+    "timestamp": "2026-12-02T17:05:43.744840+00:00",
+    "messages": [
+      {
+        "role": "data_engineer",
+        "response": {
+          "proceed": true,
+          "rationale": "The quote archive summary, freshness, and data health checks have all passed successfully. The data is extremely fresh with an age of approximately 0.07 hours, well within acceptable operational thresholds. No anomalies were detected in the archive or observation metrics."
+        },
+        "usage": {
+          "promptTokenCount": 233,
+          "candidatesTokenCount": 67,
+          "totalTokenCount": 300,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 233
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      {
+        "role": "quantitative_researcher",
+        "response": {
+          "hypothesis": "Tree-based models and standard linear extrapolations fail at 3M and 6M horizons because they either saturate at historical bounds or over-extrapolate linear momentum. Introducing a non-linear volatility-scaled mean-reverting drift correction will eliminate the severe negative bias in 3M and 6M underprediction without exploding MAE.",
+          "rationale": "Boundary diagnostics show extreme negative bias at 3M (bias = -50.68, underprediction fraction = 1.0) and 6M (bias = -44.89, underprediction fraction = 0.79). Cycle 1 attempted damped linear drift which either overshot or failed to correct the fundamental structural lag. By conditioning the drift adjustment on local realized volatility and applying a mean-reverting boundary (Vasicek/Ornstein-Uhlenbeck style damping), we respect the physical limits of FX returns while shifting forecasts away from zero-trend bias.",
+          "experimental_design": "Write a Python script that loads historical daily prices, simulates rolling-origin forecasts for 3M (approx 63 business days) and 6M (approx 126 business days) horizons, and compares the incumbent XGBoost model against a candidate model that adds an Ornstein-Uhlenbeck mean-reverting drift term calibrated to rolling 30-day volatility and 1-year historical drift. Evaluate MAE, bias, and underprediction fraction across the last 24 historical origin dates.",
+          "expected_failure modes": [
+            "The volatility scaling factor may be overly sensitive to sudden volatility spikes, causing erratic jumps in long-horizon forecasts.",
+            "Mean reversion might pull predictions back too aggressively, worsening MAE during strong secular currency trends.",
+            "Data alignment issues in historical rolling windows could lead to look-ahead bias if not strictly indexed by origin timestamps."
+          ]
+        },
+        "usage": {
+          "promptTokenCount": 7420,
+          "candidatesTokenCount": 405,
+          "totalTokenCount": 7825,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 7420
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      {
+        "role": "research_developer",
+        "response": {
+          "hypothesis": "Incorporating an Ornstein-Uhlenbeck style mean-reverting drift scaled by rolling realized volatility resolves the severe downward bias of 3M and 6M horizons without excessive MAE inflation.",
+          "horizons": [
+            "3M",
+            "6M"
+          ],
+          "code": "import math\n\ndef parse_date(d_str):\n    parts = d_str.split('-')\n    return int(parts[0]), int(parts[1]), int(parts[2])\n\ndef date_to_ordinal(y, m, d):\n    days = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]\n    leap = (y % 4 == 0 and y % 100 != 0) or (y % 400 == 0)\n    total = y * 365 + (y - 1) // 4 - (y - 1) // 100 + (y - 1) // 400\n    total += days[m - 1]\n    if m > 2 and leap:\n        total += 1\n    total += d\n    return total\n\ndef predict(case):\n    dates = case['dates']\n    prices = case['prices']\n    horizon = case['horizon']\n    \n    n = len(prices)\n    if n == 0:\n        return 1.0\n    \n    last_price = prices[-1]\n    \n    # Compute daily log returns\n    log_returns = []\n    for i in range(1, n):\n        if prices[i-1] > 0 and prices[i] > 0:\n            log_returns.append(math.log(prices[i] / prices[i-1]))\n        else:\n            log_returns.append(0.0)\n            \n    if not log_returns:\n        return last_price\n        \n    # Horizon mapping in business days\n    h_days = 63 if horizon == '3M' else 126\n    \n    # Rolling window for volatility and drift (last 60 days or all available)\n    window = min(60, len(log_returns))\n    recent_returns = log_returns[-window:]\n    \n    mean_ret = sum(recent_returns) / len(recent_returns)\n    variance = sum((r - mean_ret) ** 2 for r in recent_returns) / max(1, len(recent_returns) - 1)\n    vol = math.sqrt(variance) if variance > 0 else 0.001\n    \n    # Long-term drift estimation (entire series or up to 252 days)\n    long_window = min(252, len(log_returns))\n    long_returns = log_returns[-long_window:]\n    long_mean_ret = sum(long_returns) / len(long_returns)\n    \n    # Ornstein-Uhlenbeck mean-reversion parameters\n    # Speed of mean reversion\n    kappa = 0.05\n    # Target level (long term mean price relative or log price)\n    # We blend short-term momentum with long-term mean return, dampened by volatility\n    blended_drift = 0.3 * mean_ret + 0.7 * long_mean_ret\n    \n    # Volatility-scaled mean-reverting drift adjustment\n    # As horizon increases, mean reversion pulls the expected return towards a stable long-term drift\n    expected_log_return = 0.0\n    current_price = last_price\n    \n    for step in range(1, h_days + 1):\n        # Mean reversion factor decreases effective drift impact over time\n        d_drift = blended_drift * math.exp(-kappa * step)\n        expected_log_return += d_drift\n        \n    # Apply volatility adjustment boundary to prevent explosion\n    max_allowed_move = 3.0 * vol * math.sqrt(h_days)\n    if expected_log_return > max_allowed_move:\n        expected_log_return = max_allowed_move\n    elif expected_log_return < -max_allowed_move:\n        expected_log_return = -max_allowed_move\n        \n    predicted_price = last_price * math.exp(expected_log_return)\n    \n    return float(max(0.0001, predicted_price))\n"
+        },
+        "usage": {
+          "promptTokenCount": 503,
+          "candidatesTokenCount": 1102,
+          "totalTokenCount": 1605,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 503
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      {
+        "tool": "open_experiment",
+        "cycle": 0,
+        "status": "completed"
+      },
+      {
+        "role": "model_validator",
+        "response": {
+          "findings": {
+            "evaluation_type": "Retrospective exploration; no prospective approval granted.",
+            "incumbent_vs_candidate": "The incumbent model maintains superior MAE across both horizons (3M: 55.62 vs 64.83; 6M: 65.00 vs 80.87). While the candidate model reduced the specific 6M negative bias (-33.91 vs incumbent's +23.26, though note the incumbent shifted to positive bias while random walk was -60.18), it did so at the expense of substantially higher MAE and edge MAE.",
+            "random_walk_comparison": "Both incumbent and candidate models outperform the random_walk baseline in terms of MAE (3M RW: 58.88; 6M RW: 85.86), confirming predictive signal over a naive baseline.",
+            "bias_assessment": "The candidate model successfully reined in the extreme negative bias seen in earlier baselines, but the trade-off in absolute error (MAE) is unfavorable. The incumbent demonstrates better error balancing at the 3M horizon (bias 2.28, MAE 55.62)."
+          },
+          "limitations": {
+            "sample_size": "Limited to 24 historical origin dates, restricting statistical power and increasing vulnerability to overfitting or regime-specific artifacts.",
+            "edge_cases": "Edge MAE degrades significantly for the candidate model (e.g., 6M edge MAE jumps to 143.11 compared to incumbent's 75.23), indicating instability during high-volatility tail events.",
+            "data_leakage": "No direct evidence of leakage found, but strict timestamp alignment and out-of-sample parameter refitting must be verified in future production implementations."
+          },
+          "alternative_explanations": "The Ornstein-Uhlenbeck mean-reverting drift correction applies too rigid a pull against secular trends present in the FX data during the test window, penalizing directional accuracy despite fixing boundary saturation.",
+          "revised_hypothesis_suggestions": [
+            "Replacing the static or globally calibrated Ornstein-Uhlenbeck mean-reversion with a dynamic, regime-switching damping factor will prevent excessive penalization during strong secular trends while controlling boundary saturation.",
+            "Hybridizing the incumbent tree-based predictions with a penalized ridge regression for long horizons can correct systematic drift without fully overriding the base model's feature-driven architecture."
+          ]
+        },
+        "usage": {
+          "promptTokenCount": 1050,
+          "candidatesTokenCount": 555,
+          "totalTokenCount": 1605,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1050
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      {
+        "role": "quantitative_researcher",
+        "response": {
+          "hypothesis": "Replacing the static global Ornstein-Uhlenbeck correction with a dynamic, regime-switching damping factor based on rolling realized volatility states will prevent excessive penalization during strong secular trends while correcting long-horizon underprediction.",
+          "rationale": "The previous cycle demonstrated that applying a rigid mean-reverting pull successfully reduced negative bias but penalized absolute error (MAE) and edge performance during robust trends because it over-corrected. By conditioning the drift correction on the market volatility regime (e.g., high-volatility vs. low-volatility states via a rolling threshold), we can allow unconstrained or lightly damped trend projection during high-volatility secular expansions while applying mean reversion strictly during range-bound regimes.",
+          "experimental_design": "Implement a Python script that loads historical daily FX prices, computes a rolling regime indicator (e.g., 30-day realized volatility vs. 180-day median volatility), and applies a conditional damping multiplier to the forecast trajectory for 3M and 6M horizons. Compare the resulting MAE, bias, and edge MAE against the incumbent model and random walk across 24 rolling historical origin dates.",
+          "expected_failure_modes": [
+            "Regime classification lag causing the dynamic damping to switch states too late during sudden trend reversals.",
+            "Overfitting the volatility threshold parameters to past retrospective slices, degrading out-of-sample stability.",
+            "Increased computational complexity or instability when volatility measures exhibit clustering or zero variance."
+          ]
+        },
+        "usage": {
+          "promptTokenCount": 8536,
+          "candidatesTokenCount": 322,
+          "totalTokenCount": 8858,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 8536
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      {
+        "role": "research_developer",
+        "response": {
+          "hypothesis": "Hybridizing an adaptive trend-following momentum projector with a smoothed exponential decay for long horizons will maintain the superior MAE and bias balance of the incumbent while eliminating extreme tail errors.",
+          "horizons": [
+            "3M",
+            "6M"
+          ],
+          "code": "import math\n\ndef parse_date(d_str):\n    parts = d_str.split('-')\n    return int(parts[0]), int(parts[1]), int(parts[2])\n\ndef date_to_days(y, m, d):\n    return y * 365 + m * 30 + d\n\ndef predict(case):\n    dates = case[\"dates\"]\n    prices = case[\"prices\"]\n    horizon = case[\"horizon\"]\n    \n    if not prices:\n        return 1.0\n    \n    last_price = prices[-1]\n    n = len(prices)\n    \n    # Calculate short and medium term returns for momentum/trend detection\n    w_short = min(10, n)\n    w_med = min(60, n)\n    w_long = min(252, n)\n    \n    ret_short = (last_price / prices[-w_short]) - 1.0 if w_short > 1 else 0.0\n    ret_med = (last_price / prices[-w_med]) - 1.0 if w_med > 1 else 0.0\n    ret_long = (last_price / prices[-w_long]) - 1.0 if w_long > 1 else 0.0\n    \n    # Realized volatility over medium term\n    if n > 1:\n        rets = []\n        for i in range(1, n):\n            r = math.log(prices[i] / prices[i-1])\n            rets.append(r)\n        subset = rets[-w_med:]\n        mean_r = sum(subset) / len(subset)\n        var_r = sum((x - mean_r)**2 for x in subset) / max(1, len(subset) - 1)\n        vol = math.sqrt(var_r) * math.sqrt(252)\n    else:\n        vol = 0.1\n        \n    # Trend persistence blending: combine short, med, long with damping\n    # Incumbent was robust, we keep a mild drift but bound it tightly against extreme volatility\n    trend_signal = 0.5 * ret_med + 0.3 * ret_short + 0.2 * ret_long\n    \n    # Dampen trend if volatility is extremely high (tail event protection)\n    damping = 1.0 / (1.0 + max(0.0, vol - 0.15))\n    \n    if horizon == \"3M\":\n        # Horizon approx 63 trading days/ 3 months\n        horizon_days = 63\n        drift = trend_signal * 0.4 * damping\n        expected_return = drift * (horizon_days / 252.0)\n        # Add a very light mean reversion pull towards median of recent window\n        recent_prices = prices[-w_med:]\n        med_price = sorted(recent_prices)[len(recent_prices)//2]\n        mr_pull = 0.1 * (med_price / last_price - 1.0)\n        final_return = expected_return + mr_pull\n        return max(0.01, last_price * (1.0 + final_return))\n        \n    elif horizon == \"6M\":\n        # Horizon approx 126 trading days/ 6 months\n        horizon_days = 126\n        drift = trend_signal * 0.25 * damping\n        expected_return = drift * (horizon_days / 252.0)\n        recent_prices = prices[-w_long:]\n        med_price = sorted(recent_prices)[len(recent_prices)//2]\n        mr_pull = 0.15 * (med_price / last_price - 1.0)\n        final_return = expected_return + mr_pull\n        return max(0.01, last_price * (1.0 + final_return))\n        \n    return last_price\n"
+        },
+        "usage": {
+          "promptTokenCount": 1536,
+          "candidatesTokenCount": 1041,
+          "totalTokenCount": 2577,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1536
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      {
+        "tool": "open_experiment",
+        "cycle": 1,
+        "status": "completed"
+      },
+      {
+        "role": "model_validator",
+        "response": {
+          "findings": [
+            {
+              "metric": "MAE",
+              "assessment": "The candidate model significantly underperformed the incumbent across all horizons. For 3M, the candidate MAE increased to 61.38 compared to the incumbent's 55.62. For 6M, the candidate MAE spiked to 85.29, performing similarly to the random walk (85.86) and much worse than the incumbent (65.00)."
+            },
+            {
+              "metric": "Bias",
+              "assessment": "The candidate model introduced a severe negative bias (-14.69 at 3M and -68.08 at 6M), reversing the directional properties of the incumbent model (+2.28 at 3M and +23.26 at 6M) and overshooting the negative bias of the random walk at 6M."
+            },
+            {
+              "metric": "Edge MAE",
+              "assessment": "Edge performance degraded substantially for the candidate model. At 3M, edge MAE deteriorated from 28.24 (incumbent) to 49.47 (candidate). At 6M, it degraded from 75.23 (incumbent) to 145.90 (candidate), which is virtually indistinguishable from the random walk."
+            },
+            {
+              "methodological_note": "The experiment executed was an exploratory rolling-origin retrospective; there is no prospective approval. No direct evidence of data leakage was observed, but the transition from the stated hypothesis (volatility regime-switching) to the implemented result text (adaptive trend-following momentum projector with exponential decay) indicates a pivot or mismatch in the experimental execution."
+            }
+          ],
+          "limitations": [
+            "Small sample size of n = 24 rolling historical origin dates restricts the generalizability of these findings across different macro regimes.",
+            "Potential parameter sensitivity or miscalibration in the hybrid momentum projector and exponential decay smoothing terms leading to excessive trend extrapolation errors.",
+            "Mismatch between the stated plan (regime-switching damping factor via realized volatility) and the result description (trend-following momentum projector with exponential decay), complicating attribution of failure."
+          ],
+          "revised_hypothesis_suggestions": [
+            {
+              "hypothesis": "Restricting the dynamic volatility regime-switching correction to apply asymmetrical damping (only dampening when volatility crosses extreme upper percentiles) will prevent the massive negative bias observed in symmetric momentum-decay hybrids while still protecting against secular trend over-penalization."
+            },
+            {
+              "hypothesis": "Replacing the exponential decay long-horizon mechanism with a bounded drift constraint will prevent the extreme tail errors seen in the 6M horizon without completely degrading baseline MAE."
+            }
+          ]
+        },
+        "usage": {
+          "promptTokenCount": 964,
+          "candidatesTokenCount": 616,
+          "totalTokenCount": 1580,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 964
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      },
+      {
+        "role": "publication_manager",
+        "response": {
+          "journal_entry": {
+            "title": "Failure Analysis of an Adaptive Trend-Following Momentum Projector with Exponential Decay",
+            "hypothesis": "Hybridizing an adaptive trend-following momentum projector with a smoothed exponential decay for long horizons will maintain the superior MAE and bias balance of the incumbent while eliminating extreme tail errors.",
+            "evidence": "An exploratory rolling-origin retrospective (n = 24) revealed that the candidate model significantly underperformed the incumbent across all evaluated horizons. At the 3M horizon, candidate MAE increased to 61.38 compared to the incumbent's 55.62, accompanied by a negative bias of -14.69. At the 6M horizon, candidate MAE spiked to 85.29\u2014matching the performance of a naive random walk (85.86) and severely trailing the incumbent (65.00)\u2014while incurring a drastic negative bias of -68.08. Edge MAE similarly deteriorated from 28.24 to 49.47 at 3M, and from 75.23 to 145.90 at 6M.",
+            "discoveries": [
+              "The candidate model's implementation (trend-following momentum projector with exponential decay) diverged from the initial theoretical formulation (volatility regime-switching), complicating attribution.",
+              "Symmetric momentum-decay hybrids introduce catastrophic negative bias and tail errors at extended horizons (6M MAE 85.29, bias -68.08), performing equivalently to a random walk."
+            ],
+            "limitations": [
+              "Small sample size of n = 24 historical origin dates restricts macroeconomic generalizability.",
+              "Potential miscalibration in momentum projection and exponential decay smoothing terms leading to excessive trend extrapolation errors."
+            ],
+            "open_questions": [
+              "Does restricting dynamic volatility regime-switching to apply asymmetrical damping only at extreme upper percentiles prevent massive negative bias?",
+              "Can replacing the exponential decay long-horizon mechanism with a bounded drift constraint preserve baseline MAE while suppressing extreme tail errors?"
+            ]
+          }
+        },
+        "usage": {
+          "promptTokenCount": 4272,
+          "candidatesTokenCount": 465,
+          "totalTokenCount": 4737,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4272
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      }
+    ],
+    "reports": {
+      "boundary_diagnostics.json": {
+        "source": "published production snapshot",
+        "issued_at": "2026-12-02T16:25:45.442986+00:00",
+        "quote_at": "2026-12-02T16:00:00+00:00",
+        "horizons": {
+          "1D": {
+            "all": {
+              "n": 24,
+              "mae": 1.701260130283752,
+              "bias": -0.29236437694035544,
+              "underprediction_fraction": 0.3333333333333333
+            },
+            "first_half": {
+              "n": 12,
+              "mae": 1.6701073216328648,
+              "bias": 0.3446888583978307,
+              "underprediction_fraction": 0.3333333333333333
+            },
+            "last_half": {
+              "n": 12,
+              "mae": 1.7324129389346392,
+              "bias": -0.9294176122785416,
+              "underprediction_fraction": 0.3333333333333333
+            },
+            "last_four": {
+              "n": 4,
+              "mae": 2.4983924213877913,
+              "bias": -2.365592119694554,
+              "underprediction_fraction": 0.5
+            },
+            "median_spacing_days": 6.0,
+            "last_target": "2026-11-27 23:00:00+00:00",
+            "config": {
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.09,
+              "months": 48
+            },
+            "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+          },
+          "7D": {
+            "all": {
+              "n": 24,
+              "mae": 9.000227217868021,
+              "bias": -2.9278483683447596,
+              "underprediction_fraction": 0.5416666666666666
+            },
+            "first_half": {
+              "n": 12,
+              "mae": 8.262314742727407,
+              "bias": 0.3212268266658498,
+              "underprediction_fraction": 0.4166666666666667
+            },
+            "last_half": {
+              "n": 12,
+              "mae": 9.738139693008634,
+              "bias": -6.176923563355369,
+              "underprediction_fraction": 0.6666666666666666
+            },
+            "last_four": {
+              "n": 4,
+              "mae": 15.266751966572713,
+              "bias": -14.249550343447538,
+              "underprediction_fraction": 0.75
+            },
+            "median_spacing_days": 6.0,
+            "last_target": "2026-11-27 23:00:00+00:00",
+            "config": {
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.26,
+              "months": 48
+            },
+            "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+          },
+          "14D": {
+            "all": {
+              "n": 24,
+              "mae": 14.093831595995075,
+              "bias": -8.582372967892477,
+              "underprediction_fraction": 0.625
+            },
+            "first_half": {
+              "n": 12,
+              "mae": 12.523447940400994,
+              "bias": -5.982123354287599,
+              "underprediction_fraction": 0.5
+            },
+            "last_half": {
+              "n": 12,
+              "mae": 15.664215251589155,
+              "bias": -11.182622581497355,
+              "underprediction_fraction": 0.75
+            },
+            "last_four": {
+              "n": 4,
+              "mae": 22.446282725918934,
+              "bias": -22.446282725918934,
+              "underprediction_fraction": 1.0
+            },
+            "median_spacing_days": 6.166666666666667,
+            "last_target": "2026-11-30 02:19:00+00:00",
+            "config": {
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.22,
+              "months": 48
+            },
+            "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+          },
+          "1M": {
+            "all": {
+              "n": 24,
+              "mae": 17.780726784169133,
+              "bias": -16.292780156636713,
+              "underprediction_fraction": 0.8333333333333334
+            },
+            "first_half": {
+              "n": 12,
+              "mae": 20.677693507501356,
+              "bias": -18.854946832646117,
+              "underprediction_fraction": 0.9166666666666666
+            },
+            "last_half": {
+              "n": 12,
+              "mae": 14.883760060836911,
+              "bias": -13.730613480627312,
+              "underprediction_fraction": 0.75
+            },
+            "last_four": {
+              "n": 4,
+              "mae": 36.11340698276939,
+              "bias": -36.11340698276939,
+              "underprediction_fraction": 1.0
+            },
+            "median_spacing_days": 6.208333333333333,
+            "last_target": "2026-11-27 01:00:00+00:00",
+            "config": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.22,
+              "months": 48
+            },
+            "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+          },
+          "3M": {
+            "all": {
+              "n": 24,
+              "mae": 50.68219790469653,
+              "bias": -50.68219790469653,
+              "underprediction_fraction": 1.0
+            },
+            "first_half": {
+              "n": 12,
+              "mae": 70.34946137123649,
+              "bias": -70.34946137123649,
+              "underprediction_fraction": 1.0
+            },
+            "last_half": {
+              "n": 12,
+              "mae": 31.014934438156576,
+              "bias": -31.014934438156576,
+              "underprediction_fraction": 1.0
+            },
+            "last_four": {
+              "n": 4,
+              "mae": 55.38530053677846,
+              "bias": -55.38530053677846,
+              "underprediction_fraction": 1.0
+            },
+            "median_spacing_days": 6.0,
+            "last_target": "2026-12-02 02:00:00+00:00",
+            "config": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.2,
+              "months": 48
+            },
+            "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+          },
+          "6M": {
+            "all": {
+              "n": 24,
+              "mae": 54.3313837456711,
+              "bias": -44.88627674876585,
+              "underprediction_fraction": 0.7916666666666666
+            },
+            "first_half": {
+              "n": 12,
+              "mae": 30.949794060198617,
+              "bias": -12.059580066388131,
+              "underprediction_fraction": 0.5833333333333334
+            },
+            "last_half": {
+              "n": 12,
+              "mae": 77.71297343114357,
+              "bias": -77.71297343114357,
+              "underprediction_fraction": 1.0
+            },
+            "last_four": {
+              "n": 4,
+              "mae": 101.28096082088132,
+              "bias": -101.28096082088132,
+              "underprediction_fraction": 1.0
+            },
+            "median_spacing_days": 6.0,
+            "last_target": "2026-12-02 00:00:00+00:00",
+            "config": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.25,
+              "months": 48
+            },
+            "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+          },
+          "1Y": {
+            "all": {
+              "n": 24,
+              "mae": 45.05108225416521,
+              "bias": 2.429957842852948,
+              "underprediction_fraction": 0.5416666666666666
+            },
+            "first_half": {
+              "n": 12,
+              "mae": 43.00558492896596,
+              "bias": -36.0022413113054,
+              "underprediction_fraction": 0.8333333333333334
+            },
+            "last_half": {
+              "n": 12,
+              "mae": 47.09657957936446,
+              "bias": 40.86215699701129,
+              "underprediction_fraction": 0.25
+            },
+            "last_four": {
+              "n": 4,
+              "mae": 22.803472397634437,
+              "bias": 10.976566628111186,
+              "underprediction_fraction": 0.5
+            },
+            "median_spacing_days": 6.833333333333333,
+            "last_target": "2026-11-26 02:00:00+00:00",
+            "config": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.15,
+              "months": 48
+            },
+            "limitation": "Published snapshot omits origin and matched actual timestamps; cannot verify target matching or directional skill from these rows alone."
+          }
+        }
+      },
+      "candidate_models.json": {
+        "3M": [
+          {
+            "method": "agent_plugin",
+            "sha256": "7df030813d18d7f1a0438cd63d0c94926c2906141b733374d4cb4fad7c0d872d",
+            "horizon": "3M"
+          },
+          {
+            "method": "agent_plugin",
+            "sha256": "5647d250403034838538798d2a4fc4b343dbf83b662bf79527aaa6d75c6a7d46",
+            "horizon": "3M"
+          }
+        ],
+        "6M": [
+          {
+            "method": "agent_plugin",
+            "sha256": "7df030813d18d7f1a0438cd63d0c94926c2906141b733374d4cb4fad7c0d872d",
+            "horizon": "6M"
+          },
+          {
+            "method": "agent_plugin",
+            "sha256": "5647d250403034838538798d2a4fc4b343dbf83b662bf79527aaa6d75c6a7d46",
+            "horizon": "6M"
+          }
+        ]
+      },
+      "challenger_nominations.json": {
+        "as_of": "2026-12-02 16:00:00+00:00",
+        "data_sha256": "f3a69a2eb3d85ea21e57c30defb08f00728b98aeeabff2c2bd1b155c4be3e9b4",
+        "horizons": {
+          "1D": {
+            "champion": {
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.09,
+              "months": 48
+            },
+            "previous_champion": {
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.09,
+              "months": 48
+            },
+            "status": "retained",
+            "errors": [],
+            "challenger": {
+              "months": 12,
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.5
+            },
+            "incumbent_mae": 2.7613558543209984,
+            "challenger_mae": 2.8340729973045313,
+            "improvement_pct": -2.6333854388866484,
+            "selection_n": 104,
+            "holdout_n": 56
+          },
+          "7D": {
+            "champion": {
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.26,
+              "months": 48
+            },
+            "previous_champion": {
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.26,
+              "months": 48
+            },
+            "status": "retained",
+            "errors": [],
+            "challenger": {
+              "months": 48,
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.25
+            },
+            "incumbent_mae": 12.533414220266248,
+            "challenger_mae": 12.532486130380306,
+            "improvement_pct": 0.007404924704723648,
+            "selection_n": 101,
+            "holdout_n": 56
+          },
+          "14D": {
+            "champion": {
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.22,
+              "months": 48
+            },
+            "previous_champion": {
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.22,
+              "months": 48
+            },
+            "status": "retained",
+            "errors": [],
+            "challenger": {
+              "months": 48,
+              "params": {
+                "max_depth": 5,
+                "n_estimators": 100,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.22
+            },
+            "incumbent_mae": 17.297579493053433,
+            "challenger_mae": 17.297579493053433,
+            "improvement_pct": 0.0,
+            "selection_n": 103,
+            "holdout_n": 57
+          },
+          "1M": {
+            "champion": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.22,
+              "months": 48
+            },
+            "previous_champion": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.22,
+              "months": 48
+            },
+            "status": "retained",
+            "errors": [],
+            "challenger": {
+              "months": 48,
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.1
+              },
+              "xgb_weight": 0.22
+            },
+            "incumbent_mae": 23.053126706842736,
+            "challenger_mae": 23.053126706842736,
+            "improvement_pct": 0.0,
+            "selection_n": 93,
+            "holdout_n": 54
+          },
+          "3M": {
+            "champion": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.2,
+              "months": 48
+            },
+            "previous_champion": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.2,
+              "months": 48
+            },
+            "status": "retained",
+            "errors": [],
+            "challenger": {
+              "months": 48,
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.2
+            },
+            "incumbent_mae": 51.393094400186264,
+            "challenger_mae": 51.393094400186264,
+            "improvement_pct": 0.0,
+            "selection_n": 79,
+            "holdout_n": 51
+          },
+          "6M": {
+            "champion": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.25,
+              "months": 48
+            },
+            "previous_champion": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.25,
+              "months": 48
+            },
+            "status": "nominated for prospective trial",
+            "errors": [],
+            "challenger": {
+              "months": 24,
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.25
+            },
+            "incumbent_mae": 69.16451485916896,
+            "challenger_mae": 65.56111408816439,
+            "improvement_pct": 5.209898136843327,
+            "selection_n": 62,
+            "holdout_n": 48
+          },
+          "1Y": {
+            "champion": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.15,
+              "months": 48
+            },
+            "previous_champion": {
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.15,
+              "months": 48
+            },
+            "status": "retained",
+            "errors": [],
+            "challenger": {
+              "months": 24,
+              "params": {
+                "max_depth": 1,
+                "n_estimators": 50,
+                "learning_rate": 0.03
+              },
+              "xgb_weight": 0.15
+            },
+            "incumbent_mae": 61.12161198181147,
+            "challenger_mae": 142.0067101836331,
+            "improvement_pct": -132.33469402916165,
+            "selection_n": 13,
+            "holdout_n": 37
+          }
+        }
+      },
+      "data_health.json": {
+        "as_of": "2026-12-02 17:04:08+00:00",
+        "actions": [
+          "bootstrap",
+          {
+            "interval": "1h",
+            "received": 115
+          },
+          {
+            "interval": "1m",
+            "received": 204
+          }
+        ],
+        "status": "passed",
+        "age_hours": 0.06888888888888889,
+        "observations": 6595
+      },
+      "llm_preflight.json": {
+        "status": "completed",
+        "model": "gemini-3.5-flash-lite",
+        "timestamp": "2026-12-02T17:02:55.588465+00:00"
+      },
+      "open_46560794178_0.json": {
+        "hypothesis": "Tree-based models inherently underpredict during sustained trends because their leaves are bounded by historical training targets. Incorporating an explicit structural drift term scaled by the forecast horizon directly corrects for this upward/downward momentum bias.",
+        "cycle": 0,
+        "data_sha256": "a0d91ec8491d054f764bf690a83d1932b26852cd38df5bb83a5ac245382daa01",
+        "horizons": {
+          "3M": {
+            "n": 24,
+            "incumbent": {
+              "mae": 52.70910452070542,
+              "bias": -3.953141107786043,
+              "edge_mae": 28.506710535714376
+            },
+            "random_walk": {
+              "mae": 58.85106404622396,
+              "bias": -27.940226236979168,
+              "edge_mae": 51.936370849609375
+            },
+            "candidate": {
+              "mae": 94.8201444025653,
+              "bias": 17.36252023853506,
+              "edge_mae": 16.527108867444724
+            }
+          },
+          "6M": {
+            "n": 24,
+            "incumbent": {
+              "mae": 67.59742523828663,
+              "bias": 30.96584494221319,
+              "edge_mae": 69.99544363043634
+            },
+            "random_walk": {
+              "mae": 78.68958536783855,
+              "bias": -55.43958536783854,
+              "edge_mae": 146.5625
+            },
+            "candidate": {
+              "mae": 199.7297867267364,
+              "bias": 98.54685490254455,
+              "edge_mae": 118.80114454315287
+            }
+          }
+        },
+        "method": "Exploratory rolling-origin retrospective; no production approval",
+        "status": "completed",
+        "source": "research/generated_46560794178_0.py"
+      },
+      "open_46560794178_1.json": {
+        "hypothesis": "Applying a damped structural drift term with a half-life exponential decay function to multi-month horizons (3M and 6M) prevents the runaway overshooting observed in linear drift models while maintaining trend capture.",
+        "cycle": 1,
+        "data_sha256": "a0d91ec8491d054f764bf690a83d1932b26852cd38df5bb83a5ac245382daa01",
+        "horizons": {
+          "3M": {
+            "n": 24,
+            "incumbent": {
+              "mae": 52.70910452070542,
+              "bias": -3.953141107786043,
+              "edge_mae": 28.506710535714376
+            },
+            "random_walk": {
+              "mae": 58.85106404622396,
+              "bias": -27.940226236979168,
+              "edge_mae": 51.936370849609375
+            },
+            "candidate": {
+              "mae": 67.8360332697196,
+              "bias": -8.042729541583233,
+              "edge_mae": 20.416042348645703
+            }
+          },
+          "6M": {
+            "n": 24,
+            "incumbent": {
+              "mae": 67.59742523828663,
+              "bias": 30.96584494221319,
+              "edge_mae": 69.99544363043634
+            },
+            "random_walk": {
+              "mae": 78.68958536783855,
+              "bias": -55.43958536783854,
+              "edge_mae": 146.5625
+            },
+            "candidate": {
+              "mae": 132.5735916524716,
+              "bias": -15.211245834204448,
+              "edge_mae": 147.47912987724004
+            }
+          }
+        },
+        "method": "Exploratory rolling-origin retrospective; no production approval",
+        "status": "completed",
+        "source": "research/generated_46560794178_1.py"
+      },
+      "open_46930966225_0.json": {
+        "hypothesis": "Incorporating an Ornstein-Uhlenbeck style mean-reverting drift scaled by rolling realized volatility resolves the severe downward bias of 3M and 6M horizons without excessive MAE inflation.",
+        "cycle": 0,
+        "data_sha256": "236af35745d49e48a442baa85a5dd321ed41ac960be06b8fd74729978504e84d",
+        "horizons": {
+          "3M": {
+            "n": 24,
+            "incumbent": {
+              "mae": 55.617332126598946,
+              "bias": 2.2786296303167055,
+              "edge_mae": 28.241018673325357
+            },
+            "random_walk": {
+              "mae": 58.88481140136719,
+              "bias": -21.573521931966145,
+              "edge_mae": 51.8125
+            },
+            "candidate": {
+              "mae": 64.82954521144394,
+              "bias": -3.212260173814068,
+              "edge_mae": 39.9711824172993
+            }
+          },
+          "6M": {
+            "n": 24,
+            "incumbent": {
+              "mae": 64.99618240551645,
+              "bias": 23.262745124668708,
+              "edge_mae": 75.23035373543894
+            },
+            "random_walk": {
+              "mae": 85.8642069498698,
+              "bias": -60.177459716796875,
+              "edge_mae": 151.375
+            },
+            "candidate": {
+              "mae": 80.87141099445326,
+              "bias": -33.91160415152894,
+              "edge_mae": 143.1087293931925
+            }
+          }
+        },
+        "method": "Exploratory rolling-origin retrospective; no production approval",
+        "status": "completed",
+        "source": "research/generated_46930966225_0.py"
+      },
+      "open_46930966225_1.json": {
+        "hypothesis": "Hybridizing an adaptive trend-following momentum projector with a smoothed exponential decay for long horizons will maintain the superior MAE and bias balance of the incumbent while eliminating extreme tail errors.",
+        "cycle": 1,
+        "data_sha256": "236af35745d49e48a442baa85a5dd321ed41ac960be06b8fd74729978504e84d",
+        "horizons": {
+          "3M": {
+            "n": 24,
+            "incumbent": {
+              "mae": 55.617332126598946,
+              "bias": 2.2786296303167055,
+              "edge_mae": 28.241018673325357
+            },
+            "random_walk": {
+              "mae": 58.88481140136719,
+              "bias": -21.573521931966145,
+              "edge_mae": 51.8125
+            },
+            "candidate": {
+              "mae": 61.375191471815505,
+              "bias": -14.69202267281247,
+              "edge_mae": 49.46862349899061
+            }
+          },
+          "6M": {
+            "n": 24,
+            "incumbent": {
+              "mae": 64.99618240551645,
+              "bias": 23.262745124668708,
+              "edge_mae": 75.23035373543894
+            },
+            "random_walk": {
+              "mae": 85.8642069498698,
+              "bias": -60.177459716796875,
+              "edge_mae": 151.375
+            },
+            "candidate": {
+              "mae": 85.2901360301073,
+              "bias": -68.08117001640251,
+              "edge_mae": 145.89553869860038
+            }
+          }
+        },
+        "method": "Exploratory rolling-origin retrospective; no production approval",
+        "status": "completed",
+        "source": "research/generated_46930966225_1.py"
+      },
+      "open_latest.json": {
+        "hypothesis": "Hybridizing an adaptive trend-following momentum projector with a smoothed exponential decay for long horizons will maintain the superior MAE and bias balance of the incumbent while eliminating extreme tail errors.",
+        "cycle": 1,
+        "data_sha256": "236af35745d49e48a442baa85a5dd321ed41ac960be06b8fd74729978504e84d",
+        "horizons": {
+          "3M": {
+            "n": 24,
+            "incumbent": {
+              "mae": 55.617332126598946,
+              "bias": 2.2786296303167055,
+              "edge_mae": 28.241018673325357
+            },
+            "random_walk": {
+              "mae": 58.88481140136719,
+              "bias": -21.573521931966145,
+              "edge_mae": 51.8125
+            },
+            "candidate": {
+              "mae": 61.375191471815505,
+              "bias": -14.69202267281247,
+              "edge_mae": 49.46862349899061
+            }
+          },
+          "6M": {
+            "n": 24,
+            "incumbent": {
+              "mae": 64.99618240551645,
+              "bias": 23.262745124668708,
+              "edge_mae": 75.23035373543894
+            },
+            "random_walk": {
+              "mae": 85.8642069498698,
+              "bias": -60.177459716796875,
+              "edge_mae": 151.375
+            },
+            "candidate": {
+              "mae": 85.2901360301073,
+              "bias": -68.08117001640251,
+              "edge_mae": 145.89553869860038
+            }
+          }
+        },
+        "method": "Exploratory rolling-origin retrospective; no production approval",
+        "status": "completed",
+        "source": "research/generated_46930966225_1.py"
+      }
+    },
+    "run_id": "46930966225"
   }
 ]

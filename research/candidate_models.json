@@ -1,1 +1,26 @@
-{}
+{
+  "3M": [
+    {
+      "method": "agent_plugin",
+      "sha256": "7df030813d18d7f1a0438cd63d0c94926c2906141b733374d4cb4fad7c0d872d",
+      "horizon": "3M"
+    },
+    {
+      "method": "agent_plugin",
+      "sha256": "5647d250403034838538798d2a4fc4b343dbf83b662bf79527aaa6d75c6a7d46",
+      "horizon": "3M"
+    }
+  ],
+  "6M": [
+    {
+      "method": "agent_plugin",
+      "sha256": "7df030813d18d7f1a0438cd63d0c94926c2906141b733374d4cb4fad7c0d872d",
+      "horizon": "6M"
+    },
+    {
+      "method": "agent_plugin",
+      "sha256": "5647d250403034838538798d2a4fc4b343dbf83b662bf79527aaa6d75c6a7d46",
+      "horizon": "6M"
+    }
+  ]
+}

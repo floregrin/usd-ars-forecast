@@ -1,17 +1,17 @@
 {
-  "as_of": "2026-12-01 02:25:26+00:00",
+  "as_of": "2026-12-02 17:04:08+00:00",
   "actions": [
     "bootstrap",
     {
       "interval": "1h",
-      "received": 116
+      "received": 115
     },
     {
       "interval": "1m",
-      "received": 219
+      "received": 204
     }
   ],
   "status": "passed",
-  "age_hours": 0.10722222222222222,
-  "observations": 6571
+  "age_hours": 0.06888888888888889,
+  "observations": 6595
 }

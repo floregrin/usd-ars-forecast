@@ -449,7 +449,9 @@
       "gate": {
         "n": 0,
         "required": 450,
-        "passed": false
+        "bandwidth_days": 190,
+        "passed": false,
+        "ready": false
       }
     }
   },
