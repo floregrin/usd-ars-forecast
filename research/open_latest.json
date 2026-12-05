@@ -1,7 +1,7 @@
 {
-  "hypothesis": "Predicting multi-month price levels using pure tree regression results in underprediction due to zero-drift shrinkage, whereas linear extrapolation causes severe overcorrection. A blended multi-horizon model combining robust exponential trend features with a penalized Ridge regression residual learner avoids both extremes, dampening bias while keeping MAE minimal.",
+  "hypothesis": "Gradient boosted trees suffer from variance shrinkage at 3M and 6M horizons due to squared-error loss compressing predictions to the conditional mean. Ridge regression natively avoids this variance compression by penalizing large weights without flattening distant conditional distributions, yielding superior MAE and directional fidelity on macro-trend horizons.",
   "cycle": 1,
-  "data_sha256": "a2f9d39f88b1c6bc88fec2c9171c85d39f899a53d19deeed2110414c5b045553",
+  "data_sha256": "85fbe993a7effdefa969ada886c76f9edec47f91d7515d45b6295df3312f3f0b",
   "horizons": {
     "3M": {
       "n": 24,
@@ -16,9 +16,9 @@
         "edge_mae": 51.8125
       },
       "candidate": {
-        "mae": 70.25628148489751,
-        "bias": -7.536796892279123,
-        "edge_mae": 31.41899267365426
+        "mae": 74.49001413643616,
+        "bias": 39.75559590778016,
+        "edge_mae": 23.426708260270914
       },
       "rows": [
         {
@@ -28,7 +28,7 @@
           "actual": 1429.0,
           "incumbent": 1527.6292057209869,
           "random_walk": 1488.0,
-          "prediction": 1554.9889158644648
+          "prediction": 1550.7812593420922
         },
         {
           "origin": "2025-11-04 21:00:00+00:00",
@@ -37,7 +37,7 @@
           "actual": 1447.5,
           "incumbent": 1492.5963864073938,
           "random_walk": 1455.5,
-          "prediction": 1517.0627059416577
+          "prediction": 1529.8872061535835
         },
         {
           "origin": "2025-11-18 02:00:00+00:00",
@@ -46,7 +46,7 @@
           "actual": 1393.25,
           "incumbent": 1419.44888779636,
           "random_walk": 1385.0,
-          "prediction": 1411.3439699437586
+          "prediction": 1476.5246881031824
         },
         {
           "origin": "2025-12-02 02:00:00+00:00",
@@ -55,7 +55,7 @@
           "actual": 1396.0,
           "incumbent": 1471.7071951335015,
           "random_walk": 1451.2454833984375,
-          "prediction": 1466.7138617039095
+          "prediction": 1534.8238588949757
         },
         {
           "origin": "2025-12-12 23:00:00+00:00",
@@ -64,7 +64,7 @@
           "actual": 1394.5,
           "incumbent": 1460.2452322060597,
           "random_walk": 1440.5,
-          "prediction": 1460.2687405982365
+          "prediction": 1525.4375969227485
         },
         {
           "origin": "2025-12-26 02:00:00+00:00",
@@ -73,7 +73,7 @@
           "actual": 1376.0,
           "incumbent": 1469.0288470817748,
           "random_walk": 1450.0,
-          "prediction": 1460.9109747713921
+          "prediction": 1534.6401814725007
         },
         {
           "origin": "2026-01-07 00:00:00+00:00",
@@ -82,7 +82,7 @@
           "actual": 1392.5,
           "incumbent": 1485.743422183491,
           "random_walk": 1467.0,
-          "prediction": 1474.8029620047723
+          "prediction": 1548.66033932119
         },
         {
           "origin": "2026-01-19 02:00:00+00:00",
@@ -91,7 +91,7 @@
           "actual": 1364.0,
           "incumbent": 1446.5717319420805,
           "random_walk": 1429.0,
-          "prediction": 1458.6236573813053
+          "prediction": 1514.550774837256
         },
         {
           "origin": "2026-01-30 02:00:00+00:00",
@@ -100,7 +100,7 @@
           "actual": 1390.0,
           "incumbent": 1461.19514246161,
           "random_walk": 1443.989990234375,
-          "prediction": 1456.1000868764747
+          "prediction": 1522.45673419301
         },
         {
           "origin": "2026-02-13 02:00:00+00:00",
@@ -109,7 +109,7 @@
           "actual": 1384.0,
           "incumbent": 1412.9364573717469,
           "random_walk": 1396.0,
-          "prediction": 1388.3177439814745
+          "prediction": 1480.6698595923258
         },
         {
           "origin": "2026-02-26 02:00:00+00:00",
@@ -118,7 +118,7 @@
           "actual": 1399.0,
           "incumbent": 1413.399032777983,
           "random_walk": 1397.0,
-          "prediction": 1356.9372570293408
+          "prediction": 1473.7775705226877
         },
         {
           "origin": "2026-03-10 02:00:00+00:00",
@@ -127,7 +127,7 @@
           "actual": 1441.0,
           "incumbent": 1440.7932281095375,
           "random_walk": 1415.5,
-          "prediction": 1365.5450300083992
+          "prediction": 1485.4872511750432
         },
         {
           "origin": "2026-03-20 22:00:00+00:00",
@@ -136,7 +136,7 @@
           "actual": 1463.0,
           "incumbent": 1415.040053805231,
           "random_walk": 1390.5,
-          "prediction": 1343.0597624637298
+          "prediction": 1460.2548433654106
         },
         {
           "origin": "2026-04-02 02:00:00+00:00",
@@ -145,7 +145,7 @@
           "actual": 1489.0,
           "incumbent": 1415.1340632782837,
           "random_walk": 1391.0,
-          "prediction": 1355.207987837637
+          "prediction": 1455.3915449095437
         },
         {
           "origin": "2026-04-14 02:00:00+00:00",
@@ -154,7 +154,7 @@
           "actual": 1482.0,
           "incumbent": 1378.450415825929,
           "random_walk": 1354.5,
-          "prediction": 1327.3873059339242
+          "prediction": 1421.733424133692
         },
         {
           "origin": "2026-04-24 22:00:00+00:00",
@@ -163,7 +163,7 @@
           "actual": 1496.0,
           "incumbent": 1422.3449289158398,
           "random_walk": 1398.0,
-          "prediction": 1379.4918512818656
+          "prediction": 1449.6095101053454
         },
         {
           "origin": "2026-05-20 02:00:00+00:00",
@@ -172,7 +172,7 @@
           "actual": 1497.0,
           "incumbent": 1422.6665768031542,
           "random_walk": 1398.0,
-          "prediction": 1396.6620030352424
+          "prediction": 1442.7925045405686
         },
         {
           "origin": "2026-06-01 02:00:00+00:00",
@@ -181,7 +181,7 @@
           "actual": 1508.5,
           "incumbent": 1433.258558596835,
           "random_walk": 1408.5,
-          "prediction": 1422.8638749877673
+          "prediction": 1448.9195293562923
         },
         {
           "origin": "2026-06-12 22:00:00+00:00",
@@ -190,7 +190,7 @@
           "actual": 1508.5,
           "incumbent": 1453.025066299055,
           "random_walk": 1428.5,
-          "prediction": 1463.5042333156462
+          "prediction": 1464.6305277758984
         },
         {
           "origin": "2026-06-26 02:00:00+00:00",
@@ -199,7 +199,7 @@
           "actual": 1524.5,
           "incumbent": 1501.6867531040493,
           "random_walk": 1477.0,
-          "prediction": 1529.2504717690297
+          "prediction": 1502.0619301104607
         },
         {
           "origin": "2026-07-08 02:00:00+00:00",
@@ -208,7 +208,7 @@
           "actual": 1517.0,
           "incumbent": 1515.9851015782033,
           "random_walk": 1491.5,
-          "prediction": 1554.9843312954577
+          "prediction": 1516.114208827
         },
         {
           "origin": "2026-07-20 00:00:00+00:00",
@@ -217,7 +217,7 @@
           "actual": 1524.0,
           "incumbent": 1501.7086475282013,
           "random_walk": 1478.0,
-          "prediction": 1551.5153929794874
+          "prediction": 1507.1237930941425
         },
         {
           "origin": "2026-08-13 02:00:00+00:00",
@@ -226,7 +226,7 @@
           "actual": 1545.0,
           "incumbent": 1515.2833282429776,
           "random_walk": 1492.25,
-          "prediction": 1538.8593228889113
+          "prediction": 1523.2442440310788
         },
         {
           "origin": "2026-08-25 02:00:00+00:00",
@@ -235,7 +235,7 @@
           "actual": 1592.0,
           "incumbent": 1532.0588479573164,
           "random_walk": 1509.0,
-          "prediction": 1537.9644306914167
+          "prediction": 1537.810921006695
         }
       ]
     },
@@ -252,9 +252,9 @@
         "edge_mae": 162.125
       },
       "candidate": {
-        "mae": 141.95061779064298,
-        "bias": -13.325886954327492,
-        "edge_mae": 170.42947770850327
+        "mae": 54.596908536262966,
+        "bias": 13.48878679594599,
+        "edge_mae": 65.34849678647237
       },
       "rows": [
         {
@@ -264,7 +264,7 @@
           "actual": 1431.489990234375,
           "incumbent": 1474.9459314685364,
           "random_walk": 1324.0,
-          "prediction": 1541.413374140831
+          "prediction": 1318.6164749288384
         },
         {
           "origin": "2025-08-20 18:00:00+00:00",
@@ -273,7 +273,7 @@
           "actual": 1375.0,
           "incumbent": 1447.0772477182613,
           "random_walk": 1300.0,
-          "prediction": 1517.3608155906954
+          "prediction": 1322.2020284467628
         },
         {
           "origin": "2025-09-03 02:00:00+00:00",
@@ -282,7 +282,7 @@
           "actual": 1393.0,
           "incumbent": 1421.2077785798185,
           "random_walk": 1358.0,
-          "prediction": 1578.6560144881485
+          "prediction": 1360.0831481840369
         },
         {
           "origin": "2025-09-16 01:00:00+00:00",
@@ -291,7 +291,7 @@
           "actual": 1396.5,
           "incumbent": 1533.3944440584169,
           "random_walk": 1465.0,
-          "prediction": 1650.9446085101981
+          "prediction": 1432.3264570470474
         },
         {
           "origin": "2025-09-29 02:00:00+00:00",
@@ -300,7 +300,7 @@
           "actual": 1384.0,
           "incumbent": 1389.1148110679833,
           "random_walk": 1329.0,
-          "prediction": 1502.8663886246975
+          "prediction": 1384.2080747803416
         },
         {
           "origin": "2025-10-10 22:00:00+00:00",
@@ -309,7 +309,7 @@
           "actual": 1370.0,
           "incumbent": 1503.0944149313868,
           "random_walk": 1421.4954833984375,
-          "prediction": 1568.0851852271692
+          "prediction": 1444.958783225505
         },
         {
           "origin": "2025-10-23 01:00:00+00:00",
@@ -318,7 +318,7 @@
           "actual": 1378.0,
           "incumbent": 1575.0439994208423,
           "random_walk": 1488.0,
-          "prediction": 1629.5461951729403
+          "prediction": 1496.673073661588
         },
         {
           "origin": "2025-11-04 21:00:00+00:00",
@@ -327,7 +327,7 @@
           "actual": 1401.5,
           "incumbent": 1523.6476973014492,
           "random_walk": 1455.5,
-          "prediction": 1581.038775327326
+          "prediction": 1492.5009774242537
         },
         {
           "origin": "2025-11-18 02:00:00+00:00",
@@ -336,7 +336,7 @@
           "actual": 1394.5,
           "incumbent": 1449.1898954728656,
           "random_walk": 1385.0,
-          "prediction": 1432.9763550079597
+          "prediction": 1469.503086098849
         },
         {
           "origin": "2025-12-02 02:00:00+00:00",
@@ -345,7 +345,7 @@
           "actual": 1427.0,
           "incumbent": 1536.508064945297,
           "random_walk": 1451.2454833984375,
-          "prediction": 1483.8067334175846
+          "prediction": 1522.5719928343497
         },
         {
           "origin": "2025-12-26 02:00:00+00:00",
@@ -354,7 +354,7 @@
           "actual": 1477.0,
           "incumbent": 1538.236793933279,
           "random_walk": 1450.0,
-          "prediction": 1472.7960279119252
+          "prediction": 1534.2155823144049
         },
         {
           "origin": "2026-01-07 00:00:00+00:00",
@@ -363,7 +363,7 @@
           "actual": 1485.0,
           "incumbent": 1538.8918520621442,
           "random_walk": 1467.0,
-          "prediction": 1484.3667907087633
+          "prediction": 1556.9567617430275
         },
         {
           "origin": "2026-01-19 02:00:00+00:00",
@@ -372,7 +372,7 @@
           "actual": 1478.0,
           "incumbent": 1499.875073885581,
           "random_walk": 1429.0,
-          "prediction": 1485.7923147626107
+          "prediction": 1539.9569728659885
         },
         {
           "origin": "2026-01-30 02:00:00+00:00",
@@ -381,7 +381,7 @@
           "actual": 1495.0,
           "incumbent": 1514.8691157507353,
           "random_walk": 1443.989990234375,
-          "prediction": 1467.641730963236
+          "prediction": 1549.4595627074812
         },
         {
           "origin": "2026-02-13 02:00:00+00:00",
@@ -390,7 +390,7 @@
           "actual": 1492.25,
           "incumbent": 1467.0655214180051,
           "random_walk": 1396.0,
-          "prediction": 1376.3280697500584
+          "prediction": 1529.4996250697288
         },
         {
           "origin": "2026-02-26 02:00:00+00:00",
@@ -399,7 +399,7 @@
           "actual": 1511.5,
           "incumbent": 1467.2266188494286,
           "random_walk": 1397.0,
-          "prediction": 1314.8579291791243
+          "prediction": 1526.7132910266662
         },
         {
           "origin": "2026-03-10 02:00:00+00:00",
@@ -408,7 +408,7 @@
           "actual": 1513.5,
           "incumbent": 1494.2004528740272,
           "random_walk": 1415.5,
-          "prediction": 1316.4325933826835
+          "prediction": 1536.8491360786975
         },
         {
           "origin": "2026-03-20 22:00:00+00:00",
@@ -417,7 +417,7 @@
           "actual": 1514.0,
           "incumbent": 1468.0870801591468,
           "random_walk": 1390.5,
-          "prediction": 1295.0636915941266
+          "prediction": 1518.3849671085786
         },
         {
           "origin": "2026-04-02 02:00:00+00:00",
@@ -426,7 +426,7 @@
           "actual": 1524.25,
           "incumbent": 1467.803085565186,
           "random_walk": 1391.0,
-          "prediction": 1318.9281420164195
+          "prediction": 1513.9229941720669
         },
         {
           "origin": "2026-04-14 02:00:00+00:00",
@@ -435,7 +435,7 @@
           "actual": 1512.5,
           "incumbent": 1428.5600752732057,
           "random_walk": 1354.5,
-          "prediction": 1296.9848783880307
+          "prediction": 1489.5118707647557
         },
         {
           "origin": "2026-04-24 22:00:00+00:00",
@@ -444,7 +444,7 @@
           "actual": 1529.0,
           "incumbent": 1474.2618323423217,
           "random_walk": 1398.0,
-          "prediction": 1362.80063575058
+          "prediction": 1503.2754262529943
         },
         {
           "origin": "2026-05-08 01:00:00+00:00",
@@ -453,7 +453,7 @@
           "actual": 1545.0,
           "incumbent": 1471.9963512984987,
           "random_walk": 1395.0,
-          "prediction": 1368.8313640360539
+          "prediction": 1497.3332653844022
         },
         {
           "origin": "2026-05-20 02:00:00+00:00",
@@ -462,7 +462,7 @@
           "actual": 1564.5,
           "incumbent": 1475.2603261442182,
           "random_walk": 1398.0,
-          "prediction": 1396.3615060704844
+          "prediction": 1492.7312186792885
         },
         {
           "origin": "2026-06-01 02:00:00+00:00",
@@ -471,12 +471,12 @@
           "actual": 1609.5,
           "incumbent": 1486.001260943475,
           "random_walk": 1408.5,
-          "prediction": 1438.2885833088685
+          "prediction": 1493.2661025374255
         }
       ]
     }
   },
   "method": "Exploratory rolling-origin retrospective; no production approval",
   "status": "completed",
-  "source": "research/generated_47204111402_1.py"
+  "source": "research/generated_47471451057_1.py"
 }

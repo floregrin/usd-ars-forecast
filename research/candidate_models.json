@@ -19,6 +19,16 @@
       "method": "agent_plugin",
       "sha256": "383fb48a6c2fe79324b32e1d4ca81ba2b9c01e08a7e4295018b0c58ecd5f6596",
       "horizon": "3M"
+    },
+    {
+      "method": "agent_plugin",
+      "sha256": "fa2e758954d7f258071f69913ee4293037defdbbe88b4c3688b7c6452703ed41",
+      "horizon": "3M"
+    },
+    {
+      "method": "agent_plugin",
+      "sha256": "1e6755084b7570bcf280b3cd50ff8eda3e53bb5fa596627bc772f4046d444043",
+      "horizon": "3M"
     }
   ],
   "6M": [
@@ -40,6 +50,16 @@
     {
       "method": "agent_plugin",
       "sha256": "383fb48a6c2fe79324b32e1d4ca81ba2b9c01e08a7e4295018b0c58ecd5f6596",
+      "horizon": "6M"
+    },
+    {
+      "method": "agent_plugin",
+      "sha256": "fa2e758954d7f258071f69913ee4293037defdbbe88b4c3688b7c6452703ed41",
+      "horizon": "6M"
+    },
+    {
+      "method": "agent_plugin",
+      "sha256": "1e6755084b7570bcf280b3cd50ff8eda3e53bb5fa596627bc772f4046d444043",
       "horizon": "6M"
     }
   ]
