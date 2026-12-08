@@ -3,6 +3,7 @@ import json, hashlib, subprocess, tempfile, sqlite3, os
 from pathlib import Path
 from urllib.request import urlopen
 import pandas as pd
+from agents.scientific_metrics import paired_metrics
 from fx_model import HORIZONS,TZ,match,make_pairs
 from model_engine import predict as incumbent_predict
 ROOT=Path("research")
@@ -29,7 +30,7 @@ def run(spec,cycle):
                 target=origin.tz_convert(TZ)+HORIZONS[h]
                 end,y=match(p,target)
                 if pd.notna(end) and target+pd.Timedelta(hours=48)<=p.index[-1] and origin>=p.index[0]+pd.DateOffset(years=2):eligible.append((origin,target,end,y))
-            for origin,target,end,y in eligible[-24:]:
+            for origin,target,end,y in eligible[:int(.65*len(eligible))][-24:]:
                 base=float(p.loc[origin]);inc=incumbent_predict(s,pairs,origin,base,target)
                 if inc is None:continue
                 hist=daily.loc[:origin]
@@ -55,12 +56,9 @@ def run(spec,cycle):
                 if not rows:continue
                 def metrics(k):
                     errors=[r[k]-r["actual"] for r in rows]
-                    return {"mae":sum(map(abs,errors))/len(rows),"bias":sum(errors)/len(rows),"edge_mae":sum(map(abs,errors[-4:]))/len(errors[-4:])}
-                out["horizons"][h]={"n":len(rows),"incumbent":metrics("incumbent"),"random_walk":metrics("random_walk"),"candidate":metrics("prediction"),"rows":rows}
+                    return {"mae":sum(map(abs,errors))/len(rows),"rmse":(sum(e*e for e in errors)/len(rows))**.5,"bias":sum(errors)/len(rows),"edge_mae":sum(map(abs,errors[-4:]))/len(errors[-4:])}
+                out["horizons"][h]={"n":len(rows),"incumbent":metrics("incumbent"),"random_walk":metrics("random_walk"),"candidate":metrics("prediction"),"rows":rows,"paired_uncertainty":paired_metrics(rows)}
     out["source"]=str(source)
-    if out.get("status")=="completed" and out["horizons"]:
-        from agents.register_candidate import register
-        register(code,out)
     (ROOT/f"open_{os.getenv('GITHUB_RUN_ID','local')}_{cycle}.json").write_text(json.dumps(out,indent=2,allow_nan=False))
     (ROOT/"open_latest.json").write_text(json.dumps(out,indent=2,allow_nan=False))
     return out
