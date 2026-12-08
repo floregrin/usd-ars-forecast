@@ -15,8 +15,8 @@ on:
   schedule:
     - cron: '45 21 * * 1-5'
 concurrency:
-  group: fx-lab-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: true
+  group: fx-lab-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -45,6 +45,7 @@ jobs:
           key: fx-agents-v1-${{ github.run_id }}
           restore-keys: fx-agents-v1-
       - run: python -m compileall -q agents usd_ars_dashboard.py
+      - run: python -m unittest agents.test_scientific_metrics
       - run: python -m agents.data_agent
         if: github.event_name != 'pull_request'
       - name: LLM research and validation
