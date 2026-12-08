@@ -15,14 +15,14 @@ def request_json(path, body=None):
     key=os.environ["GEMINI_API_KEY"]
     req=Request(API+path, data=None if body is None else json.dumps(body).encode(),
                 headers={"Content-Type":"application/json","x-goog-api-key":key})
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             with urlopen(req,timeout=90) as response:
                 return json.load(response)
         except HTTPError as exc:
             detail=exc.read().decode(errors="replace").replace(key,"[REDACTED]")
-            if exc.code in (500,502,503,504) and attempt<2:
-                time.sleep(15*(attempt+1))
+            if exc.code in (500,502,503,504) and attempt<4:
+                time.sleep(15*2**attempt)
                 continue
             raise RuntimeError(f"Gemini HTTP {exc.code}: {detail[:1500]}") from None
 
@@ -52,9 +52,12 @@ def select_model():
 LOG = []
 CALLS = 0
 MAX_CALLS = 11
+MAX_REPAIR_CALLS = 3
+REPAIR_CALLS = 0
+CYCLES = []
 MAX_INPUT_BYTES = 24000
 def ask(role, context):
-    global CALLS
+    global CALLS, REPAIR_CALLS
     if CALLS >= MAX_CALLS: raise RuntimeError("Daily research call budget reached")
     CALLS += 1
     prompt = Path("agents/prompts", role + ".md").read_text()
@@ -75,9 +78,17 @@ def ask(role, context):
             "contents":[{"parts":[{"text":json.dumps(payload, default=str)}]}],
             "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":8192 if role=="research_developer" else 2048}}
     print("Calling agent:",role,flush=True)
-    raw=request_json("models/"+MODEL+":generateContent",body)
-    answer=json.loads("".join(p["text"] for p in raw["candidates"][0]["content"]["parts"] if "text" in p and not p.get("thought")))
-    if not isinstance(answer,dict): raise ValueError("Expected JSON object")
+    for attempt in range(2):
+        raw=request_json("models/"+MODEL+":generateContent",body)
+        try:
+            answer=json.loads("".join(p["text"] for p in raw["candidates"][0]["content"]["parts"] if "text" in p and not p.get("thought")))
+            if not isinstance(answer,dict): raise ValueError("Expected JSON object")
+            break
+        except (ValueError,KeyError,IndexError,TypeError) as exc:
+            LOG.append({"role":role,"status":"invalid_response","error":str(exc),"usage":raw.get("usageMetadata",{})})
+            if attempt or REPAIR_CALLS>=MAX_REPAIR_CALLS: raise
+            REPAIR_CALLS+=1
+            body["systemInstruction"]["parts"].append({"text":"Previous response was invalid. Return a single valid JSON object with correctly escaped strings. Use plain text mathematical notation, no LaTeX escapes."})
     LOG.append({"role":role,"response":answer,"usage":raw.get("usageMetadata",{})})
     print("Agent completed:",role,flush=True)
     return answer
@@ -97,28 +108,46 @@ def run():
     select_model()
     with sqlite3.connect("usd_ars.sqlite") as db:
         summary=db.execute("SELECT COUNT(*), MIN(bar_end), MAX(bar_end), MAX(first_seen) FROM quotes").fetchone()
-    context={"archive":summary,"data_health":json.loads((ROOT/"data_health.json").read_text()),"now":datetime.now(timezone.utc).isoformat()}
+    count, earliest, latest, seen = summary
+    now=datetime.now(timezone.utc)
+    health=json.loads((ROOT/"data_health.json").read_text())
+    if health.get("status")!="passed" or count<=0 or None in (earliest,latest,seen) or not earliest<=latest<=now.timestamp() or not latest<=seen<=now.timestamp():
+        raise RuntimeError("Deterministic archive quality gate failed")
+    iso=lambda v:datetime.fromtimestamp(v,timezone.utc).isoformat()
+    context={"archive":{"quote_count":count,"earliest_bar":iso(earliest),"latest_bar":iso(latest),"latest_first_seen":iso(seen)},"data_health":health,"now":now.isoformat()}
     data=ask("data_engineer",context)
-    if data.get("proceed") is not True: raise RuntimeError("Data engineer declined research: "+str(data.get("rationale")))
+    if data.get("proceed") is not True:
+        LOG.append({"role":"data_engineer","status":"advisory_warning","rationale":data.get("rationale")})
+    data={"review":data,"verified_archive":context,"deterministic_gate":"passed"}
     subprocess.run([sys.executable,"-m","agents.boundary_diagnostics"],check=True,timeout=300)
     from agents.open_experiment import run as open_run
     subprocess.run(["docker","pull","python:3.11-slim"],check=True,timeout=180)
     feedback=None; previous=None
-    cycle_results=[]
+    cycle_results=CYCLES
     for cycle in range(3):
         plan=ask("quantitative_researcher",{"data":data,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text()),"feedback":feedback,"previous":previous,"prior_cycles":cycle_results,"memory":memory_context()})
         spec=ask("research_developer",{"plan":plan,"feedback":feedback,"previous":previous})
         try: result=open_run(spec,cycle)
         except Exception as e: result={"status":"failed","error":type(e).__name__}
         previous=compact(result)
+        cycle_results.append({"cycle":cycle,"plan":plan,"result":previous,"validation_status":"pending"})
+        checkpoint()
         LOG.append({"tool":"open_experiment","cycle":cycle,"status":result.get("status")})
         feedback=ask("model_validator",{"plan":plan,"result":previous,"source_code":spec.get("code",""),"methodology":spec.get("methodology"),"deviations":spec.get("deviations")})
         if result.get("status")=="completed" and result.get("horizons") and feedback.get("methodology_consistent") is True:
             from agents.register_candidate import register
             register(spec["code"],result)
-        cycle_results.append({"cycle":cycle,"plan":plan,"result":previous,"validation":feedback})
+        cycle_results[-1].update(validation=feedback,validation_status="completed")
+        checkpoint()
     ask("publication_manager",{"cycles":cycle_results,"validation":feedback,"result":previous,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text())})
     save({"timestamp":datetime.now(timezone.utc).isoformat(),"messages":LOG,"cycles":cycle_results,"reports":reports()})
+
+def checkpoint():
+    ROOT.mkdir(exist_ok=True)
+    p=ROOT/"llm_checkpoint.json"
+    tmp=p.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"run_id":os.getenv("GITHUB_RUN_ID"),"cycles":CYCLES,"messages":LOG,"cycles":CYCLES,"repair_calls":REPAIR_CALLS},indent=2))
+    tmp.replace(p)
 
 if __name__=="__main__":
     status="failed"
@@ -133,4 +162,6 @@ if __name__=="__main__":
         status="completed"
     finally:
         ROOT.mkdir(exist_ok=True)
+        if "--preflight" not in sys.argv:
+            checkpoint()
         (ROOT/("llm_preflight.json" if "--preflight" in sys.argv else "llm_latest.json")).write_text(json.dumps({"status":status,"model":MODEL,"timestamp":datetime.now(timezone.utc).isoformat(),"messages":LOG},indent=2))
