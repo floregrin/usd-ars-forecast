@@ -106,15 +106,18 @@ def run():
     feedback=None; previous=None
     cycle_results=[]
     for cycle in range(3):
-        plan=ask("quantitative_researcher",{"data":data,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text()),"feedback":feedback,"previous":previous,"memory":memory_context()})
+        plan=ask("quantitative_researcher",{"data":data,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text()),"feedback":feedback,"previous":previous,"prior_cycles":cycle_results,"memory":memory_context()})
         spec=ask("research_developer",{"plan":plan,"feedback":feedback,"previous":previous})
         try: result=open_run(spec,cycle)
         except Exception as e: result={"status":"failed","error":type(e).__name__}
         previous=compact(result)
         LOG.append({"tool":"open_experiment","cycle":cycle,"status":result.get("status")})
         feedback=ask("model_validator",{"plan":plan,"result":previous,"source_code":spec.get("code",""),"methodology":spec.get("methodology"),"deviations":spec.get("deviations")})
+        if result.get("status")=="completed" and result.get("horizons") and feedback.get("methodology_consistent") is True:
+            from agents.register_candidate import register
+            register(spec["code"],result)
         cycle_results.append({"cycle":cycle,"plan":plan,"result":previous,"validation":feedback})
-    ask("publication_manager",{"validation":feedback,"result":previous,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text())})
+    ask("publication_manager",{"cycles":cycle_results,"validation":feedback,"result":previous,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text())})
     save({"timestamp":datetime.now(timezone.utc).isoformat(),"messages":LOG,"cycles":cycle_results,"reports":reports()})
 
 if __name__=="__main__":
