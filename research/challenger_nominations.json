@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-08 03:00:00+00:00",
-  "data_sha256": "d49202b34721ccdec2235f845208c703616640290fb70c1c4061f23972e8a069",
+  "as_of": "2026-12-09 04:00:00+00:00",
+  "data_sha256": "b77f34c1d3ca1548b95d024522c1f4da170f94d2b1c07492501b2d1ab653c11c",
   "horizons": {
     "1D": {
       "champion": {
@@ -33,8 +33,8 @@
         "xgb_weight": 0.5
       },
       "incumbent_mae": 2.776027621630363,
-      "challenger_mae": 2.8470282401838936,
-      "improvement_pct": -2.5576337209437305,
+      "challenger_mae": 2.8470282401839015,
+      "improvement_pct": -2.557633720944019,
       "selection_n": 104,
       "holdout_n": 57
     },
@@ -104,8 +104,8 @@
         },
         "xgb_weight": 0.22
       },
-      "incumbent_mae": 17.64901581465156,
-      "challenger_mae": 17.64901581465156,
+      "incumbent_mae": 17.649015814651563,
+      "challenger_mae": 17.649015814651563,
       "improvement_pct": 0.0,
       "selection_n": 103,
       "holdout_n": 58
@@ -201,7 +201,7 @@
         "xgb_weight": 0.25,
         "months": 48
       },
-      "status": "nominated for prospective trial",
+      "status": "retained",
       "errors": [],
       "challenger": {
         "months": 24,
@@ -212,11 +212,11 @@
         },
         "xgb_weight": 0.25
       },
-      "incumbent_mae": 69.16451485916896,
-      "challenger_mae": 65.56111408816439,
-      "improvement_pct": 5.209898136843327,
+      "incumbent_mae": 69.69796505662278,
+      "challenger_mae": 66.4548280632319,
+      "improvement_pct": 4.653130103233494,
       "selection_n": 62,
-      "holdout_n": 48
+      "holdout_n": 49
     },
     "1Y": {
       "champion": {
@@ -248,10 +248,10 @@
         },
         "xgb_weight": 0.15
       },
-      "incumbent_mae": 57.44378648732281,
-      "challenger_mae": 137.35816401957663,
-      "improvement_pct": -139.11753110127938,
-      "selection_n": 14,
+      "incumbent_mae": 55.292192108200105,
+      "challenger_mae": 133.9686574680975,
+      "improvement_pct": -142.29217970945535,
+      "selection_n": 15,
       "holdout_n": 37
     }
   }

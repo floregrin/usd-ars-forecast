@@ -1058,6 +1058,157 @@
       },
       "data_sha256": "d49202b34721ccdec2235f845208c703616640290fb70c1c4061f23972e8a069",
       "status": "pending"
+    },
+    {
+      "horizon": "1D",
+      "issued_at": "2026-12-09T05:03:38.531307+00:00",
+      "quote_at": "2026-12-09T04:00:00+00:00",
+      "target": "2026-12-10T02:03:38.531307-03:00",
+      "base": 1620.75,
+      "prediction": 1620.91390518458,
+      "version": "9d402ea028631830",
+      "config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.09,
+        "months": 48
+      },
+      "data_sha256": "b77f34c1d3ca1548b95d024522c1f4da170f94d2b1c07492501b2d1ab653c11c",
+      "status": "pending"
+    },
+    {
+      "horizon": "7D",
+      "issued_at": "2026-12-09T05:03:38.531307+00:00",
+      "quote_at": "2026-12-09T04:00:00+00:00",
+      "target": "2026-12-16T02:03:38.531307-03:00",
+      "base": 1620.75,
+      "prediction": 1623.1004779671393,
+      "version": "6051da70e638c81f",
+      "config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.26,
+        "months": 48
+      },
+      "data_sha256": "b77f34c1d3ca1548b95d024522c1f4da170f94d2b1c07492501b2d1ab653c11c",
+      "status": "pending"
+    },
+    {
+      "horizon": "14D",
+      "issued_at": "2026-12-09T05:03:38.531307+00:00",
+      "quote_at": "2026-12-09T04:00:00+00:00",
+      "target": "2026-12-23T02:03:38.531307-03:00",
+      "base": 1620.75,
+      "prediction": 1624.6633588327707,
+      "version": "6603fa497cd91ee5",
+      "config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.22,
+        "months": 48
+      },
+      "data_sha256": "b77f34c1d3ca1548b95d024522c1f4da170f94d2b1c07492501b2d1ab653c11c",
+      "status": "pending"
+    },
+    {
+      "horizon": "1M",
+      "issued_at": "2026-12-09T05:03:38.531307+00:00",
+      "quote_at": "2026-12-09T04:00:00+00:00",
+      "target": "2027-01-09T02:03:38.531307-03:00",
+      "base": 1620.75,
+      "prediction": 1628.7645860263706,
+      "version": "095e65809a10a62f",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.22,
+        "months": 48
+      },
+      "data_sha256": "b77f34c1d3ca1548b95d024522c1f4da170f94d2b1c07492501b2d1ab653c11c",
+      "status": "pending"
+    },
+    {
+      "horizon": "3M",
+      "issued_at": "2026-12-09T05:03:38.531307+00:00",
+      "quote_at": "2026-12-09T04:00:00+00:00",
+      "target": "2027-03-09T02:03:38.531307-03:00",
+      "base": 1620.75,
+      "prediction": 1632.4354067635613,
+      "version": "ee845607626838b7",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.2,
+        "months": 48
+      },
+      "data_sha256": "b77f34c1d3ca1548b95d024522c1f4da170f94d2b1c07492501b2d1ab653c11c",
+      "status": "pending"
+    },
+    {
+      "horizon": "6M",
+      "issued_at": "2026-12-09T05:03:38.531307+00:00",
+      "quote_at": "2026-12-09T04:00:00+00:00",
+      "target": "2027-06-09T02:03:38.531307-03:00",
+      "base": 1620.75,
+      "prediction": 1651.375861992504,
+      "version": "76988ec358883829",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.25,
+        "months": 48
+      },
+      "data_sha256": "b77f34c1d3ca1548b95d024522c1f4da170f94d2b1c07492501b2d1ab653c11c",
+      "status": "pending",
+      "trial_id": "6Mac9cc89523d108b02026-12-02T16:25:45.442986+00:00",
+      "challenger": 1644.513595400286,
+      "challenger_config": {
+        "months": 24,
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.25
+      }
+    },
+    {
+      "horizon": "1Y",
+      "issued_at": "2026-12-09T05:03:38.531307+00:00",
+      "quote_at": "2026-12-09T04:00:00+00:00",
+      "target": "2027-12-09T02:03:38.531307-03:00",
+      "base": 1620.75,
+      "prediction": 1665.6855150062297,
+      "version": "cb07ed074aabb2ce",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.15,
+        "months": 48
+      },
+      "data_sha256": "b77f34c1d3ca1548b95d024522c1f4da170f94d2b1c07492501b2d1ab653c11c",
+      "status": "pending"
     }
   ],
   "trials": {
