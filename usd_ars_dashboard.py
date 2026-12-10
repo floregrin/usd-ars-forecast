@@ -161,6 +161,8 @@ def show_snapshot():
             approved_panel(bundle)
             return
         st.warning("Approved configuration changed; awaiting matching forecast publication.")
+        ai_lab()
+        return
     else:
         st.info("Awaiting first approved champion snapshot; displaying previous production snapshot below.")
 
@@ -192,7 +194,7 @@ def show_snapshot():
 
 @st.fragment(run_every="60s")
 def render():
-    if not DB.is_file():
+    if (SNAPSHOT/"approved_champions.json").exists() or not DB.is_file():
         show_snapshot()
         return
     with closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)) as db:
@@ -258,7 +260,7 @@ def render():
 
 @st.cache_data(ttl=60)
 def research_report(name):
-    url="https://raw.githubusercontent.com/floregrin/usd-ars-forecast/fx-agents-v1/research/"+name
+    url="https://raw.githubusercontent.com/floregrin/usd-ars-forecast/main/research/"+name
     with urlopen(url,timeout=10) as response:
         return json.load(response)
 
