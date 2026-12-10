@@ -53,6 +53,16 @@ def main():
         metrics={k:sum(abs(x["actual"]-x[k]) for x in scored)/len(scored) if scored else None for k in ("current_champion","previous_champion","no_change")}
         result["horizons"][h]={"version":version,"config":spec,"previous_config":previous,"previous_version":live.version(previous),"target":target.isoformat(),"prediction":pred,"mae":metrics["current_champion"],"metrics":metrics,"n":len(scored),"backtest":scored}
     out=Path("snapshot/approved_champions.json")
+    result["data_sha256"]=digest
+    # Canonical CSV exports: never label an arbitrary champion as raw XGB.
+    forecasts=[]; metrics_rows=[]; backtests=[]
+    for h,row in result["horizons"].items():
+        common={"horizon":h,"issued_at":result["issued_at"],"quote_at":result["quote_at"],"data_sha256":digest,"version":row["version"]}
+        forecasts.append({**common,"target_at":row["target"],"base_price":result["base_price"],"champion_prediction":row["prediction"]})
+        metrics_rows.append({**common,"n":row["n"],**{k+"_MAE":v for k,v in row["metrics"].items()}})
+        backtests.extend({**common,**x} for x in row["backtest"])
+    for name,rows in [("champion_forecast.csv",forecasts),("champion_metrics.csv",metrics_rows),("champion_backtest.csv",backtests)]:
+        pd.DataFrame(rows).to_csv(out.parent/name,index=False)
     out.write_text(json.dumps(result,allow_nan=False,indent=2))
     live.PATH.write_text(json.dumps(state,allow_nan=False,indent=2))
     live.REG.write_text(json.dumps(config,allow_nan=False,indent=2))
