@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Applying a robust winsorized median shrinkage drift estimator with explicit window validation (across independent 24, 36, and 48-month training lengths) will reduce 6M negative bias by at least 20% compared to the incumbent baseline without inflating MAE by more than 10%, avoiding execution failures through robust fallback logic.",
+  "cycle": 2,
+  "data_sha256": "fbabdfdbe7e8bb9e0758936a6c78b4735953756b5859ca547953c6aba7942cee",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_48460549088_2.py"
+}

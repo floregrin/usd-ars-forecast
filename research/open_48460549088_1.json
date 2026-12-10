@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Replacing unconstrained drift and aggressive multipliers with a conservative, winsorized drift estimator constrained by historical interquartile range (IQR) of returns over strictly aligned 36-month training windows prevents extreme over-forecasting while stabilizing bias.",
+  "cycle": 1,
+  "data_sha256": "fbabdfdbe7e8bb9e0758936a6c78b4735953756b5859ca547953c6aba7942cee",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_48460549088_1.py"
+}
