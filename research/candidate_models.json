@@ -61,6 +61,28 @@
       "method": "agent_plugin",
       "sha256": "1e6755084b7570bcf280b3cd50ff8eda3e53bb5fa596627bc772f4046d444043",
       "horizon": "6M"
+    },
+    {
+      "method": "agent_plugin",
+      "sha256": "61374268af96dab043ec2ed990e46d99e1f6a990c0e6c3203681ef86edab4c56",
+      "horizon": "6M"
+    },
+    {
+      "method": "agent_plugin",
+      "sha256": "e9c47fcda6bfb5ea182caac8c3aa4379cc7d47fa10e4f25818433a3b55725bb7",
+      "horizon": "6M"
+    }
+  ],
+  "1Y": [
+    {
+      "method": "agent_plugin",
+      "sha256": "61374268af96dab043ec2ed990e46d99e1f6a990c0e6c3203681ef86edab4c56",
+      "horizon": "1Y"
+    },
+    {
+      "method": "agent_plugin",
+      "sha256": "e9c47fcda6bfb5ea182caac8c3aa4379cc7d47fa10e4f25818433a3b55725bb7",
+      "horizon": "1Y"
     }
   ]
 }
