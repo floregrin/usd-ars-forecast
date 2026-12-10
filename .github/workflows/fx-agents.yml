@@ -19,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: read
 jobs:
   agents:
     runs-on: ubuntu-latest
@@ -48,6 +49,14 @@ jobs:
       - run: python -m unittest agents.test_scientific_metrics
       - run: python -m agents.data_agent
         if: github.event_name != 'pull_request'
+      - name: Restore previous attempt checkpoint
+        if: github.event_name != 'pull_request' && github.run_attempt > 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$((GITHUB_RUN_ATTEMPT-1))
+          gh run download "$GITHUB_RUN_ID" -n "fx-agent-reports-$previous" -D research/recovery
       - name: LLM research and validation
         if: github.event_name != 'pull_request'
         env:
@@ -80,5 +89,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fx-agent-reports
-          path: research/
+          name: fx-agent-reports-${{ github.run_attempt }}
+          path: |
+            research/
+            !research/recovery/**
