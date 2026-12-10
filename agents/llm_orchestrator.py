@@ -1,5 +1,5 @@
 """Bounded LLM research loop. No generated code execution or production writes."""
-import json, os, sqlite3, subprocess, sys, time
+import json, os, sqlite3, subprocess, sys, time, hashlib
 from agents.lab_memory import compact, context as memory_context, save
 
 from urllib.error import HTTPError
@@ -55,6 +55,7 @@ MAX_CALLS = 11
 MAX_REPAIR_CALLS = 3
 REPAIR_CALLS = 0
 CYCLES = []
+FINGERPRINT = None
 MAX_INPUT_BYTES = 24000
 def ask(role, context):
     global CALLS, REPAIR_CALLS
@@ -104,6 +105,7 @@ def reports():
     return result
 
 def run():
+    global FINGERPRINT
     ROOT.mkdir(exist_ok=True)
     select_model()
     with sqlite3.connect("usd_ars.sqlite") as db:
@@ -115,6 +117,24 @@ def run():
         raise RuntimeError("Deterministic archive quality gate failed")
     iso=lambda v:datetime.fromtimestamp(v,timezone.utc).isoformat()
     context={"archive":{"quote_count":count,"earliest_bar":iso(earliest),"latest_bar":iso(latest),"latest_first_seen":iso(seen)},"data_health":health,"now":now.isoformat()}
+    with sqlite3.connect("usd_ars.sqlite") as db:
+        digest=hashlib.sha256()
+        for row in db.execute("SELECT bar_end,close FROM prices ORDER BY bar_end"):
+            digest.update(json.dumps(row).encode())
+    for p in [Path("approved_champions.json"), *sorted(Path("agents").glob("*.py")), *sorted(Path("agents/prompts").glob("*.md")), Path("model_engine.py"), Path("fx_model.py")]:
+        digest.update(p.read_bytes())
+    FINGERPRINT=digest.hexdigest()
+    recovery=ROOT/"recovery"/"llm_checkpoint.json"
+    if recovery.exists():
+        old=json.loads(recovery.read_text())
+        if old.get("fingerprint")==FINGERPRINT and old.get("run_id")==os.getenv("GITHUB_RUN_ID"):
+            for item in old.get("cycles",[]):
+                if item.get("cycle")!=len(CYCLES) or item.get("validation_status")!="completed": break
+                CYCLES.append(item)
+                if item.get("validation",{}).get("methodology_consistent") is True and item["result"].get("status")=="completed" and item["result"].get("horizons"):
+                    from agents.register_candidate import register
+                    register(item["source_code"],item["result"])
+            LOG.append({"status":"recovered","cycles":len(CYCLES)})
     data=ask("data_engineer",context)
     if data.get("proceed") is not True:
         LOG.append({"role":"data_engineer","status":"advisory_warning","rationale":data.get("rationale")})
@@ -124,13 +144,15 @@ def run():
     subprocess.run(["docker","pull","python:3.11-slim"],check=True,timeout=180)
     feedback=None; previous=None
     cycle_results=CYCLES
-    for cycle in range(3):
-        plan=ask("quantitative_researcher",{"data":data,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text()),"feedback":feedback,"previous":previous,"prior_cycles":cycle_results,"memory":memory_context()})
+    if CYCLES:
+        feedback=CYCLES[-1]['validation']; previous=CYCLES[-1]['result']
+    for cycle in range(len(CYCLES),3):
+        plan=ask("quantitative_researcher",{"data":data,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text()),"feedback":feedback,"previous":previous,"prior_cycles":[{k:v for k,v in x.items() if k!="source_code"} for x in cycle_results],"memory":memory_context()})
         spec=ask("research_developer",{"plan":plan,"feedback":feedback,"previous":previous})
         try: result=open_run(spec,cycle)
         except Exception as e: result={"status":"failed","error":type(e).__name__}
         previous=compact(result)
-        cycle_results.append({"cycle":cycle,"plan":plan,"result":previous,"validation_status":"pending"})
+        cycle_results.append({"cycle":cycle,"plan":plan,"result":previous,"validation_status":"pending","source_code":spec["code"]})
         checkpoint()
         LOG.append({"tool":"open_experiment","cycle":cycle,"status":result.get("status")})
         feedback=ask("model_validator",{"plan":plan,"result":previous,"source_code":spec.get("code",""),"methodology":spec.get("methodology"),"deviations":spec.get("deviations")})
@@ -160,7 +182,7 @@ def checkpoint():
     ROOT.mkdir(exist_ok=True)
     p=ROOT/"llm_checkpoint.json"
     tmp=p.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"run_id":os.getenv("GITHUB_RUN_ID"),"cycles":CYCLES,"messages":LOG,"repair_calls":REPAIR_CALLS},indent=2))
+    tmp.write_text(json.dumps({"run_id":os.getenv("GITHUB_RUN_ID"),"fingerprint":FINGERPRINT,"cycles":CYCLES,"messages":LOG,"repair_calls":REPAIR_CALLS},indent=2))
     tmp.replace(p)
 
 if __name__=="__main__":
