@@ -139,14 +139,28 @@ def run():
             register(spec["code"],result)
         cycle_results[-1].update(validation=feedback,validation_status="completed")
         checkpoint()
-    ask("publication_manager",{"cycles":cycle_results,"validation":feedback,"result":previous,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text())})
+    # Persist scientific evidence before optional narrative generation.
     save({"timestamp":datetime.now(timezone.utc).isoformat(),"messages":LOG,"cycles":cycle_results,"reports":reports()})
+    checkpoint()
+    summary=[]
+    for item in cycle_results:
+        result=item["result"]
+        summary.append({"cycle":item["cycle"],"hypothesis":str(result.get("hypothesis") or item["plan"].get("hypothesis",""))[:600],
+                        "status":result.get("status"),"horizons":result.get("horizons",{}),
+                        "methodology_consistent":item.get("validation",{}).get("methodology_consistent"),
+                        "review":str(item.get("validation",{}).get("findings",""))[:600]})
+    try:
+        ask("publication_manager",{"cycles":summary})
+    except Exception as exc:
+        LOG.append({"role":"publication_manager","status":"narrative_unavailable","error":type(exc).__name__})
+        print("::warning::Narrative unavailable; scientific evidence retained",flush=True)
+    checkpoint()
 
 def checkpoint():
     ROOT.mkdir(exist_ok=True)
     p=ROOT/"llm_checkpoint.json"
     tmp=p.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"run_id":os.getenv("GITHUB_RUN_ID"),"cycles":CYCLES,"messages":LOG,"cycles":CYCLES,"repair_calls":REPAIR_CALLS},indent=2))
+    tmp.write_text(json.dumps({"run_id":os.getenv("GITHUB_RUN_ID"),"cycles":CYCLES,"messages":LOG,"repair_calls":REPAIR_CALLS},indent=2))
     tmp.replace(p)
 
 if __name__=="__main__":
@@ -164,4 +178,4 @@ if __name__=="__main__":
         ROOT.mkdir(exist_ok=True)
         if "--preflight" not in sys.argv:
             checkpoint()
-        (ROOT/("llm_preflight.json" if "--preflight" in sys.argv else "llm_latest.json")).write_text(json.dumps({"status":status,"model":MODEL,"timestamp":datetime.now(timezone.utc).isoformat(),"messages":LOG},indent=2))
+        (ROOT/("llm_preflight.json" if "--preflight" in sys.argv else "llm_latest.json")).write_text(json.dumps({"status":status,"model":MODEL,"timestamp":datetime.now(timezone.utc).isoformat(),"messages":LOG,"cycles":CYCLES},indent=2))
