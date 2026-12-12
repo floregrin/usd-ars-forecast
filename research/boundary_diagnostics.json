@@ -1,35 +1,35 @@
 {
   "source": "published production snapshot",
-  "issued_at": "2026-12-10T09:03:07.396627+00:00",
-  "quote_at": "2026-12-10T04:00:00+00:00",
+  "issued_at": "2026-12-12T10:45:38.871301+00:00",
+  "quote_at": "2026-12-11T23:00:00+00:00",
   "horizons": {
     "1D": {
       "all": {
         "n": 24,
-        "mae": 1.8453720491841352,
-        "bias": -0.44805634061953964,
-        "underprediction_fraction": 0.375
+        "mae": 1.9580789905883478,
+        "bias": -0.5725377826507364,
+        "underprediction_fraction": 0.4166666666666667
       },
       "first_half": {
         "n": 12,
-        "mae": 1.6695894525289343,
-        "bias": 0.3441709892939002,
+        "mae": 1.668946003823881,
+        "bias": 0.3435275405888471,
         "underprediction_fraction": 0.3333333333333333
       },
       "last_half": {
         "n": 12,
-        "mae": 2.0211546458393364,
-        "bias": -1.2402836705329794,
-        "underprediction_fraction": 0.4166666666666667
+        "mae": 2.2472119773528143,
+        "bias": -1.48860310589032,
+        "underprediction_fraction": 0.5
       },
       "last_four": {
         "n": 4,
-        "mae": 3.3663798969230925,
-        "bias": -3.296427939636658,
+        "mae": 2.607899179347612,
+        "bias": -2.5379472220611774,
         "underprediction_fraction": 0.75
       },
       "median_spacing_days": 6.0,
-      "last_target": "2026-12-05 02:50:00+00:00",
+      "last_target": "2026-12-11 02:59:00+00:00",
       "config": {
         "params": {
           "max_depth": 5,
@@ -44,30 +44,30 @@
     "7D": {
       "all": {
         "n": 24,
-        "mae": 9.43088959412348,
-        "bias": -3.644005930955766,
-        "underprediction_fraction": 0.5833333333333334
+        "mae": 9.147982654147597,
+        "bias": -4.520243822708911,
+        "underprediction_fraction": 0.625
       },
       "first_half": {
         "n": 12,
-        "mae": 8.32872755332005,
-        "bias": -0.31617635663788707,
-        "underprediction_fraction": 0.5
+        "mae": 7.8550526792772075,
+        "bias": -2.1607911460531,
+        "underprediction_fraction": 0.5833333333333334
       },
       "last_half": {
         "n": 12,
-        "mae": 10.533051634926911,
-        "bias": -6.971835505273646,
+        "mae": 10.440912629017987,
+        "bias": -6.879696499364722,
         "underprediction_fraction": 0.6666666666666666
       },
       "last_four": {
         "n": 4,
-        "mae": 18.198610971609526,
-        "bias": -18.198610971609526,
+        "mae": 19.482425860785497,
+        "bias": -19.482425860785497,
         "underprediction_fraction": 1.0
       },
       "median_spacing_days": 6.0,
-      "last_target": "2026-12-03 23:00:00+00:00",
+      "last_target": "2026-12-11 02:50:00+00:00",
       "config": {
         "params": {
           "max_depth": 5,
@@ -82,30 +82,30 @@
     "14D": {
       "all": {
         "n": 24,
-        "mae": 13.80382160698204,
-        "bias": -8.292362978879444,
+        "mae": 14.469585221402184,
+        "bias": -8.958126593299587,
         "underprediction_fraction": 0.625
       },
       "first_half": {
         "n": 12,
-        "mae": 9.66980568135032,
-        "bias": -1.3955779663287065,
-        "underprediction_fraction": 0.4166666666666667
+        "mae": 9.24515357637832,
+        "bias": -0.8226735740524115,
+        "underprediction_fraction": 0.3333333333333333
       },
       "last_half": {
         "n": 12,
-        "mae": 17.93783753261376,
-        "bias": -15.18914799143018,
-        "underprediction_fraction": 0.8333333333333334
+        "mae": 19.69401686642605,
+        "bias": -17.093579612546762,
+        "underprediction_fraction": 0.9166666666666666
       },
       "last_four": {
         "n": 4,
-        "mae": 31.62379454045174,
-        "bias": -31.62379454045174,
+        "mae": 36.942934905234495,
+        "bias": -36.942934905234495,
         "underprediction_fraction": 1.0
       },
       "median_spacing_days": 6.166666666666667,
-      "last_target": "2026-12-04 23:00:00+00:00",
+      "last_target": "2026-12-10 23:00:00+00:00",
       "config": {
         "params": {
           "max_depth": 5,
