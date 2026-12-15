@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: fx-refresh
+  group: fx-publication-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   refresh:
@@ -21,6 +21,9 @@ jobs:
       OMP_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -68,5 +71,10 @@ jobs:
           git add snapshot/champion_*.csv snapshot/approved_champions.json snapshot/prospective.json approved_champions.json research/challenger_nominations.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh FX research snapshot"
-          git pull --rebase origin main
+          git fetch origin "${GITHUB_REF_NAME}"
+          if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+            git rebase --abort
+            echo "::error::Concurrent repository changes; refusing to overwrite newer results"
+            exit 1
+          fi
           git push origin HEAD:main
