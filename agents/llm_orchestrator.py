@@ -155,7 +155,14 @@ def run():
         cycle_results.append({"cycle":cycle,"plan":plan,"result":previous,"validation_status":"pending","source_code":spec["code"]})
         checkpoint()
         LOG.append({"tool":"open_experiment","cycle":cycle,"status":result.get("status")})
-        feedback=ask("model_validator",{"plan":plan,"result":previous,"source_code":spec.get("code",""),"methodology":spec.get("methodology"),"deviations":spec.get("deviations")})
+        from agents.scientific_review import assess, criterion
+        evidence=assess(result)
+        outcome=criterion(plan,evidence)
+        feedback=ask("model_validator",{"plan":plan,"result":previous,"source_code":spec.get("code",""),"methodology":spec.get("methodology"),"deviations":spec.get("deviations"),"verified_evidence":evidence,"hypothesis_outcome":outcome})
+        feedback["verified_evidence"]=evidence
+        feedback["hypothesis_outcome"]=outcome
+        if spec.get("deviations") or not evidence:
+            feedback["methodology_consistent"]=False
         if result.get("status")=="completed" and result.get("horizons") and feedback.get("methodology_consistent") is True:
             from agents.register_candidate import register
             register(spec["code"],result)
