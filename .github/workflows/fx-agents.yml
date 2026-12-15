@@ -2,7 +2,7 @@ name: FX agents
 on:
   workflow_dispatch:
   push:
-    branches: [main, fx-agents-v1]
+    branches: [main]
     paths:
       - 'agents/**'
       - 'usd_ars_dashboard.py'
@@ -15,7 +15,7 @@ on:
   schedule:
     - cron: '45 21 * * 1-5'
 concurrency:
-  group: fx-lab-${{ github.ref }}
+  group: fx-publication-${{ github.ref }}
   cancel-in-progress: false
 permissions:
   contents: write
@@ -26,6 +26,9 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -77,6 +80,15 @@ jobs:
           python -m unittest test_prospective
           python nominate_challengers.py
           python publish_champions.py
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: fx-publication-bundle-${{ github.run_attempt }}
+          path: |
+            research/
+            !research/recovery/**
+            snapshot/
+            approved_champions.json
       - name: Publish research reports
         if: github.event_name != 'pull_request'
         run: |
@@ -87,7 +99,12 @@ jobs:
           git add approved_champions.json snapshot/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish FX agent research"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git fetch origin "${GITHUB_REF_NAME}"
+          if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+            git rebase --abort
+            echo "::error::Concurrent repository changes; refusing to overwrite newer results"
+            exit 1
+          fi
           git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         if: always()
