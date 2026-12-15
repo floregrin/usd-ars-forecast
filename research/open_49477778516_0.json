@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Shortening the training window for 6M and 1Y horizons to 12 months and applying an adaptive drift-adjusted trend factor mitigates the severe negative bias observed during persistent upward trending regimes.",
+  "cycle": 0,
+  "data_sha256": "94b01a86cd5a5b7774dd1b924a4474d1b0f550d88b72c5d3f341be61a52363f8",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_49477778516_0.py"
+}

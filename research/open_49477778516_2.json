@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Implementing a strictly standard-library compliant `predict(case)` function that computes a 12-month rolling linear trend projection with a momentum-adaptive drift adjustment will eliminate execution errors and successfully mitigate the 6M and 1Y structural negative bias observed in 48-month baseline models.",
+  "cycle": 2,
+  "data_sha256": "94b01a86cd5a5b7774dd1b924a4474d1b0f550d88b72c5d3f341be61a52363f8",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_49477778516_2.py"
+}
