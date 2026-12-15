@@ -68,6 +68,9 @@ jobs:
           else
             python -m agents.llm_orchestrator
           fi
+      - name: Fixed scientific protocol
+        if: github.event_name != 'pull_request'
+        run: python -m agents.fixed_protocol
       - name: Independent nomination and publication
         if: github.event_name != 'pull_request'
         run: |
