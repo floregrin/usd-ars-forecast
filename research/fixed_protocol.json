@@ -1,0 +1,1471 @@
+{
+  "protocol": "fixed_v1",
+  "evidence": "retrospective_exploratory",
+  "quote_at": "2026-12-15 04:00:00+00:00",
+  "horizons": {
+    "6M": {
+      "all": {
+        "incumbent": {
+          "n": 40,
+          "mae": 92.59530015300888,
+          "rmse": 110.76618354703588,
+          "bias": -39.63994363489778,
+          "edge_mae": 102.09245644168453,
+          "paired": {
+            "n": 40,
+            "mean_loss_gain": 0.0,
+            "bandwidth_days": 185.1111111111095,
+            "span_days": 532.125,
+            "nonoverlap_n": 3,
+            "nonoverlap_gain": 0.0,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        },
+        "no_change": {
+          "n": 40,
+          "mae": 153.5246612548828,
+          "rmse": 182.1537242863052,
+          "bias": -138.11261291503905,
+          "edge_mae": 179.5625,
+          "paired": {
+            "n": 40,
+            "mean_loss_gain": -60.92936110187394,
+            "bandwidth_days": 185.1111111111095,
+            "span_days": 532.125,
+            "nonoverlap_n": 3,
+            "nonoverlap_gain": -78.28763408658718,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        },
+        "linear": {
+          "n": 40,
+          "mae": 157.22245688174738,
+          "rmse": 181.04292300466918,
+          "bias": 23.72874986024339,
+          "edge_mae": 149.82796708561983,
+          "paired": {
+            "n": 40,
+            "mean_loss_gain": -64.62715672873851,
+            "bandwidth_days": 185.1111111111095,
+            "span_days": 532.125,
+            "nonoverlap_n": 3,
+            "nonoverlap_gain": -71.85243024380081,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        },
+        "compound": {
+          "n": 40,
+          "mae": 178.29117326790788,
+          "rmse": 214.35537375008607,
+          "bias": 63.444666555732326,
+          "edge_mae": 147.43132101317047,
+          "paired": {
+            "n": 40,
+            "mean_loss_gain": -85.69587311489902,
+            "bandwidth_days": 185.1111111111095,
+            "span_days": 532.125,
+            "nonoverlap_n": 3,
+            "nonoverlap_gain": -80.78708072340828,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        },
+        "adaptive_xgb": {
+          "n": 40,
+          "mae": 111.95398467643659,
+          "rmse": 139.00504685126387,
+          "bias": -64.45784867911615,
+          "edge_mae": 164.06849128833693,
+          "paired": {
+            "n": 40,
+            "mean_loss_gain": -19.35868452342772,
+            "bandwidth_days": 185.1111111111095,
+            "span_days": 532.125,
+            "nonoverlap_n": 3,
+            "nonoverlap_gain": 33.76749234291257,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        },
+        "raw_xgb": {
+          "n": 40,
+          "mae": 255.77806420552596,
+          "rmse": 276.1458045103119,
+          "bias": 255.77806420552596,
+          "edge_mae": 130.31767423326198,
+          "paired": {
+            "n": 40,
+            "mean_loss_gain": -163.18276405251711,
+            "bandwidth_days": 185.1111111111095,
+            "span_days": 532.125,
+            "nonoverlap_n": 3,
+            "nonoverlap_gain": -251.81644259865348,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        }
+      },
+      "regimes": {
+        "fast_depreciation": {
+          "incumbent": {
+            "n": 19,
+            "mae": 98.86357685604158,
+            "rmse": 114.37825553252726,
+            "bias": -21.175541665271076,
+            "edge_mae": 114.3502306804154,
+            "paired": {
+              "n": 19,
+              "mean_loss_gain": 0.0,
+              "bandwidth_days": 184.5,
+              "span_days": 312.0833333333321,
+              "nonoverlap_n": 2,
+              "nonoverlap_gain": 0.0,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "no_change": {
+            "n": 19,
+            "mae": 164.6702880859375,
+            "rmse": 188.25178342777565,
+            "bias": -134.77602667557565,
+            "edge_mae": 67.62387084960938,
+            "paired": {
+              "n": 19,
+              "mean_loss_gain": -65.80671122989592,
+              "bandwidth_days": 184.5,
+              "span_days": 312.0833333333321,
+              "nonoverlap_n": 2,
+              "nonoverlap_gain": -135.37737716095285,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "linear": {
+            "n": 19,
+            "mae": 156.44441629378608,
+            "rmse": 183.61915881406279,
+            "bias": 32.50935261963485,
+            "edge_mae": 288.8621530942738,
+            "paired": {
+              "n": 19,
+              "mean_loss_gain": -57.58083943774447,
+              "bandwidth_days": 184.5,
+              "span_days": 312.0833333333321,
+              "nonoverlap_n": 2,
+              "nonoverlap_gain": -10.087406779212301,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "compound": {
+            "n": 19,
+            "mae": 175.07503630078196,
+            "rmse": 219.80453146877056,
+            "bias": 79.34813602431011,
+            "edge_mae": 370.71217891011105,
+            "paired": {
+              "n": 19,
+              "mean_loss_gain": -76.21145944474037,
+              "bandwidth_days": 184.5,
+              "span_days": 312.0833333333321,
+              "nonoverlap_n": 2,
+              "nonoverlap_gain": 16.272207954651776,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "adaptive_xgb": {
+            "n": 19,
+            "mae": 93.74878583626561,
+            "rmse": 109.25924932327004,
+            "bias": 1.5445553367897948,
+            "edge_mae": 129.19550264657653,
+            "paired": {
+              "n": 19,
+              "mean_loss_gain": 5.114791019775962,
+              "bandwidth_days": 184.5,
+              "span_days": 312.0833333333321,
+              "nonoverlap_n": 2,
+              "nonoverlap_gain": 25.51612727708232,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "raw_xgb": {
+            "n": 19,
+            "mae": 319.6259133656426,
+            "rmse": 335.1667300243287,
+            "bias": 319.6259133656426,
+            "edge_mae": 337.02931017283333,
+            "paired": {
+              "n": 19,
+              "mean_loss_gain": -220.762336509601,
+              "bandwidth_days": 184.5,
+              "span_days": 312.0833333333321,
+              "nonoverlap_n": 2,
+              "nonoverlap_gain": -269.886885804764,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          }
+        },
+        "other": {
+          "incumbent": {
+            "n": 21,
+            "mae": 86.92400218359833,
+            "rmse": 107.39348549640724,
+            "bias": -56.3458311312267,
+            "edge_mae": 102.09245644168453,
+            "paired": {
+              "n": 21,
+              "mean_loss_gain": 0.0,
+              "bandwidth_days": 185.1111111111095,
+              "span_days": 469.0,
+              "nonoverlap_n": 3,
+              "nonoverlap_gain": 0.0,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "no_change": {
+            "n": 21,
+            "mae": 143.44052269345238,
+            "rmse": 176.45493496503735,
+            "bias": -141.13142903645834,
+            "edge_mae": 179.5625,
+            "paired": {
+              "n": 21,
+              "mean_loss_gain": -56.51652050985405,
+              "bandwidth_days": 185.1111111111095,
+              "span_days": 469.0,
+              "nonoverlap_n": 3,
+              "nonoverlap_gain": -48.94530951934363,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "linear": {
+            "n": 21,
+            "mae": 157.92639836609337,
+            "rmse": 178.68003920481073,
+            "bias": 15.784394982698737,
+            "edge_mae": 149.82796708561983,
+            "paired": {
+              "n": 21,
+              "mean_loss_gain": -71.00239618249499,
+              "bandwidth_days": 185.1111111111095,
+              "span_days": 469.0,
+              "nonoverlap_n": 3,
+              "nonoverlap_gain": -82.4360971702074,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "compound": {
+            "n": 21,
+            "mae": 181.20101147625994,
+            "rmse": 209.30297488292106,
+            "bias": 49.05581322701911,
+            "edge_mae": 147.43132101317047,
+            "paired": {
+              "n": 21,
+              "mean_loss_gain": -94.27700929266159,
+              "bandwidth_days": 185.1111111111095,
+              "span_days": 469.0,
+              "nonoverlap_n": 3,
+              "nonoverlap_gain": -98.74424353476768,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "adaptive_xgb": {
+            "n": 21,
+            "mae": 128.4253550556389,
+            "rmse": 161.25726773047757,
+            "bias": -124.17430945541201,
+            "edge_mae": 164.06849128833693,
+            "paired": {
+              "n": 21,
+              "mean_loss_gain": -41.50135287204057,
+              "bandwidth_days": 185.1111111111095,
+              "span_days": 469.0,
+              "nonoverlap_n": 3,
+              "nonoverlap_gain": -34.08958094880821,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "raw_xgb": {
+            "n": 21,
+            "mae": 198.0109625844681,
+            "rmse": 208.8360273330288,
+            "bias": 198.0109625844681,
+            "edge_mae": 130.31767423326198,
+            "paired": {
+              "n": 21,
+              "mean_loss_gain": -111.08696040086977,
+              "bandwidth_days": 185.1111111111095,
+              "span_days": 469.0,
+              "nonoverlap_n": 3,
+              "nonoverlap_gain": -94.89960219102629,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "origin": "2024-12-27 19:00:00+00:00",
+          "actual_at": "2025-06-27 22:00:00+00:00",
+          "actual": 1187.5,
+          "incumbent": 1162.2994567959236,
+          "no_change": 1028.5,
+          "linear": 1138.5576829697968,
+          "compound": 1159.7619622108994,
+          "adaptive_xgb": 1189.0593481551082,
+          "raw_xgb": 1563.6978271836942,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-01-10 20:00:00+00:00",
+          "actual_at": "2025-07-10 22:00:00+00:00",
+          "actual": 1255.0,
+          "incumbent": 1150.4050733215317,
+          "no_change": 1036.5,
+          "linear": 1147.0676531705724,
+          "compound": 1168.135284729228,
+          "adaptive_xgb": 1173.186087985838,
+          "raw_xgb": 1492.1202932861268,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-01-23 01:00:00+00:00",
+          "actual_at": "2025-07-23 03:00:00+00:00",
+          "actual": 1255.0,
+          "incumbent": 1163.2658440084938,
+          "no_change": 1047.0,
+          "linear": 1158.8057960773788,
+          "compound": 1180.271179600174,
+          "adaptive_xgb": 1186.5190128101926,
+          "raw_xgb": 1512.0633760339756,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-02-05 00:00:00+00:00",
+          "actual_at": "2025-08-05 04:00:00+00:00",
+          "actual": 1357.0,
+          "incumbent": 1170.8233544050122,
+          "no_change": 1053.5,
+          "linear": 1166.288401394306,
+          "compound": 1187.5663577393289,
+          "adaptive_xgb": 1194.2880252860148,
+          "raw_xgb": 1522.793417620049,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-02-18 02:00:00+00:00",
+          "actual_at": "2025-08-18 02:00:00+00:00",
+          "actual": 1298.0,
+          "incumbent": 1175.9750889856505,
+          "no_change": 1059.25,
+          "linear": 1172.7407191001246,
+          "compound": 1193.7241690213452,
+          "adaptive_xgb": 1199.3201067827804,
+          "raw_xgb": 1526.1503559426017,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-02-28 22:00:00+00:00",
+          "actual_at": "2025-08-29 00:00:00+00:00",
+          "actual": 1331.0,
+          "incumbent": 1178.2654978866783,
+          "no_change": 1063.5,
+          "linear": 1177.1873729970198,
+          "compound": 1197.6097420318383,
+          "adaptive_xgb": 1086.4530995773357,
+          "raw_xgb": 1522.5619915467134,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-03-14 20:00:00+00:00",
+          "actual_at": "2025-09-15 00:00:00+00:00",
+          "actual": 1453.0,
+          "incumbent": 1191.546485591608,
+          "no_change": 1065.75,
+          "linear": 1181.038324745038,
+          "compound": 1201.031974778799,
+          "adaptive_xgb": 1090.9092971183215,
+          "raw_xgb": 1568.9359423664314,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-03-28 22:00:00+00:00",
+          "actual_at": "2025-09-29 01:00:00+00:00",
+          "actual": 1329.0,
+          "incumbent": 1198.6892372142768,
+          "no_change": 1070.5,
+          "linear": 1184.9281525576816,
+          "compound": 1204.2362322298143,
+          "adaptive_xgb": 1096.1378474428554,
+          "raw_xgb": 1583.256948857107,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-04-11 21:00:00+00:00",
+          "actual_at": "2025-10-13 01:00:00+00:00",
+          "actual": 1421.4954833984375,
+          "incumbent": 1199.8261721856286,
+          "no_change": 1074.0,
+          "linear": 1186.5769113315046,
+          "compound": 1204.8605779794786,
+          "adaptive_xgb": 1099.1652344371257,
+          "raw_xgb": 1577.3046887425141,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-04-24 20:00:00+00:00",
+          "actual_at": "2025-10-24 21:00:00+00:00",
+          "actual": 1491.5,
+          "incumbent": 1309.8384664629577,
+          "no_change": 1174.0,
+          "linear": 1292.910223474627,
+          "compound": 1323.1517202122714,
+          "adaptive_xgb": 1337.006159755549,
+          "raw_xgb": 1717.3538658518307,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-06-04 23:00:00+00:00",
+          "actual_at": "2025-12-05 00:00:00+00:00",
+          "actual": 1445.0,
+          "incumbent": 1321.531248333377,
+          "no_change": 1185.0,
+          "linear": 1318.027168151375,
+          "compound": 1348.3454818943492,
+          "adaptive_xgb": 1348.8374980000524,
+          "raw_xgb": 1731.1249933335082,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-06-17 02:00:00+00:00",
+          "actual_at": "2025-12-17 02:00:00+00:00",
+          "actual": 1449.5,
+          "incumbent": 1317.7818202307665,
+          "no_change": 1182.0,
+          "linear": 1320.063874561681,
+          "compound": 1349.468915107891,
+          "adaptive_xgb": 1344.9381842769196,
+          "raw_xgb": 1725.1272809230657,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-07-01 02:00:00+00:00",
+          "actual_at": "2025-12-31 04:00:00+00:00",
+          "actual": 1451.0,
+          "incumbent": 1339.9552975259821,
+          "no_change": 1203.0,
+          "linear": 1343.5222577936843,
+          "compound": 1375.03720802031,
+          "adaptive_xgb": 1367.3463570311785,
+          "raw_xgb": 1750.821190103928,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-07-14 01:00:00+00:00",
+          "actual_at": "2026-01-14 01:00:00+00:00",
+          "actual": 1457.0,
+          "incumbent": 1403.0153152720454,
+          "no_change": 1260.0,
+          "linear": 1411.133118402018,
+          "compound": 1451.6321688377207,
+          "adaptive_xgb": 1431.6183783264544,
+          "raw_xgb": 1832.0612610881813,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-07-25 18:00:00+00:00",
+          "actual_at": "2026-01-26 01:00:00+00:00",
+          "actual": 1434.0,
+          "incumbent": 1425.2374087057892,
+          "no_change": 1279.5,
+          "linear": 1441.3539169161902,
+          "compound": 1485.6251978014304,
+          "adaptive_xgb": 1454.384890446947,
+          "raw_xgb": 1862.4496348231569,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-08-08 16:00:00+00:00",
+          "actual_at": "2026-02-09 04:00:00+00:00",
+          "actual": 1431.489990234375,
+          "incumbent": 1474.9459314685364,
+          "no_change": 1324.0,
+          "linear": 1502.0612671434244,
+          "compound": 1555.5889451416178,
+          "adaptive_xgb": 1505.1351177622437,
+          "raw_xgb": 1927.7837258741454,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-08-20 18:00:00+00:00",
+          "actual_at": "2026-02-20 18:00:00+00:00",
+          "actual": 1375.0,
+          "incumbent": 1447.0772477182613,
+          "no_change": 1300.0,
+          "linear": 1488.4409622385112,
+          "compound": 1538.571725985822,
+          "adaptive_xgb": 1476.4926972619137,
+          "raw_xgb": 1888.3089908730458,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-09-03 02:00:00+00:00",
+          "actual_at": "2026-03-03 02:00:00+00:00",
+          "actual": 1393.0,
+          "incumbent": 1421.2077785798185,
+          "no_change": 1358.0,
+          "linear": 1555.9058243831957,
+          "compound": 1616.9231232723248,
+          "adaptive_xgb": 1433.8493342957822,
+          "raw_xgb": 1610.831114319274,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-09-16 01:00:00+00:00",
+          "actual_at": "2026-03-16 01:00:00+00:00",
+          "actual": 1396.5,
+          "incumbent": 1533.3944440584169,
+          "no_change": 1465.0,
+          "linear": 1681.8402118534566,
+          "compound": 1767.4524194811102,
+          "adaptive_xgb": 1547.0733328701003,
+          "raw_xgb": 1738.5777762336675,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-09-29 02:00:00+00:00",
+          "actual_at": "2026-03-30 02:00:00+00:00",
+          "actual": 1384.0,
+          "incumbent": 1389.1148110679833,
+          "no_change": 1329.0,
+          "linear": 1559.3905208380022,
+          "compound": 1617.8820836844166,
+          "adaptive_xgb": 1401.13777328158,
+          "raw_xgb": 1569.4592442719334,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-10-10 22:00:00+00:00",
+          "actual_at": "2026-04-10 22:00:00+00:00",
+          "actual": 1370.0,
+          "incumbent": 1503.0944149313868,
+          "no_change": 1421.4954833984375,
+          "linear": 1665.7664533886575,
+          "compound": 1746.7234608291271,
+          "adaptive_xgb": 1519.4142012379766,
+          "raw_xgb": 1747.8912095302346,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-10-23 01:00:00+00:00",
+          "actual_at": "2026-04-23 01:00:00+00:00",
+          "actual": 1378.0,
+          "incumbent": 1575.0439994208423,
+          "no_change": 1488.0,
+          "linear": 1743.0408652786048,
+          "compound": 1840.6107977689448,
+          "adaptive_xgb": 1592.4527993050106,
+          "raw_xgb": 1836.175997683369,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-11-04 21:00:00+00:00",
+          "actual_at": "2026-05-04 21:00:00+00:00",
+          "actual": 1401.5,
+          "incumbent": 1523.6476973014492,
+          "no_change": 1455.5,
+          "linear": 1720.7507728718308,
+          "compound": 1811.1323733579557,
+          "adaptive_xgb": 1537.277236761739,
+          "raw_xgb": 1728.0907892057965,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-11-18 02:00:00+00:00",
+          "actual_at": "2026-05-18 02:00:00+00:00",
+          "actual": 1394.5,
+          "incumbent": 1449.1898954728656,
+          "no_change": 1385.0,
+          "linear": 1653.596870567963,
+          "compound": 1725.4039175327782,
+          "adaptive_xgb": 1397.837979094573,
+          "raw_xgb": 1641.7595818914622,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-12-02 02:00:00+00:00",
+          "actual_at": "2026-06-02 03:00:00+00:00",
+          "actual": 1427.0,
+          "incumbent": 1536.508064945297,
+          "no_change": 1451.2454833984375,
+          "linear": 1723.8363741394596,
+          "compound": 1810.8079468057088,
+          "adaptive_xgb": 1468.2979997078094,
+          "raw_xgb": 1792.295809585876,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-12-26 02:00:00+00:00",
+          "actual_at": "2026-06-26 02:00:00+00:00",
+          "actual": 1477.0,
+          "incumbent": 1538.236793933279,
+          "no_change": 1450.0,
+          "linear": 1721.6739201565501,
+          "compound": 1802.13023093837,
+          "adaptive_xgb": 1467.6473587866558,
+          "raw_xgb": 1802.9471757331162,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-01-07 00:00:00+00:00",
+          "actual_at": "2026-07-07 00:00:00+00:00",
+          "actual": 1485.0,
+          "incumbent": 1538.8918520621442,
+          "no_change": 1467.0,
+          "linear": 1734.274329235122,
+          "compound": 1813.7975101416725,
+          "adaptive_xgb": 1481.378370412429,
+          "raw_xgb": 1754.5674082485766,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-01-19 02:00:00+00:00",
+          "actual_at": "2026-07-20 00:00:00+00:00",
+          "actual": 1478.0,
+          "incumbent": 1499.875073885581,
+          "no_change": 1429.0,
+          "linear": 1689.1032303868399,
+          "compound": 1754.0336591066025,
+          "adaptive_xgb": 1443.1750147771163,
+          "raw_xgb": 1712.500295542324,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-01-30 02:00:00+00:00",
+          "actual_at": "2026-07-30 03:00:00+00:00",
+          "actual": 1495.0,
+          "incumbent": 1514.8691157507353,
+          "no_change": 1443.989990234375,
+          "linear": 1691.5980308882047,
+          "compound": 1752.641378184671,
+          "adaptive_xgb": 1458.165815337647,
+          "raw_xgb": 1727.506492299816,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-02-13 02:00:00+00:00",
+          "actual_at": "2026-08-13 02:00:00+00:00",
+          "actual": 1492.25,
+          "incumbent": 1467.0655214180051,
+          "no_change": 1396.0,
+          "linear": 1626.1410874912226,
+          "compound": 1669.076189253845,
+          "adaptive_xgb": 1410.213104283601,
+          "raw_xgb": 1680.26208567202,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-02-26 02:00:00+00:00",
+          "actual_at": "2026-08-26 03:00:00+00:00",
+          "actual": 1511.5,
+          "incumbent": 1467.2266188494286,
+          "no_change": 1397.0,
+          "linear": 1600.7761681378115,
+          "compound": 1634.5431792549825,
+          "adaptive_xgb": 1411.0453237698857,
+          "raw_xgb": 1677.9064753977148,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-03-10 02:00:00+00:00",
+          "actual_at": "2026-09-10 02:00:00+00:00",
+          "actual": 1513.5,
+          "incumbent": 1494.2004528740272,
+          "no_change": 1415.5,
+          "linear": 1602.6312093807837,
+          "compound": 1634.0267717250852,
+          "adaptive_xgb": 1431.2400905748054,
+          "raw_xgb": 1730.3018114961085,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-03-20 22:00:00+00:00",
+          "actual_at": "2026-09-21 01:00:00+00:00",
+          "actual": 1514.0,
+          "incumbent": 1468.0870801591468,
+          "no_change": 1390.5,
+          "linear": 1559.6797510156057,
+          "compound": 1583.2522680164548,
+          "adaptive_xgb": 1406.0174160318293,
+          "raw_xgb": 1700.848320636587,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-04-02 02:00:00+00:00",
+          "actual_at": "2026-10-02 03:00:00+00:00",
+          "actual": 1524.25,
+          "incumbent": 1467.803085565186,
+          "no_change": 1391.0,
+          "linear": 1532.652358762754,
+          "compound": 1549.9836084242593,
+          "adaptive_xgb": 1406.3606171130373,
+          "raw_xgb": 1698.2123422607433,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-04-14 02:00:00+00:00",
+          "actual_at": "2026-10-14 04:00:00+00:00",
+          "actual": 1512.5,
+          "incumbent": 1428.5600752732057,
+          "no_change": 1354.5,
+          "linear": 1468.4472080900368,
+          "compound": 1477.221321281479,
+          "adaptive_xgb": 1369.312015054641,
+          "raw_xgb": 1650.7403010928228,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-04-24 22:00:00+00:00",
+          "actual_at": "2026-10-26 02:00:00+00:00",
+          "actual": 1529.0,
+          "incumbent": 1474.2618323423217,
+          "no_change": 1398.0,
+          "linear": 1484.638346493993,
+          "compound": 1493.2363375326815,
+          "adaptive_xgb": 1413.2523664684643,
+          "raw_xgb": 1703.0473293692862,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-05-08 01:00:00+00:00",
+          "actual_at": "2026-11-09 03:40:00+00:00",
+          "actual": 1545.0,
+          "incumbent": 1471.9963512984987,
+          "no_change": 1395.0,
+          "linear": 1453.3644372480787,
+          "compound": 1457.7398519143849,
+          "adaptive_xgb": 1410.3992702596997,
+          "raw_xgb": 1702.985405193995,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-05-20 02:00:00+00:00",
+          "actual_at": "2026-11-20 04:09:00+00:00",
+          "actual": 1564.5,
+          "incumbent": 1475.2603261442182,
+          "no_change": 1398.0,
+          "linear": 1433.4371346183518,
+          "compound": 1435.8973734546678,
+          "adaptive_xgb": 1413.4520652288436,
+          "raw_xgb": 1707.0413045768723,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-06-01 02:00:00+00:00",
+          "actual_at": "2026-12-01 02:09:00+00:00",
+          "actual": 1609.5,
+          "incumbent": 1486.001260943475,
+          "no_change": 1408.5,
+          "linear": 1425.1117415691128,
+          "compound": 1426.614521998637,
+          "adaptive_xgb": 1424.000252188695,
+          "raw_xgb": 1718.5050437739003,
+          "regime": "other"
+        },
+        {
+          "origin": "2026-06-12 22:00:00+00:00",
+          "actual_at": "2026-12-14 00:02:00+00:00",
+          "actual": 1629.25,
+          "incumbent": 1506.62223584707,
+          "no_change": 1428.5,
+          "linear": 1437.0248182219773,
+          "compound": 1438.2729685796285,
+          "adaptive_xgb": 1444.124447169414,
+          "raw_xgb": 1740.9889433882804,
+          "regime": "other"
+        }
+      ]
+    },
+    "1Y": {
+      "all": {
+        "incumbent": {
+          "n": 29,
+          "mae": 87.96838079685492,
+          "rmse": 104.3801536993606,
+          "bias": -61.33115347641431,
+          "edge_mae": 43.74082364935822,
+          "paired": {
+            "n": 29,
+            "mean_loss_gain": 0.0,
+            "bandwidth_days": 366.4583333333321,
+            "span_days": 364.04166666666424,
+            "nonoverlap_n": 1,
+            "nonoverlap_gain": 0.0,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        },
+        "no_change": {
+          "n": 29,
+          "mae": 245.12100114493535,
+          "rmse": 267.68100377473314,
+          "bias": -245.12100114493535,
+          "edge_mae": 153.06362915039062,
+          "paired": {
+            "n": 29,
+            "mean_loss_gain": -157.15262034808043,
+            "bandwidth_days": 366.4583333333321,
+            "span_days": 364.04166666666424,
+            "nonoverlap_n": 1,
+            "nonoverlap_gain": -245.57771686735964,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        },
+        "linear": {
+          "n": 29,
+          "mae": 184.22183288660867,
+          "rmse": 233.6935608959405,
+          "bias": 87.39000501386353,
+          "edge_mae": 389.57325175569395,
+          "paired": {
+            "n": 29,
+            "mean_loss_gain": -96.25345208975378,
+            "bandwidth_days": 366.4583333333321,
+            "span_days": 364.04166666666424,
+            "nonoverlap_n": 1,
+            "nonoverlap_gain": -27.11259646096846,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        },
+        "compound": {
+          "n": 29,
+          "mae": 271.8088654067383,
+          "rmse": 364.1778122423342,
+          "bias": 215.00204940923496,
+          "edge_mae": 644.0554030140697,
+          "paired": {
+            "n": 29,
+            "mean_loss_gain": -183.8404846098834,
+            "bandwidth_days": 366.4583333333321,
+            "span_days": 364.04166666666424,
+            "nonoverlap_n": 1,
+            "nonoverlap_gain": 31.252182036583463,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        },
+        "adaptive_xgb": {
+          "n": 29,
+          "mae": 146.64525155965947,
+          "rmse": 165.5142236369834,
+          "bias": 60.682859966882695,
+          "edge_mae": 124.2854335850277,
+          "paired": {
+            "n": 29,
+            "mean_loss_gain": -58.67687076280453,
+            "bandwidth_days": 366.4583333333321,
+            "span_days": 364.04166666666424,
+            "nonoverlap_n": 1,
+            "nonoverlap_gain": 109.26684939792108,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        },
+        "raw_xgb": {
+          "n": 29,
+          "mae": 980.1446499785383,
+          "rmse": 987.6588588919778,
+          "bias": 980.1446499785383,
+          "edge_mae": 782.2413282563805,
+          "paired": {
+            "n": 29,
+            "mean_loss_gain": -892.1762691816834,
+            "bandwidth_days": 366.4583333333321,
+            "span_days": 364.04166666666424,
+            "nonoverlap_n": 1,
+            "nonoverlap_gain": -1036.7624959830907,
+            "ci95": null,
+            "exploratory_only": true
+          }
+        }
+      },
+      "regimes": {
+        "fast_depreciation": {
+          "incumbent": {
+            "n": 23,
+            "mae": 87.87948008809255,
+            "rmse": 105.33871365334316,
+            "bias": -54.29341085797177,
+            "edge_mae": 79.10072867901494,
+            "paired": {
+              "n": 23,
+              "mean_loss_gain": 0.0,
+              "bandwidth_days": 366.4583333333321,
+              "span_days": 364.04166666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": 0.0,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "no_change": {
+            "n": 23,
+            "mae": 239.29367463485053,
+            "rmse": 265.14761439741255,
+            "bias": -239.29367463485053,
+            "edge_mae": 103.56362915039062,
+            "paired": {
+              "n": 23,
+              "mean_loss_gain": -151.41419454675798,
+              "bandwidth_days": 366.4583333333321,
+              "span_days": 364.04166666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": -245.57771686735964,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "linear": {
+            "n": 23,
+            "mae": 183.6020785370172,
+            "rmse": 234.43442196448316,
+            "bias": 93.09800925088648,
+            "edge_mae": 417.3337481463162,
+            "paired": {
+              "n": 23,
+              "mean_loss_gain": -95.72259844892466,
+              "bandwidth_days": 366.4583333333321,
+              "span_days": 364.04166666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": -27.11259646096846,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "compound": {
+            "n": 23,
+            "mae": 282.1619476890806,
+            "rmse": 364.5726193937841,
+            "bias": 222.83691764523203,
+            "edge_mae": 677.4210762722705,
+            "paired": {
+              "n": 23,
+              "mean_loss_gain": -194.28246760098804,
+              "bandwidth_days": 366.4583333333321,
+              "span_days": 364.04166666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": 31.252182036583463,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "adaptive_xgb": {
+            "n": 23,
+            "mae": 130.706852918907,
+            "rmse": 148.9820522497885,
+            "bias": 130.706852918907,
+            "edge_mae": 190.6184428112693,
+            "paired": {
+              "n": 23,
+              "mean_loss_gain": -42.82737283081446,
+              "bandwidth_days": 366.4583333333321,
+              "span_days": 364.04166666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": 109.26684939792108,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "raw_xgb": {
+            "n": 23,
+            "mae": 994.041417211008,
+            "rmse": 1001.7983811588001,
+            "bias": 994.041417211008,
+            "edge_mae": 877.0432773884758,
+            "paired": {
+              "n": 23,
+              "mean_loss_gain": -906.1619371229156,
+              "bandwidth_days": 366.4583333333321,
+              "span_days": 364.04166666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": -1036.7624959830907,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          }
+        },
+        "other": {
+          "incumbent": {
+            "n": 6,
+            "mae": 88.30916684711069,
+            "rmse": 100.62111478008194,
+            "bias": -88.30916684711069,
+            "edge_mae": 67.6551033807088,
+            "paired": {
+              "n": 6,
+              "mean_loss_gain": 0.0,
+              "bandwidth_days": 366.20833333333576,
+              "span_days": 276.16666666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": 0.0,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "no_change": {
+            "n": 6,
+            "mae": 267.45908610026044,
+            "rmse": 277.1779070677999,
+            "bias": -267.45908610026044,
+            "edge_mae": 235.37612915039062,
+            "paired": {
+              "n": 6,
+              "mean_loss_gain": -179.14991925314973,
+              "bandwidth_days": 366.20833333333576,
+              "span_days": 276.16666666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": -204.90246143954528,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "linear": {
+            "n": 6,
+            "mae": 186.597557893376,
+            "rmse": 230.8315666890123,
+            "bias": 65.50932210527549,
+            "edge_mae": 228.5728407492099,
+            "paired": {
+              "n": 6,
+              "mean_loss_gain": -98.28839104626532,
+              "bandwidth_days": 366.20833333333576,
+              "span_days": 276.16666666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": 24.35660565389253,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "compound": {
+            "n": 6,
+            "mae": 232.12204999109284,
+            "rmse": 362.6604031990389,
+            "bias": 184.9683878379128,
+            "edge_mae": 325.59303762350686,
+            "paired": {
+              "n": 6,
+              "mean_loss_gain": -143.81288314398216,
+              "bandwidth_days": 366.20833333333576,
+              "span_days": 276.16666666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": 82.88587172736356,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "adaptive_xgb": {
+            "n": 6,
+            "mae": 207.7424463492105,
+            "rmse": 217.54455291947164,
+            "bias": -207.7424463492105,
+            "edge_mae": 179.46912056049666,
+            "paired": {
+              "n": 6,
+              "mean_loss_gain": -119.43327950209982,
+              "bandwidth_days": 366.20833333333576,
+              "span_days": 276.16666666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": -136.60164095969685,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          },
+          "raw_xgb": {
+            "n": 6,
+            "mae": 926.873708920738,
+            "rmse": 931.4711218963686,
+            "bias": 926.873708920738,
+            "edge_mae": 882.7640426474885,
+            "paired": {
+              "n": 6,
+              "mean_loss_gain": -838.5645420736272,
+              "bandwidth_days": 366.20833333333576,
+              "span_days": 276.16666666666424,
+              "nonoverlap_n": 1,
+              "nonoverlap_gain": -905.9188710365138,
+              "ci95": null,
+              "exploratory_only": true
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "origin": "2024-12-13 22:00:00+00:00",
+          "actual_at": "2025-12-15 01:00:00+00:00",
+          "actual": 1440.5,
+          "incumbent": 1263.0777168673596,
+          "no_change": 1017.5,
+          "linear": 1235.9651204063912,
+          "compound": 1294.329898903943,
+          "adaptive_xgb": 1508.6554337347193,
+          "raw_xgb": 2654.684779115731,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2024-12-27 19:00:00+00:00",
+          "actual_at": "2025-12-29 02:00:00+00:00",
+          "actual": 1452.0,
+          "incumbent": 1266.0715618155011,
+          "no_change": 1028.5,
+          "linear": 1249.2200784833835,
+          "compound": 1308.6395570004504,
+          "adaptive_xgb": 1503.6431236310023,
+          "raw_xgb": 2612.310412103341,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-01-10 20:00:00+00:00",
+          "actual_at": "2026-01-12 01:00:00+00:00",
+          "actual": 1464.5,
+          "incumbent": 1265.2325272070057,
+          "no_change": 1036.5,
+          "linear": 1259.4679193771212,
+          "compound": 1319.0996178437626,
+          "adaptive_xgb": 1493.9650544140115,
+          "raw_xgb": 2561.383514713372,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-01-23 01:00:00+00:00",
+          "actual_at": "2026-01-23 04:00:00+00:00",
+          "actual": 1429.0,
+          "incumbent": 1270.410387199469,
+          "no_change": 1047.0,
+          "linear": 1272.4647268963715,
+          "compound": 1333.151125905507,
+          "adaptive_xgb": 1493.8207743989378,
+          "raw_xgb": 2536.402581329793,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-02-05 00:00:00+00:00",
+          "actual_at": "2026-02-05 01:00:00+00:00",
+          "actual": 1447.5,
+          "incumbent": 1270.2691891037261,
+          "no_change": 1053.5,
+          "linear": 1280.9462238061974,
+          "compound": 1341.3542746766618,
+          "adaptive_xgb": 1487.0383782074525,
+          "raw_xgb": 2498.627927358175,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-02-18 02:00:00+00:00",
+          "actual_at": "2026-02-18 03:00:00+00:00",
+          "actual": 1393.25,
+          "incumbent": 1269.4367547953966,
+          "no_change": 1059.25,
+          "linear": 1288.1124998427927,
+          "compound": 1347.9376801654169,
+          "adaptive_xgb": 1479.623509590793,
+          "raw_xgb": 2460.4950319693103,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-02-28 22:00:00+00:00",
+          "actual_at": "2026-03-02 01:00:00+00:00",
+          "actual": 1396.0,
+          "incumbent": 1268.4024614395453,
+          "no_change": 1063.5,
+          "linear": 1292.7590670934378,
+          "compound": 1351.2883331669088,
+          "adaptive_xgb": 1131.8008204798484,
+          "raw_xgb": 2429.5164095969685,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-03-14 20:00:00+00:00",
+          "actual_at": "2026-03-16 01:00:00+00:00",
+          "actual": 1396.5,
+          "incumbent": 1264.8629510006258,
+          "no_change": 1065.75,
+          "linear": 1294.4469485431457,
+          "compound": 1350.8515173805615,
+          "adaptive_xgb": 1132.1209836668752,
+          "raw_xgb": 2393.1696733375047,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-03-28 22:00:00+00:00",
+          "actual_at": "2026-03-30 02:00:00+00:00",
+          "actual": 1384.0,
+          "incumbent": 1263.3301477364007,
+          "no_change": 1070.5,
+          "linear": 1297.4906287149665,
+          "compound": 1352.0823635669246,
+          "adaptive_xgb": 1134.7767159121336,
+          "raw_xgb": 2356.034318242672,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-04-11 21:00:00+00:00",
+          "actual_at": "2026-04-13 02:00:00+00:00",
+          "actual": 1370.0,
+          "incumbent": 1261.9202134210793,
+          "no_change": 1074.0,
+          "linear": 1298.5386482841484,
+          "compound": 1350.8167994260648,
+          "adaptive_xgb": 1136.6400711403599,
+          "raw_xgb": 2326.801422807196,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-04-24 20:00:00+00:00",
+          "actual_at": "2026-04-24 20:00:00+00:00",
+          "actual": 1398.0,
+          "incumbent": 1374.84067543707,
+          "no_change": 1174.0,
+          "linear": 1411.1706643073157,
+          "compound": 1490.2782426160181,
+          "adaptive_xgb": 1575.6813508741402,
+          "raw_xgb": 2512.937836247134,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-05-08 00:00:00+00:00",
+          "actual_at": "2026-05-08 00:00:00+00:00",
+          "actual": 1395.0,
+          "incumbent": 1334.087017715712,
+          "no_change": 1143.0,
+          "linear": 1396.4469898985901,
+          "compound": 1469.0209266266606,
+          "adaptive_xgb": 1525.1740354314238,
+          "raw_xgb": 2416.91345143808,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-05-22 02:00:00+00:00",
+          "actual_at": "2026-05-22 02:00:00+00:00",
+          "actual": 1389.5,
+          "incumbent": 1332.8203539561339,
+          "no_change": 1146.0,
+          "linear": 1403.0317638161457,
+          "compound": 1474.8950348660414,
+          "adaptive_xgb": 1519.6407079122678,
+          "raw_xgb": 2391.469026374226,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-06-04 23:00:00+00:00",
+          "actual_at": "2026-06-05 00:00:00+00:00",
+          "actual": 1436.5,
+          "incumbent": 1373.3557849490915,
+          "no_change": 1185.0,
+          "linear": 1450.327411886622,
+          "compound": 1533.1249611291285,
+          "adaptive_xgb": 1561.711569898183,
+          "raw_xgb": 2440.7052329939434,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-06-17 02:00:00+00:00",
+          "actual_at": "2026-06-17 03:00:00+00:00",
+          "actual": 1436.5,
+          "incumbent": 1366.621306082085,
+          "no_change": 1182.0,
+          "linear": 1457.3733017213854,
+          "compound": 1539.5501409445076,
+          "adaptive_xgb": 1551.2426121641702,
+          "raw_xgb": 2412.8087072139006,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-07-01 02:00:00+00:00",
+          "actual_at": "2026-07-01 02:00:00+00:00",
+          "actual": 1483.5,
+          "incumbent": 1384.2913193666438,
+          "no_change": 1203.0,
+          "linear": 1483.2766343972391,
+          "compound": 1570.5293841645473,
+          "adaptive_xgb": 1565.5826387332877,
+          "raw_xgb": 2411.608795777626,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-07-14 01:00:00+00:00",
+          "actual_at": "2026-07-14 03:00:00+00:00",
+          "actual": 1482.0,
+          "incumbent": 1437.8567387256721,
+          "no_change": 1260.0,
+          "linear": 1559.8021098735685,
+          "compound": 1668.5534862492445,
+          "adaptive_xgb": 1615.7134774513443,
+          "raw_xgb": 2445.711591504481,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-07-25 18:00:00+00:00",
+          "actual_at": "2026-07-27 01:00:00+00:00",
+          "actual": 1496.0,
+          "incumbent": 1451.6398851775498,
+          "no_change": 1279.5,
+          "linear": 1600.5689112739644,
+          "compound": 1720.7610907405444,
+          "adaptive_xgb": 1623.7797703550996,
+          "raw_xgb": 2427.0992345169984,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-08-08 16:00:00+00:00",
+          "actual_at": "2026-08-10 03:00:00+00:00",
+          "actual": 1498.5,
+          "incumbent": 1496.2795574255424,
+          "no_change": 1324.0,
+          "linear": 1677.2193614529888,
+          "compound": 1822.8892968048926,
+          "adaptive_xgb": 1668.5591148510848,
+          "raw_xgb": 2472.5303828369492,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-08-20 18:00:00+00:00",
+          "actual_at": "2026-08-20 18:00:00+00:00",
+          "actual": 1497.0,
+          "incumbent": 1463.15536606112,
+          "no_change": 1300.0,
+          "linear": 1673.8095174840034,
+          "compound": 1815.9299077615992,
+          "adaptive_xgb": 1626.31073212224,
+          "raw_xgb": 2387.702440407467,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-09-03 02:00:00+00:00",
+          "actual_at": "2026-09-03 02:00:00+00:00",
+          "actual": 1510.5,
+          "incumbent": 1522.0328626362675,
+          "no_change": 1358.0,
+          "linear": 1757.091855800367,
+          "compound": 1930.7905073937745,
+          "adaptive_xgb": 1686.0657252725352,
+          "raw_xgb": 2451.5524175751175,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-09-16 01:00:00+00:00",
+          "actual_at": "2026-09-16 02:00:00+00:00",
+          "actual": 1506.0,
+          "incumbent": 1635.4506624912128,
+          "no_change": 1465.0,
+          "linear": 1902.2744603674678,
+          "compound": 2138.9903932305424,
+          "adaptive_xgb": 1805.9013249824259,
+          "raw_xgb": 2601.3377499414196,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-09-29 02:00:00+00:00",
+          "actual_at": "2026-09-29 02:00:00+00:00",
+          "actual": 1524.5,
+          "incumbent": 1480.4622559323327,
+          "no_change": 1329.0,
+          "linear": 1793.5996690932088,
+          "compound": 1975.9892737280118,
+          "adaptive_xgb": 1631.9245118646652,
+          "raw_xgb": 2338.7483728822176,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-10-10 22:00:00+00:00",
+          "actual_at": "2026-10-12 03:00:00+00:00",
+          "actual": 1516.5,
+          "incumbent": 1578.1730174647298,
+          "no_change": 1421.4954833984375,
+          "linear": 1911.3795715656372,
+          "compound": 2148.792422366379,
+          "adaptive_xgb": 1734.850551531022,
+          "raw_xgb": 2466.012377173719,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-10-23 01:00:00+00:00",
+          "actual_at": "2026-10-23 01:00:00+00:00",
+          "actual": 1527.0,
+          "incumbent": 1648.6373773342123,
+          "no_change": 1488.0,
+          "linear": 1999.4830539928064,
+          "compound": 2279.441584153441,
+          "adaptive_xgb": 1809.2747546684245,
+          "raw_xgb": 2558.9158488947483,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-11-04 21:00:00+00:00",
+          "actual_at": "2026-11-05 01:15:00+00:00",
+          "actual": 1547.0,
+          "incumbent": 1608.9458762199665,
+          "no_change": 1455.5,
+          "linear": 1990.397967393471,
+          "compound": 2261.839243784109,
+          "adaptive_xgb": 1762.391752439933,
+          "raw_xgb": 2478.47250813311,
+          "regime": "fast_depreciation"
+        },
+        {
+          "origin": "2025-11-18 02:00:00+00:00",
+          "actual_at": "2026-11-18 02:00:00+00:00",
+          "actual": 1552.0,
+          "incumbent": 1527.9683630623945,
+          "no_change": 1385.0,
+          "linear": 1926.645622968544,
+          "compound": 2157.315586652705,
+          "adaptive_xgb": 1432.656121020798,
+          "raw_xgb": 2338.1224204159626,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-12-02 02:00:00+00:00",
+          "actual_at": "2026-12-02 02:00:00+00:00",
+          "actual": 1616.25,
+          "incumbent": 1598.4108622572903,
+          "no_change": 1451.2454833984375,
+          "linear": 1997.9250170274104,
+          "compound": 2262.205726834312,
+          "adaptive_xgb": 1500.3006096847218,
+          "raw_xgb": 2432.3480091241236,
+          "regime": "other"
+        },
+        {
+          "origin": "2025-12-12 23:00:00+00:00",
+          "actual_at": "2026-12-14 00:02:00+00:00",
+          "actual": 1629.25,
+          "incumbent": 1558.1033563028489,
+          "no_change": 1440.5,
+          "linear": 1987.8243996333504,
+          "compound": 2239.361054785153,
+          "adaptive_xgb": 1675.7067126056977,
+          "raw_xgb": 2224.522375352326,
+          "regime": "fast_depreciation"
+        }
+      ]
+    }
+  }
+}

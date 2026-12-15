@@ -1,0 +1,10 @@
+{
+  "hypothesis": "At a 6M horizon, incorporating a lightweight gradient boosting residual correction over a robust drift baseline mitigates systematic linear underprediction in FX returns.",
+  "cycle": 0,
+  "data_sha256": "94b01a86cd5a5b7774dd1b924a4474d1b0f550d88b72c5d3f341be61a52363f8",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_49481069411_0.py"
+}

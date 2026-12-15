@@ -71,6 +71,11 @@
       "method": "agent_plugin",
       "sha256": "e9c47fcda6bfb5ea182caac8c3aa4379cc7d47fa10e4f25818433a3b55725bb7",
       "horizon": "6M"
+    },
+    {
+      "method": "agent_plugin",
+      "sha256": "73e227ac66d565cf2a79040ab14a9dbdf1bbbe35e50710676a35239714c92eaa",
+      "horizon": "6M"
     }
   ],
   "1Y": [
