@@ -1570,7 +1570,11 @@
         "months": 48
       },
       "data_sha256": "abece1bdaf8c48b7b4f6fb4479245b476d80e5666859ab255e164c6a0367b196",
-      "status": "pending"
+      "status": "scored",
+      "actual": 1629.25,
+      "actual_at": "2026-12-14T00:02:00+00:00",
+      "received_at": "2026-12-15T06:49:32+00:00",
+      "scored_at": "2026-12-15T15:08:58.028036+00:00"
     },
     {
       "horizon": "7D",
