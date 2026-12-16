@@ -1,111 +1,169 @@
 name: FX agents
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'agents/**'
-      - 'usd_ars_dashboard.py'
-      - '.github/workflows/fx-agents.yml'
   pull_request:
     paths:
       - 'agents/**'
       - 'usd_ars_dashboard.py'
+      - 'fx_model.py'
+      - 'model_engine.py'
+      - 'prospective.py'
+      - 'test_prospective.py'
+      - 'nominate_challengers.py'
+      - 'publish_champions.py'
+      - 'requirements*.txt'
       - '.github/workflows/fx-agents.yml'
+      - '.github/workflows/refresh-fx.yml'
   schedule:
     - cron: '45 21 * * 1-5'
 concurrency:
   group: fx-publication-${{ github.ref }}
   cancel-in-progress: false
 permissions:
-  contents: write
-  actions: read
+  contents: read
 jobs:
-  agents:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-training.txt
+      - run: python -m compileall -q agents usd_ars_dashboard.py
+      - run: python -m unittest agents.test_scientific_metrics agents.test_llm_outage test_prospective
+  production:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: checks
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      LOG_MLFLOW: '0'
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Gemini generation preflight
-        if: github.event_name != 'pull_request'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -m agents.llm_orchestrator --preflight
       - run: pip install -r requirements-training.txt
-        if: github.event_name != 'pull_request'
       - uses: actions/cache@v4
-        if: github.event_name != 'pull_request'
         with:
-          path: |
-            usd_ars.sqlite
-            research/champion_registry.json
-            research/lab_history.json
-          key: fx-agents-v1-${{ github.run_id }}
-          restore-keys: fx-agents-v1-
-      - run: python -m compileall -q agents usd_ars_dashboard.py
-      - run: python -m unittest agents.test_scientific_metrics
-      - run: python -m agents.data_agent
-        if: github.event_name != 'pull_request'
-      - name: Restore previous attempt checkpoint
-        if: github.event_name != 'pull_request' && github.run_attempt > 1
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          previous=$((GITHUB_RUN_ATTEMPT-1))
-          gh run download "$GITHUB_RUN_ID" -n "fx-agent-reports-$previous" -D research/recovery
-      - name: LLM research and validation
-        if: github.event_name != 'pull_request'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "::error::GEMINI_API_KEY is missing"
-            exit 1
-          else
-            python -m agents.llm_orchestrator
-          fi
+          path: usd_ars.sqlite
+          key: fx-research-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: fx-research-v1-
+      - name: Refresh and validate quote archive
+        run: python -m agents.data_agent
       - name: Fixed scientific protocol
-        if: github.event_name != 'pull_request'
         run: python -m agents.fixed_protocol
-      - name: Independent nomination and publication
-        if: github.event_name != 'pull_request'
+      - name: Independent nomination and production publication
         run: |
           python -m unittest test_prospective
           python nominate_challengers.py
           python publish_champions.py
+          python -m agents.boundary_diagnostics
       - uses: actions/upload-artifact@v4
-        if: github.event_name != 'pull_request'
         with:
           name: fx-publication-bundle-${{ github.run_attempt }}
           path: |
-            research/
-            !research/recovery/**
+            research/data_health.json
+            research/fixed_protocol.json
+            research/boundary_diagnostics.json
+            research/challenger_nominations.json
             snapshot/
             approved_champions.json
-      - name: Publish research reports
-        if: github.event_name != 'pull_request'
+          if-no-files-found: error
+      - name: Commit production snapshot before optional research
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/*.json
-          if [ -d research/models ]; then git add research/models; fi
-          git add approved_champions.json snapshot/
+          git add research/data_health.json research/fixed_protocol.json research/boundary_diagnostics.json research/challenger_nominations.json approved_champions.json snapshot/
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish deterministic FX research and production snapshot"
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::Concurrent repository changes; refusing to overwrite newer results"
+              exit 1
+            fi
+            git push origin HEAD:main
+          fi
+          git rev-parse HEAD > production-revision.txt
+      - name: Preserve exact research input
+        uses: actions/upload-artifact@v4
+        with:
+          name: fx-production-input
+          overwrite: true
+          path: |
+            usd_ars.sqlite
+            production-revision.txt
+          if-no-files-found: error
+  llm:
+    name: Optional Gemini research
+    needs: production
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LOG_MLFLOW: '0'
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: fx-production-input
+      - name: Pin production revision and archive
+        run: |
+          git checkout --detach "$(cat production-revision.txt)"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-training.txt
+      - name: Restore previous attempt checkpoint
+        if: github.run_attempt > 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Find the most recent available checkpoint for this run.
+          for ((previous=GITHUB_RUN_ATTEMPT-1; previous>=1; previous--)); do
+            if gh run download "$GITHUB_RUN_ID" -n "fx-agent-reports-$previous" -D research/recovery; then
+              break
+            fi
+          done
+      - name: LLM research and methodological review
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m agents.llm_orchestrator
+      - name: Publish exploratory research only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/llm_latest.json research/llm_checkpoint.json
+          for path in research/lab_history.json research/candidate_models.json research/open_*.json research/models; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publish FX agent research"
-          git fetch origin "${GITHUB_REF_NAME}"
-          if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+          git commit -m "Publish optional FX research (no production changes)"
+          git fetch origin main
+          if ! git rebase origin/main; then
             git rebase --abort
             echo "::error::Concurrent repository changes; refusing to overwrite newer results"
             exit 1
           fi
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git push origin HEAD:main
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -113,3 +171,4 @@ jobs:
           path: |
             research/
             !research/recovery/**
+          if-no-files-found: warn

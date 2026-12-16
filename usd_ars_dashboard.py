@@ -275,7 +275,11 @@ def ai_lab():
         return
     stamp=pd.Timestamp(report["timestamp"])
     st.caption(f"Research run: {stamp.tz_convert(TZ):%d %b %Y %H:%M ART} · {report.get('model')}")
-    st.caption(f"Market data: {novel.get('as_of','Not recorded')} · historical research, not live quotes")
+    st.caption(f"LLM input quote: {report.get('quote_at') or 'Not recorded'}")
+    if report.get("status")=="deferred_provider_outage":
+        st.warning("Gemini temporarily unavailable. Production publication is independent; completed exploratory cycles are retained.")
+        st.caption(report.get("reason") or "Provider outage")
+    st.caption(f"Historical experiment data: {novel.get('as_of','Not recorded')} · not the current LLM run or live quotes")
     if pd.Timestamp.now(tz="UTC")-stamp>pd.Timedelta(hours=24):
         st.warning("Research results are more than 24 hours old.")
     messages=report.get("messages",[])
@@ -284,11 +288,11 @@ def ai_lab():
     a.metric("Agents executed",f"{len(roles)}/5")
     b.metric("Research status",report.get("status","unknown"))
     for m in reversed(messages):
-        if m.get("role")=="publication_manager":
+        if m.get("role")=="publication_manager" and "response" in m:
             st.subheader("Latest conclusions")
             st.write(m["response"].get("summary",""))
             break
-    st.subheader("Latest experiment")
+    st.subheader("Historical experiment (separate from current LLM run)")
     st.write(novel.get("spec",{}))
     table=pd.DataFrame.from_dict(novel.get("horizons",{}),orient="index").reindex(HORIZONS)
     if {"incumbent_mae","challenger_mae"}.issubset(table.columns):

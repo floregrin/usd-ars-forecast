@@ -1,9 +1,6 @@
 name: Refresh FX forecasts
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['approved_champions.json', 'publish_champions.py', 'prospective.py', 'nominate_challengers.py', 'test_prospective.py', '.github/workflows/refresh-fx.yml']
   schedule:
     - cron: '30 20 * * 1-5'
 permissions:
@@ -13,6 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
