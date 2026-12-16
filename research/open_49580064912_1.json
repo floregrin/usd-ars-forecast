@@ -1,0 +1,10 @@
+{
+  "hypothesis": "The previous heuristic fallback failed because it lacked a data-driven residual correction mechanism. By implementing a lightweight decision-tree regressor from scratch using pure Python (standard library only) to model rolling volatility and momentum residual errors over a base linear trend, and blending it with a regime-conditioned shrinkage anchor towards a zero-drift random walk during high-volatility regimes, we can correct the negative bias and improve out-of-sample accuracy on 6M and 1Y horizons.",
+  "cycle": 1,
+  "data_sha256": "7cd89b9e5247b8dfd4f4be09f1a7d96021e4247e4e60922a5f0eb68900d17a88",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_49580064912_1.py"
+}
