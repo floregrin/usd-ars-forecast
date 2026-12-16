@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Applying a strictly regularized Ridge regression blending mechanism directly on exponential moving average trend features and rolling volatility scaling factors without complex tree-based residuals eliminates out-of-sample error inflation and improves directional bias at 6M and 1Y horizons.",
+  "cycle": 1,
+  "data_sha256": "86bf2cc9bf61716322e6436ebf856ff0e15cb563c7fec28ece0c5fb5d98a3d4b",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_49765957999_1.py"
+}
