@@ -66,7 +66,11 @@
         "months": 48
       },
       "data_sha256": "ff0c2f1818a2b49578e5e021e3bda776e3321a717afbafb9cf991ec736c053b1",
-      "status": "pending"
+      "status": "scored",
+      "actual": 1628.0,
+      "actual_at": "2026-12-14T22:19:00+00:00",
+      "received_at": "2026-12-15T06:49:32+00:00",
+      "scored_at": "2026-12-17T01:37:48.908410+00:00"
     },
     {
       "horizon": "1M",
