@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Implementing a syntax-error-free ridge regression model with time trend drift, exponential momentum, and rolling volatility scaling avoids previous execution failures and achieves robust out-of-sample forecasting across 6M and 1Y horizons by stabilizing weight updates against structural regime shifts.",
+  "cycle": 2,
+  "data_sha256": "36b46770faf8301feb7b8b8b2820c243780a7cf46e568f98a25eeca8f43ba092",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_49954872312_2.py"
+}

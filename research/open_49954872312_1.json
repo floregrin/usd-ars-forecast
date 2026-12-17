@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Transitioning from unregularized linear drift models to an adaptive trend-plus-momentum ridge regression model with volatility scaling across 6M and 1Y horizons mitigates severe underprediction bias by capturing both structural equilibrium drift and intermediate price momentum during regime shifts.",
+  "cycle": 1,
+  "data_sha256": "36b46770faf8301feb7b8b8b2820c243780a7cf46e568f98a25eeca8f43ba092",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_49954872312_1.py"
+}
