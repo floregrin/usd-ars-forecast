@@ -1,0 +1,10 @@
+{
+  "hypothesis": "At the 1Y horizon, combining a conservative, bounded linear drift correction with a robust multi-scale exponential smoothing baseline prevents the extreme edge MAE degradation observed in previous exploratory runs while achieving a positive MAE gain over the unconditioned random walk and baseline models.",
+  "cycle": 1,
+  "data_sha256": "26eb9724042fd2b78d175eebeb6fa71b1c3b82e4622e6e1dde117c07faddf69e",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_50197331769_1.py"
+}
