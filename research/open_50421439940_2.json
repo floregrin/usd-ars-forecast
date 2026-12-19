@@ -1,0 +1,10 @@
+{
+  "hypothesis": "At the 6M horizon, incorporating a robust linear drift estimator with an explicit shrinkage penalty towards zero drift will stabilize out-of-sample performance, correcting both negative bias and instability of unconstrained trend models, achieving at least a 5% reduction in MAE.",
+  "cycle": 2,
+  "data_sha256": "d8a8b366d9940f1469b7c158dff1e0dccf1033fecca408b547059ffc1cb4992b",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_50421439940_2.py"
+}

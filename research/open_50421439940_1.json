@@ -1,0 +1,10 @@
+{
+  "hypothesis": "At the 6M horizon, using an extremely conservative exponential moving average (EMA) baseline anchored near the latest known price with a very small fractional drift correction will eliminate both the extreme positive bias overshoot from cycle 0 and the persistent negative bias of the incumbent, achieving at least a 5% reduction in MAE.",
+  "cycle": 1,
+  "data_sha256": "d8a8b366d9940f1469b7c158dff1e0dccf1033fecca408b547059ffc1cb4992b",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_50421439940_1.py"
+}
