@@ -72,24 +72,65 @@ CYCLES = []
 FINGERPRINT = None
 QUOTE_AT = None
 MAX_INPUT_BYTES = 24000
+def cycle_summary(item):
+    """Keep the original hypothesis and measured outcomes, not duplicated prose or code."""
+    plan=item.get("plan") or {}
+    return {"cycle":item.get("cycle"),"hypothesis":str(plan.get("hypothesis",""))[:400],
+            "primary_test":plan.get("primary_test"),"status":item.get("result",{}).get("status"),
+            "validation_status":item.get("validation_status"),
+            "methodology_consistent":item.get("validation",{}).get("methodology_consistent"),
+            "verified_evidence":item.get("verified_evidence",{}),
+            "hypothesis_outcome":item.get("hypothesis_outcome")}
+
+def bounded_payload(role, context, prompt):
+    """Bound optional historical context without silently shortening review evidence/code."""
+    payload=compact(context)
+    if role=="quantitative_researcher":
+        payload["prior_cycles"]=[cycle_summary(x) for x in context.get("prior_cycles",[])]
+    if role=="model_validator":
+        # The reviewer must see the exact code and objective evidence, including deviations.
+        for key in ("source_code","verified_evidence","hypothesis_outcome","deviations","methodology"):
+            if key in context:payload[key]=context[key]
+        if len(payload.get("source_code","").encode())>16000:
+            raise RuntimeError("Source exceeds peer review context budget")
+    # Reserve space for the JSON repair instruction and count the actual serialized payload.
+    def size():return len(json.dumps(payload,default=str).encode())+len(prompt.encode())
+    limit=MAX_INPUT_BYTES-256
+    dropped=[]
+    if role=="model_validator":
+        optional=("memory","reports")
+    elif role=="quantitative_researcher":
+        optional=("memory","reports","previous","feedback")
+    elif role=="research_developer":
+        optional=("memory","reports","previous","feedback")
+    else:
+        optional=("memory","reports")
+    for key in optional:
+        if size()<=limit:break
+        if key in payload:
+            payload.pop(key)
+            dropped.append(key)
+    if role=="quantitative_researcher" and size()>limit:
+        # Boundary aggregates and verified numerical prior-cycle evidence remain available.
+        # Remove duplicated agent narrative, not the deterministic archive quality gate.
+        if isinstance(payload.get("data"),dict):
+            payload["data"].pop("review",None)
+        # Keep primary outcomes; explicitly mark omission of older per-horizon detail.
+        for item in payload.get("prior_cycles",[])[:-1]:
+            if size()<=limit:break
+            item.pop("verified_evidence",None)
+            item["older_evidence_omitted"]=True
+    if size()>limit:
+        raise RuntimeError("Required research input exceeds bounded context budget")
+    if dropped:LOG.append({"role":role,"status":"context_compacted","omitted":dropped,"input_bytes":size()})
+    return payload
+
 def ask(role, context):
     global CALLS, REPAIR_CALLS
     if CALLS >= MAX_CALLS: raise RuntimeError("Daily research call budget reached")
-    CALLS += 1
     prompt = Path("agents/prompts", role + ".md").read_text()
-    payload = compact(context)
-    if role == "model_validator" and "source_code" in context:
-        payload["source_code"] = context["source_code"]
-        if len(payload["source_code"].encode()) > 16000:
-            raise RuntimeError("Source exceeds peer review context budget")
-    while len(json.dumps(payload, default=str).encode()) + len(prompt.encode()) > MAX_INPUT_BYTES:
-        if isinstance(payload,dict) and payload.get("memory"):
-            payload.pop("memory")
-        elif isinstance(payload,dict) and payload.get("reports"):
-            reports_payload=payload["reports"]
-            if isinstance(reports_payload,dict) and len(reports_payload)>1: reports_payload.pop(next(iter(reports_payload)))
-            else: payload.pop("reports")
-        else: raise RuntimeError("Research input exceeds bounded context budget")
+    payload = bounded_payload(role,context,prompt)
+    CALLS += 1
     body = {"systemInstruction":{"parts":[{"text":prompt}]},
             "contents":[{"parts":[{"text":json.dumps(payload, default=str)}]}],
             "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":8192 if role=="research_developer" else 2048}}
@@ -157,6 +198,22 @@ def validate_cycle(item):
     checkpoint()
     return feedback
 
+def fixed_summary():
+    """Send concise measured outcomes, not full backtest rows, to the scientist."""
+    report=json.loads((ROOT/"fixed_protocol.json").read_text())
+    out={"protocol":report.get("protocol"),"evidence":report.get("evidence"),
+         "quote_at":report.get("quote_at"),"horizons":{}}
+    for h,v in report.get("horizons",{}).items():
+        metrics=v.get("all",{})
+        keys=("n","mae","rmse","bias","edge_mae","underprediction_fraction")
+        out["horizons"][h]={"all":{k:{m:x[m] for m in keys if m in x}
+            for k,x in metrics.items() if not k.startswith("weight_")},
+            "weight_mae":{k:x.get("mae") for k,x in metrics.items() if k.startswith("weight_")},
+            "calibration_coverage":v.get("calibration_coverage"),
+            "matured_only":{k:{m:x[m] for m in keys if m in x}
+                for k,x in v.get("matured_only",{}).items() if k in ("incumbent","bias_corrected","causal_weight")}}
+    return out
+
 def run():
     global FINGERPRINT, QUOTE_AT
     ROOT.mkdir(exist_ok=True)
@@ -195,7 +252,7 @@ def run():
             validate_cycle(CYCLES[-1])
         feedback=CYCLES[-1]['validation']; previous=CYCLES[-1]['result']
     for cycle in range(len(CYCLES),3):
-        plan=ask("quantitative_researcher",{"data":data,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text()),"feedback":feedback,"previous":previous,"prior_cycles":[{k:v for k,v in x.items() if k!="source_code"} for x in cycle_results],"memory":memory_context()})
+        plan=ask("quantitative_researcher",{"data":data,"boundary":json.loads((ROOT/"boundary_diagnostics.json").read_text()),"fixed_protocol":fixed_summary(),"feedback":feedback,"previous":previous,"prior_cycles":[{k:v for k,v in x.items() if k!="source_code"} for x in cycle_results],"memory":memory_context()})
         spec=ask("research_developer",{"plan":plan,"feedback":feedback,"previous":previous})
         try: result=open_run(spec,cycle)
         except (ValueError, KeyError) as e: result={"status":"failed","error":type(e).__name__}
@@ -252,11 +309,14 @@ def main():
         reason=str(exc)
         LOG.append({"status":status,"reason":reason})
         print("::warning::"+reason+"; optional research deferred; production unaffected",flush=True)
+    except Exception as exc:
+        reason=type(exc).__name__
+        raise
     finally:
         ROOT.mkdir(exist_ok=True)
         if "--preflight" not in sys.argv:
             checkpoint()
-        (ROOT/("llm_preflight.json" if "--preflight" in sys.argv else "llm_latest.json")).write_text(json.dumps({"status":status,"model":MODEL,"timestamp":datetime.now(timezone.utc).isoformat(),"run_id":os.getenv("GITHUB_RUN_ID"),"fingerprint":FINGERPRINT,"reason":reason,"quote_at":QUOTE_AT,"completed_cycles":sum(c.get("validation_status")=="completed" for c in CYCLES),"messages":LOG,"cycles":CYCLES},indent=2))
+        (ROOT/("llm_preflight.json" if "--preflight" in sys.argv else "llm_latest.json")).write_text(json.dumps({"status":status,"model":MODEL,"timestamp":datetime.now(timezone.utc).isoformat(),"run_id":os.getenv("GITHUB_RUN_ID"),"run_attempt":os.getenv("GITHUB_RUN_ATTEMPT","1"),"fingerprint":FINGERPRINT,"reason":reason,"quote_at":QUOTE_AT,"completed_cycles":sum(c.get("validation_status")=="completed" for c in CYCLES),"messages":LOG,"cycles":CYCLES},indent=2))
 
 
 if __name__=="__main__":
