@@ -33,8 +33,8 @@
         "xgb_weight": 0.5
       },
       "incumbent_mae": 2.827754984676642,
-      "challenger_mae": 2.8871267682340407,
-      "improvement_pct": -2.0996084837310525,
+      "challenger_mae": 2.8871267682340487,
+      "improvement_pct": -2.099608483731341,
       "selection_n": 105,
       "holdout_n": 58
     },
@@ -104,8 +104,8 @@
         },
         "xgb_weight": 0.22
       },
-      "incumbent_mae": 16.879635633561026,
-      "challenger_mae": 16.879635633561026,
+      "incumbent_mae": 16.87963563356103,
+      "challenger_mae": 16.87963563356103,
       "improvement_pct": 0.0,
       "selection_n": 105,
       "holdout_n": 58
