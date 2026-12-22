@@ -100,5 +100,28 @@ class OutageTests(unittest.TestCase):
             register.assert_called_once()
             self.assertEqual(llm.CYCLES[0]["validation_status"],"completed")
 
+    def test_third_cycle_context_compacts_duplicate_history(self):
+        bulky={"description":"é"*800,"details":["x"*800]*12}
+        prior=[{"cycle":i,"plan":{"hypothesis":"test","primary_test":{"horizon":"6M","min_mae_gain":0.05}},
+                "validation":{"methodology_consistent":True,"prose":bulky},"result":{"status":"completed"},
+                "verified_evidence":{"6M":{"n":24,"mae_gain":0.12}}} for i in range(2)]
+        context={"data":{"deterministic_gate":"passed"},"boundary":{"6M":{"bias":-50}},
+                 "feedback":bulky,"previous":bulky,"prior_cycles":prior,"memory":{"recent_runs":[bulky]*5}}
+        payload=llm.bounded_payload("quantitative_researcher",context,"prompt")
+        self.assertLess(len(json.dumps(payload).encode())+6,llm.MAX_INPUT_BYTES)
+        self.assertEqual(payload["prior_cycles"][1]["verified_evidence"]["6M"]["mae_gain"],0.12)
+        self.assertEqual(payload["boundary"]["6M"]["bias"],-50)
+        self.assertEqual(payload["data"]["deterministic_gate"],"passed")
+
+    def test_validator_preserves_full_code_and_evidence(self):
+        source="# "+"x"*12000
+        evidence={"6M":{"n":24,"mae_gain":0.1,"ci95":None}}
+        raw={"source_code":source,"verified_evidence":evidence,"deviations":["constraint"],
+             "methodology":"method","hypothesis_outcome":"exploratory_threshold_met"}
+        payload=llm.bounded_payload("model_validator",raw,"prompt")
+        for key in raw:self.assertEqual(payload[key],raw[key])
+        with self.assertRaisesRegex(RuntimeError,"Source exceeds"):
+            llm.bounded_payload("model_validator",{**raw,"source_code":"x"*16001},"prompt")
+
 if __name__=="__main__":
     unittest.main()
