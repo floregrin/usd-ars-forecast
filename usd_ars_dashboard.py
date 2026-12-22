@@ -266,52 +266,81 @@ def research_report(name):
 
 def ai_lab():
     st.header("AI Research Lab")
+    st.subheader("Deterministic long-horizon experiments")
+    try:
+        fixed=research_report("fixed_protocol.json")
+        st.caption(f"Protocol {fixed.get('protocol')} · quote {fixed.get('quote_at')} · retrospective exploratory evidence")
+        h=st.select_slider("Long-horizon research",["6M","1Y"],key="fixed_horizon")
+        result=fixed.get("horizons",{}).get(h,{})
+        scope=st.radio("Evaluation sample",["All matched origins","Origins with matured calibration data"],horizontal=True)
+        metrics=result.get("all" if scope=="All matched origins" else "matured_only",{})
+        coverage=result.get("calibration_coverage")
+        if coverage:
+            st.caption(f"Calibration eligible at {coverage['eligible']}/{coverage['total']} origins. Earlier matched target timestamps are a retrospective proxy for availability, not first-seen proof.")
+        if metrics:
+            table=pd.DataFrame.from_dict(metrics,orient="index")
+            table["nonoverlap_n"]=[m.get("paired",{}).get("nonoverlap_n") for m in metrics.values()]
+            cols=[c for c in ("n","mae","rmse","bias","edge_mae","underprediction_fraction","nonoverlap_n") if c in table]
+            st.dataframe(table[cols].round(3),use_container_width=True)
+            st.caption("Weight grid is exploratory sensitivity only. Negative bias = underprediction.")
+        else:
+            st.info("No matched observations for this evaluation sample.")
+    except Exception:
+        st.warning("Deterministic research report temporarily unavailable.")
+    st.subheader("Optional LLM research")
     try:
         report=research_report("llm_latest.json")
-        health=research_report("data_health.json")
-        novel=research_report("novel_latest.json")
     except Exception:
-        st.warning("Research reports temporarily unavailable. Retry shortly.")
-        return
-    stamp=pd.Timestamp(report["timestamp"])
-    st.caption(f"Research run: {stamp.tz_convert(TZ):%d %b %Y %H:%M ART} · {report.get('model')}")
-    st.caption(f"LLM input quote: {report.get('quote_at') or 'Not recorded'}")
-    if report.get("status")=="deferred_provider_outage":
-        st.warning("Gemini temporarily unavailable. Production publication is independent; completed exploratory cycles are retained.")
-        st.caption(report.get("reason") or "Provider outage")
-    st.caption(f"Historical experiment data: {novel.get('as_of','Not recorded')} · not the current LLM run or live quotes")
-    if pd.Timestamp.now(tz="UTC")-stamp>pd.Timedelta(hours=24):
-        st.warning("Research results are more than 24 hours old.")
-    messages=report.get("messages",[])
-    roles={m["role"] for m in messages if "role" in m}
-    a,b=st.columns(2)
-    a.metric("Agents executed",f"{len(roles)}/5")
-    b.metric("Research status",report.get("status","unknown"))
-    for m in reversed(messages):
-        if m.get("role")=="publication_manager" and "response" in m:
-            st.subheader("Latest conclusions")
-            st.write(m["response"].get("summary",""))
-            break
-    st.subheader("Historical experiment (separate from current LLM run)")
-    st.write(novel.get("spec",{}))
-    table=pd.DataFrame.from_dict(novel.get("horizons",{}),orient="index").reindex(HORIZONS)
-    if {"incumbent_mae","challenger_mae"}.issubset(table.columns):
-        h=st.select_slider("Research horizon",HORIZONS,key="lab_horizon")
-        st.bar_chart(table.loc[[h],["incumbent_mae","challenger_mae"]].T)
-        st.caption(f"Matched observations: {table.loc[h,'n']} · MAE in ARS/USD")
-    st.subheader("Agent activity")
-    for m in messages:
-        with st.expander(m.get("role",m.get("tool","Research step")).replace("_"," ").title()):
-            st.write(m.get("response",m))
-    with st.expander("Data quality"):
-        st.json(health)
+        st.warning("Published LLM research report temporarily unavailable.")
+        report={}
+    try:
+        status=research_report("llm_status.json")
+        if report and pd.Timestamp(report["timestamp"])>pd.Timestamp(status["timestamp"]):
+            status=report
+    except Exception:
+        status=report
+    if status:
+        stamp=pd.Timestamp(status["timestamp"])
+        st.caption(f"Latest reported attempt: {stamp.tz_convert(TZ):%d %b %Y %H:%M ART} · input quote {status.get('quote_at') or 'Not recorded'}")
+        st.metric("Latest reported research status",status.get("status","unknown"))
+        if status.get("status")=="failed":
+            st.error("Optional research failed; production publication is independent. Results below are from the last published research report, not this failed attempt.")
+            st.caption(status.get("reason") or "See GitHub Actions logs.")
+        elif status.get("status")=="deferred_provider_outage":
+            st.warning("Gemini temporarily unavailable. Production publication is independent; completed exploratory cycles are retained.")
+        if pd.Timestamp.now(tz="UTC")-stamp>pd.Timedelta(hours=24):
+            st.warning("Latest reported LLM attempt is more than 24 hours old.")
+    if report:
+        stamp=pd.Timestamp(report["timestamp"])
+        st.caption(f"Published research report: {stamp.tz_convert(TZ):%d %b %Y %H:%M ART} · {report.get('model')}")
+        for cycle in report.get("cycles",[]):
+            evidence=cycle.get("verified_evidence",{})
+            with st.expander(f"Cycle {cycle.get('cycle',0)+1} — {cycle.get('validation_status','unknown')}"):
+                st.write(cycle.get("plan",{}).get("hypothesis","Hypothesis not recorded"))
+                st.caption(f"Experiment: {cycle.get('result',{}).get('status','unknown')} · {cycle.get('hypothesis_outcome','not recorded')}")
+                if evidence:
+                    st.dataframe(pd.DataFrame.from_dict(evidence,orient="index"),use_container_width=True)
+                st.write(cycle.get("validation",{}))
+        messages=report.get("messages",[])
+        for m in reversed(messages):
+            if m.get("role")=="publication_manager" and "response" in m:
+                st.write(m["response"].get("summary",""))
+                break
+        with st.expander("Agent activity"):
+            for m in messages:
+                st.write(m.get("role",m.get("tool","Research step")),m.get("response",m))
+    try:
+        with st.expander("Data quality"):
+            st.json(research_report("data_health.json"))
+    except Exception:
+        st.caption("Data quality report temporarily unavailable.")
     try:
         history=research_report("lab_history.json")
         st.metric("Recorded research runs",len(history))
         st.download_button("Download research history",json.dumps(history,indent=2),"lab_history.json")
     except Exception:
         st.caption("Research history temporarily unavailable.")
-    st.caption("Exploratory results; no automatic production approval.")
+    st.caption("All research evidence is exploratory; no automatic production approval.")
 
 st.set_page_config(page_title="USD/ARS forecasts", layout="wide")
 st.title("USD/ARS forecasts")
