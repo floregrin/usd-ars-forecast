@@ -32,7 +32,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements-training.txt
       - run: python -m compileall -q agents usd_ars_dashboard.py
-      - run: python -m unittest agents.test_scientific_metrics agents.test_llm_outage test_prospective
+      - run: python -m unittest agents.test_scientific_metrics agents.test_llm_outage agents.test_causal_calibration test_prospective
   production:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: checks
@@ -144,19 +144,44 @@ jobs:
             fi
           done
       - name: LLM research and methodological review
+        id: llm_research
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m agents.llm_orchestrator
-      - name: Publish exploratory research only
+      - name: Publish research status and eligible exploratory evidence
+        if: always() && (steps.llm_research.outcome == 'success' || steps.llm_research.outcome == 'failure')
+        env:
+          RESEARCH_OUTCOME: ${{ steps.llm_research.outcome }}
         run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          source=Path("research/llm_latest.json")
+          record=json.loads(source.read_text()) if source.exists() else {}
+          run_id=os.environ["GITHUB_RUN_ID"]
+          attempt=os.environ["GITHUB_RUN_ATTEMPT"]
+          outcome=os.environ["RESEARCH_OUTCOME"]
+          if record.get("run_id")!=run_id or str(record.get("run_attempt"))!=attempt:
+              if outcome=="success":
+                  raise RuntimeError("Missing matching research report")
+              record={"status":"failed","reason":"No matching report produced"}
+          status={k:record.get(k) for k in ("status","reason","model","quote_at","completed_cycles")}
+          status.update(run_id=run_id,run_attempt=attempt,timestamp=datetime.now(timezone.utc).isoformat())
+          status["status"]="failed" if outcome=="failure" else status["status"]
+          Path("research/llm_status.json").write_text(json.dumps(status,indent=2))
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research/llm_latest.json research/llm_checkpoint.json
-          for path in research/lab_history.json research/candidate_models.json research/open_*.json research/models; do
-            if [ -e "$path" ]; then git add "$path"; fi
-          done
+          git add research/llm_status.json
+          if [ "$RESEARCH_OUTCOME" = success ]; then
+            git add research/llm_latest.json research/llm_checkpoint.json
+            for path in research/lab_history.json research/candidate_models.json research/open_*.json research/models; do
+              if [ -e "$path" ]; then git add "$path"; fi
+            done
+          fi
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publish optional FX research (no production changes)"
+          git commit -m "Publish optional FX research status (no production changes)"
           git fetch origin main
           if ! git rebase origin/main; then
             git rebase --abort
