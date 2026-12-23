@@ -1,0 +1,10 @@
+{
+  "hypothesis": "For the 1Y horizon, applying a time-consistent linear drift extrapolation combined with a robust historical median return weighting rather than complex tree-based blending will reduce MAE relative to the incumbent baseline by capturing stable multi-month macroeconomic drifts.",
+  "cycle": 1,
+  "data_sha256": "756c081dc191395ca0571eea0886de9859afbaaa627260875cfaa4536252af5a",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_51221581677_1.py"
+}

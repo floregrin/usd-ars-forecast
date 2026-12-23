@@ -1,0 +1,10 @@
+{
+  "hypothesis": "For the 1Y horizon, applying a time-consistent linear drift extrapolation combined with a robust static causal weight of 0.20 rather than complex tree-based blending or compounded drift will achieve a lower MAE relative to the incumbent baseline by eliminating compounding distortion over long annual horizons.",
+  "cycle": 2,
+  "data_sha256": "756c081dc191395ca0571eea0886de9859afbaaa627260875cfaa4536252af5a",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_51221581677_2.py"
+}
