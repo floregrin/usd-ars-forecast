@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-21 23:00:00+00:00",
-  "data_sha256": "217fad8b363bf7239c6c2ced985471626325e70318548de5a45dd7f14ada20bf",
+  "as_of": "2026-12-23 00:00:00+00:00",
+  "data_sha256": "d008391b076ab7732192d1f934735a57b17eb76719c2f033e3dcaaa2b543b27a",
   "horizons": {
     "1D": {
       "champion": {
@@ -32,10 +32,10 @@
         },
         "xgb_weight": 0.5
       },
-      "incumbent_mae": 2.827754984676642,
-      "challenger_mae": 2.8871267682340487,
-      "improvement_pct": -2.099608483731341,
-      "selection_n": 105,
+      "incumbent_mae": 2.7647723931388004,
+      "challenger_mae": 2.8328213648616978,
+      "improvement_pct": -2.4612865743224077,
+      "selection_n": 106,
       "holdout_n": 58
     },
     "7D": {
@@ -104,8 +104,8 @@
         },
         "xgb_weight": 0.22
       },
-      "incumbent_mae": 16.87963563356103,
-      "challenger_mae": 16.87963563356103,
+      "incumbent_mae": 16.879635633561026,
+      "challenger_mae": 16.879635633561026,
       "improvement_pct": 0.0,
       "selection_n": 105,
       "holdout_n": 58
