@@ -1,0 +1,10 @@
+{
+  "hypothesis": "At the 6M horizon, using an intermediate blend weight of weight_0.10 combining adaptive XGBoost residuals with constant linear drift will decrease MAE relative to the incumbent weight_0.25 model by at least 5.0%, balancing nonlinear regime capture while reducing variance.",
+  "cycle": 2,
+  "data_sha256": "454f34da595bea1fd61b4937a3361d0f28d0cca0d566ffeacb196a21d312b46c",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_51486831223_2.py"
+}
