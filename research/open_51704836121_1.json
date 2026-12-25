@@ -1,0 +1,10 @@
+{
+  "hypothesis": "For the 6M horizon, reverting to robust linear drift combined with an adaptive volatility scaling factor eliminates the severe out-of-sample error degradation caused by custom tree models, achieving an MAE gain exceeding 0.05 over the incumbent baseline.",
+  "cycle": 1,
+  "data_sha256": "477950a11e6943241264901b11fe8ceaf32314b86d33c01adafe5a990004eeed",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_51704836121_1.py"
+}
