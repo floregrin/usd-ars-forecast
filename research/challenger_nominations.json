@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-24 00:00:00+00:00",
-  "data_sha256": "454f34da595bea1fd61b4937a3361d0f28d0cca0d566ffeacb196a21d312b46c",
+  "as_of": "2026-12-25 00:18:00+00:00",
+  "data_sha256": "ead70532bbcc947f170a634633609d2e94e8422049cb2c1e6d968c77504ef889",
   "horizons": {
     "1D": {
       "champion": {
@@ -104,11 +104,11 @@
         },
         "xgb_weight": 0.22
       },
-      "incumbent_mae": 16.879635633561026,
-      "challenger_mae": 16.879635633561026,
+      "incumbent_mae": 16.60415996178656,
+      "challenger_mae": 16.60415996178656,
       "improvement_pct": 0.0,
       "selection_n": 105,
-      "holdout_n": 58
+      "holdout_n": 59
     },
     "1M": {
       "champion": {
