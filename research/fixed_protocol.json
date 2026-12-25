@@ -19,7 +19,7 @@
     "bias_cap_fraction_of_base": 0.1,
     "max_matured_rows": 12
   },
-  "quote_at": "2026-12-24 00:00:00+00:00",
+  "quote_at": "2026-12-25 01:00:00+00:00",
   "horizons": {
     "6M": {
       "all": {
