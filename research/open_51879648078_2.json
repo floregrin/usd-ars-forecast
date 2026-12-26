@@ -1,0 +1,10 @@
+{
+  "hypothesis": "At a 6M horizon, implementing strict volatility-regime thresholding exactly as preregistered (using xgb_weight=0.20 when rolling volatility is below its historical median and xgb_weight=0.25 when above) without unannounced EMA dampeners will stabilize blend weights and improve out-of-sample MAE relative to the incumbent.",
+  "cycle": 2,
+  "data_sha256": "477950a11e6943241264901b11fe8ceaf32314b86d33c01adafe5a990004eeed",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_51879648078_2.py"
+}
