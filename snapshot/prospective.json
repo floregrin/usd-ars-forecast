@@ -1185,7 +1185,11 @@
         "months": 48
       },
       "data_sha256": "b77f34c1d3ca1548b95d024522c1f4da170f94d2b1c07492501b2d1ab653c11c",
-      "status": "pending"
+      "status": "scored",
+      "actual": 1628.0,
+      "actual_at": "2026-12-23T13:02:00+00:00",
+      "received_at": "2026-12-24T00:41:26+00:00",
+      "scored_at": "2026-12-26T00:30:34.098427+00:00"
     },
     {
       "horizon": "1M",
@@ -1956,7 +1960,11 @@
         "months": 48
       },
       "data_sha256": "0f23cb2d9f83769c27d17920548e7e3e8b91370c235ed213bd1690d6a3f4be37",
-      "status": "pending"
+      "status": "scored",
+      "actual": 1628.0,
+      "actual_at": "2026-12-23T13:02:00+00:00",
+      "received_at": "2026-12-24T00:41:26+00:00",
+      "scored_at": "2026-12-26T00:30:34.098427+00:00"
     },
     {
       "horizon": "14D",
@@ -2394,7 +2402,11 @@
         "months": 48
       },
       "data_sha256": "217fad8b363bf7239c6c2ced985471626325e70318548de5a45dd7f14ada20bf",
-      "status": "pending"
+      "status": "scored",
+      "actual": 1627.0,
+      "actual_at": "2026-12-23T03:00:00+00:00",
+      "received_at": "2026-12-24T00:41:26+00:00",
+      "scored_at": "2026-12-26T00:30:34.098427+00:00"
     },
     {
       "horizon": "7D",
@@ -2978,6 +2990,157 @@
         "months": 48
       },
       "data_sha256": "ead70532bbcc947f170a634633609d2e94e8422049cb2c1e6d968c77504ef889",
+      "status": "pending"
+    },
+    {
+      "horizon": "1D",
+      "issued_at": "2026-12-26T00:30:34.098427+00:00",
+      "quote_at": "2026-12-25T01:00:00+00:00",
+      "target": "2026-12-26T21:30:34.098427-03:00",
+      "base": 1629.0,
+      "prediction": 1629.1681077974617,
+      "version": "9d402ea028631830",
+      "config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.09,
+        "months": 48
+      },
+      "data_sha256": "477950a11e6943241264901b11fe8ceaf32314b86d33c01adafe5a990004eeed",
+      "status": "pending"
+    },
+    {
+      "horizon": "7D",
+      "issued_at": "2026-12-26T00:30:34.098427+00:00",
+      "quote_at": "2026-12-25T01:00:00+00:00",
+      "target": "2027-01-01T21:30:34.098427-03:00",
+      "base": 1629.0,
+      "prediction": 1630.0761858045855,
+      "version": "6051da70e638c81f",
+      "config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.26,
+        "months": 48
+      },
+      "data_sha256": "477950a11e6943241264901b11fe8ceaf32314b86d33c01adafe5a990004eeed",
+      "status": "pending"
+    },
+    {
+      "horizon": "14D",
+      "issued_at": "2026-12-26T00:30:34.098427+00:00",
+      "quote_at": "2026-12-25T01:00:00+00:00",
+      "target": "2027-01-08T21:30:34.098427-03:00",
+      "base": 1629.0,
+      "prediction": 1632.553092919685,
+      "version": "6603fa497cd91ee5",
+      "config": {
+        "params": {
+          "max_depth": 5,
+          "n_estimators": 100,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.22,
+        "months": 48
+      },
+      "data_sha256": "477950a11e6943241264901b11fe8ceaf32314b86d33c01adafe5a990004eeed",
+      "status": "pending"
+    },
+    {
+      "horizon": "1M",
+      "issued_at": "2026-12-26T00:30:34.098427+00:00",
+      "quote_at": "2026-12-25T01:00:00+00:00",
+      "target": "2027-01-25T21:30:34.098427-03:00",
+      "base": 1629.0,
+      "prediction": 1637.9286445833284,
+      "version": "095e65809a10a62f",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.1
+        },
+        "xgb_weight": 0.22,
+        "months": 48
+      },
+      "data_sha256": "477950a11e6943241264901b11fe8ceaf32314b86d33c01adafe5a990004eeed",
+      "status": "pending"
+    },
+    {
+      "horizon": "3M",
+      "issued_at": "2026-12-26T00:30:34.098427+00:00",
+      "quote_at": "2026-12-25T01:00:00+00:00",
+      "target": "2027-03-25T21:30:34.098427-03:00",
+      "base": 1629.0,
+      "prediction": 1640.2106551419374,
+      "version": "ee845607626838b7",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.2,
+        "months": 48
+      },
+      "data_sha256": "477950a11e6943241264901b11fe8ceaf32314b86d33c01adafe5a990004eeed",
+      "status": "pending"
+    },
+    {
+      "horizon": "6M",
+      "issued_at": "2026-12-26T00:30:34.098427+00:00",
+      "quote_at": "2026-12-25T01:00:00+00:00",
+      "target": "2027-06-25T21:30:34.098427-03:00",
+      "base": 1629.0,
+      "prediction": 1659.8835384999234,
+      "version": "76988ec358883829",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.25,
+        "months": 48
+      },
+      "data_sha256": "477950a11e6943241264901b11fe8ceaf32314b86d33c01adafe5a990004eeed",
+      "status": "pending",
+      "trial_id": "6Mac9cc89523d108b02026-12-02T16:25:45.442986+00:00",
+      "challenger": 1652.213829186063,
+      "challenger_config": {
+        "months": 24,
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.25
+      }
+    },
+    {
+      "horizon": "1Y",
+      "issued_at": "2026-12-26T00:30:34.098427+00:00",
+      "quote_at": "2026-12-25T01:00:00+00:00",
+      "target": "2027-12-25T21:30:34.098427-03:00",
+      "base": 1629.0,
+      "prediction": 1696.4507943602225,
+      "version": "cb07ed074aabb2ce",
+      "config": {
+        "params": {
+          "max_depth": 1,
+          "n_estimators": 50,
+          "learning_rate": 0.03
+        },
+        "xgb_weight": 0.15,
+        "months": 48
+      },
+      "data_sha256": "477950a11e6943241264901b11fe8ceaf32314b86d33c01adafe5a990004eeed",
       "status": "pending"
     }
   ],
