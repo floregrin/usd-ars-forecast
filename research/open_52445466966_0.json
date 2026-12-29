@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Investigate whether time-consistent linear drift modeling outperforms compounded drift over a 6M horizon and test 1Y weight stability under regime-conditioned performance using adaptive XGBoost blending.",
+  "cycle": 0,
+  "data_sha256": "ba95521e81246e9886594c23ca18a484f5c8c5cda6266ce6c7cdc0e2969c1bbc",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_52445466966_0.py"
+}

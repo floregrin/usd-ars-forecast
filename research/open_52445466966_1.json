@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Investigate whether a robust pure-Python linear drift model outperforms compounded drift and simple historical averaging over a 6M horizon without throwing execution errors, and verify 1Y weight stability across sub-regimes using stable array indexing.",
+  "cycle": 1,
+  "data_sha256": "ba95521e81246e9886594c23ca18a484f5c8c5cda6266ce6c7cdc0e2969c1bbc",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_52445466966_1.py"
+}
