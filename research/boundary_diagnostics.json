@@ -1,7 +1,7 @@
 {
   "source": "published production snapshot",
-  "issued_at": "2026-12-26T01:53:08.467401+00:00",
-  "quote_at": "2026-12-25T01:00:00+00:00",
+  "issued_at": "2026-12-29T04:06:52.683039+00:00",
+  "quote_at": "2026-12-29T02:00:00+00:00",
   "horizons": {
     "1D": {
       "all": {
@@ -44,30 +44,30 @@
     "7D": {
       "all": {
         "n": 24,
-        "mae": 8.747807119775104,
-        "bias": -3.395351850816354,
+        "mae": 8.212510322977872,
+        "bias": -3.930648647613585,
         "underprediction_fraction": 0.5416666666666666
       },
       "first_half": {
         "n": 12,
-        "mae": 7.419976139114605,
-        "bias": 0.45426732631439865,
+        "mae": 6.827539334562023,
+        "bias": -0.13816947823818282,
         "underprediction_fraction": 0.4166666666666667
       },
       "last_half": {
         "n": 12,
-        "mae": 10.075638100435603,
-        "bias": -7.2449710279471065,
+        "mae": 9.597481311393722,
+        "bias": -7.723127816988987,
         "underprediction_fraction": 0.6666666666666666
       },
       "last_four": {
         "n": 4,
-        "mae": 7.3946019844913735,
-        "bias": -3.046303359370995,
-        "underprediction_fraction": 0.5
+        "mae": 4.0829222853762985,
+        "bias": 0.5229365747127304,
+        "underprediction_fraction": 0.25
       },
       "median_spacing_days": 6.0,
-      "last_target": "2026-12-23 02:10:00+00:00",
+      "last_target": "2026-12-28 23:00:00+00:00",
       "config": {
         "params": {
           "max_depth": 5,
@@ -120,30 +120,30 @@
     "1M": {
       "all": {
         "n": 24,
-        "mae": 20.48720185178634,
-        "bias": -18.999255224253925,
+        "mae": 21.03214761285979,
+        "bias": -19.544200985327375,
         "underprediction_fraction": 0.8333333333333334
       },
       "first_half": {
         "n": 12,
-        "mae": 7.655517352655693,
-        "bias": -5.548011402881495,
-        "underprediction_fraction": 0.8333333333333334
+        "mae": 7.232973371341056,
+        "bias": -4.770290473267437,
+        "underprediction_fraction": 0.75
       },
       "last_half": {
         "n": 12,
-        "mae": 33.31888635091699,
-        "bias": -32.45049904562635,
-        "underprediction_fraction": 0.8333333333333334
+        "mae": 34.83132185437853,
+        "bias": -34.318111497387314,
+        "underprediction_fraction": 0.9166666666666666
       },
       "last_four": {
         "n": 4,
-        "mae": 61.27555130874674,
-        "bias": -61.27555130874674,
+        "mae": 50.6845119008363,
+        "bias": -50.6845119008363,
         "underprediction_fraction": 1.0
       },
-      "median_spacing_days": 6.208333333333333,
-      "last_target": "2026-12-20 23:00:00+00:00",
+      "median_spacing_days": 6.166666666666667,
+      "last_target": "2026-12-26 23:00:00+00:00",
       "config": {
         "params": {
           "max_depth": 1,
@@ -196,30 +196,30 @@
     "6M": {
       "all": {
         "n": 24,
-        "mae": 63.23300704716386,
-        "bias": -60.566488687245716,
-        "underprediction_fraction": 0.9166666666666666
+        "mae": 64.96343210511644,
+        "bias": -64.67954391685576,
+        "underprediction_fraction": 0.9583333333333334
       },
       "first_half": {
         "n": 12,
-        "mae": 38.988495849781884,
-        "bias": -33.6554591299456,
-        "underprediction_fraction": 0.8333333333333334
+        "mae": 42.71985200183377,
+        "bias": -42.15207562531242,
+        "underprediction_fraction": 0.9166666666666666
       },
       "last_half": {
         "n": 12,
-        "mae": 87.47751824454583,
-        "bias": -87.47751824454583,
+        "mae": 87.20701220839909,
+        "bias": -87.20701220839909,
         "underprediction_fraction": 1.0
       },
       "last_four": {
         "n": 4,
-        "mae": 101.49187380996443,
-        "bias": -101.49187380996443,
+        "mae": 91.27594658260574,
+        "bias": -91.27594658260574,
         "underprediction_fraction": 1.0
       },
       "median_spacing_days": 6.0,
-      "last_target": "2026-12-19 23:00:00+00:00",
+      "last_target": "2026-12-26 22:00:00+00:00",
       "config": {
         "params": {
           "max_depth": 1,
@@ -234,30 +234,30 @@
     "1Y": {
       "all": {
         "n": 24,
-        "mae": 38.19851260766637,
-        "bias": 9.282527489351784,
+        "mae": 40.62008530340492,
+        "bias": 6.860954793613236,
         "underprediction_fraction": 0.5416666666666666
       },
       "first_half": {
         "n": 12,
-        "mae": 32.73636155989434,
-        "bias": 13.686360211728186,
+        "mae": 32.92382292182742,
+        "bias": 13.498898849795106,
         "underprediction_fraction": 0.5
       },
       "last_half": {
         "n": 12,
-        "mae": 43.660663655438405,
-        "bias": 4.878694766975381,
+        "mae": 48.31634768498242,
+        "bias": 0.22301073743136612,
         "underprediction_fraction": 0.5833333333333334
       },
       "last_four": {
         "n": 4,
-        "mae": 48.82131945916478,
-        "bias": -48.82131945916478,
+        "mae": 63.40044881489126,
+        "bias": -63.40044881489126,
         "underprediction_fraction": 1.0
       },
       "median_spacing_days": 6.208333333333333,
-      "last_target": "2026-12-19 23:00:00+00:00",
+      "last_target": "2026-12-26 20:00:00+00:00",
       "config": {
         "params": {
           "max_depth": 1,
