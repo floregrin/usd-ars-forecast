@@ -1,0 +1,10 @@
+{
+  "hypothesis": "For the 6M horizon, reverting the tree weight back to the incumbent 0.25 while incorporating an asymmetric error penalty and volatility-scaled trend damping prevents the severe negative bias amplification (-156.02) observed in cycle 1, restoring MAE performance to or below the incumbent level (117.85).",
+  "cycle": 1,
+  "data_sha256": "e976928c6f1f1c6a66b84eaa52c09260af0c0aeb583d134de6963ab9b86f072d",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "TimeoutExpired",
+  "source": "research/generated_52661277283_1.py"
+}
