@@ -1,0 +1,10 @@
+{
+  "hypothesis": "A robust adaptive drift model incorporating an EWMA trend with bounded volatility shrinkage and fallback handling reduces 6M out-of-sample MAE by at least 5% relative to the static drift baseline without runtime exceptions.",
+  "cycle": 2,
+  "data_sha256": "eb696ff1e987a0687ca689819181a937dcca723d2d88be3497f2e53623e76e6b",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_52882644129_2.py"
+}

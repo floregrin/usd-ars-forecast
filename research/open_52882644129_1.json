@@ -1,0 +1,10 @@
+{
+  "hypothesis": "Incorporating an adaptive exponentially-weighted moving average (EWMA) trend component with a strict volatility-based shrinkage penalty reduces 6M out-of-sample MAE compared to static linear drift models by shrinking trend extrapolation during high volatility states.",
+  "cycle": 1,
+  "data_sha256": "eb696ff1e987a0687ca689819181a937dcca723d2d88be3497f2e53623e76e6b",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_52882644129_1.py"
+}
