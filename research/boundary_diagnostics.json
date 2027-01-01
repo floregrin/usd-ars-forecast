@@ -1,7 +1,7 @@
 {
   "source": "published production snapshot",
-  "issued_at": "2026-12-31T02:04:15.538603+00:00",
-  "quote_at": "2026-12-30T22:00:00+00:00",
+  "issued_at": "2027-01-01T02:15:37.729029+00:00",
+  "quote_at": "2027-01-01T00:00:00+00:00",
   "horizons": {
     "1D": {
       "all": {
