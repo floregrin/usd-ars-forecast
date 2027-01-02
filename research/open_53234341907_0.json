@@ -1,0 +1,10 @@
+{
+  "hypothesis": "A dynamic 6M bias correction combined with an optimal weight configuration of 0.25 reduces out-of-sample mean absolute error (MAE) compared to incumbent benchmarks by neutralizing regime-dependent underprediction.",
+  "cycle": 0,
+  "data_sha256": "ce07d1e0ab1c45fb344f395518d58302969405b3db4168d843da250e1e5269f1",
+  "horizons": {},
+  "method": "Exploratory rolling-origin retrospective; no production approval",
+  "status": "failed",
+  "error": "CalledProcessError",
+  "source": "research/generated_53234341907_0.py"
+}
